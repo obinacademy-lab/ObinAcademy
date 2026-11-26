@@ -22,6 +22,7 @@ require_once __DIR__ . '/email.php';
 require_once __DIR__ . '/iotec.php';
 require_once __DIR__ . '/user_notifications.php';
 require_once __DIR__ . '/affiliates.php';
+require_once __DIR__ . '/storage.php';
 
 const CAMPUS_MONTH_DAYS = 30;
 const CAMPUS_YEAR_MONTHS = 12;
@@ -46,7 +47,11 @@ function campus_icon(string $key, float $stroke = 1.6): string {
 /** The campus photo URL: the one uploaded in Admin (campuses.photo_url, migration/add-campus-photo.sql), else
  * the built-in assets/img/campuses/{slug}.jpg, or null when the campus has none yet. */
 function campus_photo(array $campus): ?string {
-    if (!empty($campus['photo_url'])) return asset_src($campus['photo_url']);
+    if (!empty($campus['photo_url'])) {
+        $url = (string) $campus['photo_url'];
+        // An upload whose file has gone (e.g. removed from the server) falls back to the built-in picture instead of a blank.
+        if (!str_starts_with($url, '/uploads/') || is_file(public_uploads_root() . substr($url, strlen('/uploads')))) return asset_src($url);
+    }
     $rel = 'assets/img/campuses/' . $campus['slug'] . '.jpg';
     // public/ locally, the web root itself on the live server.
     foreach ([__DIR__ . '/../public/' . $rel, __DIR__ . '/../' . $rel] as $path) {

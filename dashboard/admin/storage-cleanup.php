@@ -16,6 +16,9 @@ require __DIR__ . '/../../includes/storage.php';
 require_once __DIR__ . '/../../includes/campuses.php';
 $user = require_role(['ADMIN']);
 
+/** The only upload folders the cleanup may ever delete from. Anything else (class room photos, future folders) is always kept. */
+const STORAGE_CLEANABLE = ['videos', 'pdfs', 'thumbnails', 'stories'];
+
 /** Every stored file still in use, as [absolute path => what uses it]. */
 function storage_files_in_use(): array {
     $used = [];
@@ -26,6 +29,16 @@ function storage_files_in_use(): array {
     $public = [];
     foreach (db_all("SELECT avatar_url AS u FROM users WHERE avatar_url LIKE '/uploads/%'") as $r) $public[] = [$r['u'], 'avatar'];
     foreach (db_all("SELECT professor_photo_url AS u FROM campuses WHERE professor_photo_url LIKE '/uploads/%'") as $r) $public[] = [$r['u'], 'professor'];
+    try {
+        foreach (db_all("SELECT photo_url AS u FROM campuses WHERE photo_url LIKE '/uploads/%'") as $r) $public[] = [$r['u'], 'campus'];
+    } catch (Throwable $e) {
+        // Campus photos not set up yet.
+    }
+    try {
+        foreach (db_all("SELECT image_url AS u FROM campus_posts WHERE image_url LIKE '/uploads/%'") as $r) $public[] = [$r['u'], 'chat'];
+    } catch (Throwable $e) {
+        // Class room photos not set up yet.
+    }
     try {
         foreach (db_all("SELECT video_url AS u FROM video_stories WHERE video_url LIKE '/uploads/%'") as $r) $public[] = [$r['u'], 'story'];
     } catch (Throwable $e) {
@@ -53,7 +66,7 @@ function storage_scan(): array {
             $path = $file->getRealPath();
             $rel = ltrim(str_replace('\\', '/', substr($path, strlen($base))), '/');
             $folder = str_contains($rel, '/') ? strstr($rel, '/', true) : '';
-            $out[] = [$path, $file->getSize(), $file->getMTime(), $folder, $used[$path] ?? null];
+            $out[] = [$path, $file->getSize(), $file->getMTime(), $folder, $used[$path] ?? (in_array($folder, STORAGE_CLEANABLE, true) ? null : 'other')];
         }
     }
     return $out;
@@ -64,8 +77,8 @@ if (!campuses_ready()) { flash_set('error', 'Campuses are not set up, so nothing
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('_action') === 'delete') {
     csrf_verify();
     $deleted = 0; $bytes = 0; $failed = 0;
-    foreach (storage_scan() as [$path, $size, , , $kind]) {
-        if ($kind !== null) continue;
+    foreach (storage_scan() as [$path, $size, , $folder, $kind]) {
+        if ($kind !== null || !in_array($folder, STORAGE_CLEANABLE, true)) continue;
         if (@unlink($path)) { $deleted++; $bytes += $size; } else { $failed++; }
     }
     log_admin_action((int) $user['id'], $user['name'], 'storage.cleaned', 'Storage', $deleted . ' file' . ($deleted === 1 ? '' : 's'), round($bytes / 1048576, 1) . ' MB freed' . ($failed ? ", $failed could not be deleted" : ''));
@@ -88,6 +101,9 @@ $keptKinds = [
     'stage' => ['Month pictures', 'One for each of the twelve stages', 'calendar'],
     'professor' => ['Professor photos', 'Shown on campus pages', 'graduation-cap'],
     'avatar' => ['Profile photos', 'Members\' own pictures', 'users'],
+    'campus' => ['Campus photos', 'The picture on each campus', 'graduation-cap'],
+    'chat' => ['Class room photos', 'Pictures posted in campus communities', 'users'],
+    'other' => ['Other files', 'Kept, never cleaned automatically', 'file-text'],
 ];
 $unusedFolders = ['videos' => 'Old videos', 'pdfs' => 'Old PDFs', 'thumbnails' => 'Old pictures', 'stories' => 'Removed story videos'];
 $kept = array_fill_keys(array_keys($keptKinds), ['n' => 0, 'b' => 0]);
