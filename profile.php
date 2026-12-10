@@ -47,93 +47,75 @@ $socials = [
 
 $pageTitle = $profile['name'] . ' — Obin Academy';
 $pageDescription = $profile['headline'] ?: ($profile['bio'] ? mb_strimwidth($profile['bio'], 0, 155, '…') : 'View ' . $profile['name'] . '\'s profile on Obin Academy.');
+$pageCss = ['assets/css/school-page.css'];
 require __DIR__ . '/includes/header.php';
 ?>
 <?php if ($isCreator): ?>
-  <section class="school-hero">
-    <?php if (!empty($schoolCoverUrl)): ?>
-      <div class="school-hero-cover"><img src="<?= e(asset_src($schoolCoverUrl)) ?>" alt=""></div>
-    <?php endif; ?>
-    <div class="container school-hero-inner">
-      <span class="school-hero-byline">
-        <span class="school-hero-avatar">
-          <?php if ($profile['avatar_url']): ?><img src="<?= e(asset_src($profile['avatar_url'])) ?>" alt="">
-          <?php else: ?><?= e(mb_substr($profile['name'], 0, 1)) ?><?php endif; ?>
-        </span>
-        by <?= e($profile['name']) ?><?php if ($profile['role'] === 'ADMIN'): ?> · Admin<?php endif; ?>
-      </span>
-      <h1><?= e($schoolLabel) ?></h1>
-      <?php if ($profile['headline']): ?><p class="school-hero-headline"><?= e($profile['headline']) ?></p><?php endif; ?>
-      <div class="school-hero-stats">
-        <div class="stat"><span class="value"><?= number_format($stats['teaching']) ?></span><span class="label">Course<?= $stats['teaching'] === 1 ? '' : 's' ?></span></div>
-        <div class="stat"><span class="value"><?= number_format($stats['students']) ?></span><span class="label">Student<?= $stats['students'] === 1 ? '' : 's' ?></span></div>
-        <div class="stat"><span class="value"><?= number_format($stats['views']) ?></span><span class="label">View<?= $stats['views'] === 1 ? '' : 's' ?></span></div>
-        <a href="<?= e(base_url('school-followers.php?id=' . $profileId)) ?>" class="stat stat-link"><span class="value" data-follower-count><?= number_format($followerCount) ?></span><span class="label">Follower<?= $followerCount === 1 ? '' : 's' ?></span></a>
+<div class="br sp">
+  <header class="sp-banner<?= empty($schoolCoverUrl) ? ' plain' : '' ?>">
+    <?php if (!empty($schoolCoverUrl)): ?><img src="<?= e(asset_src($schoolCoverUrl)) ?>" alt=""><?php endif; ?>
+    <div class="b-w"><nav class="sp-crumb" aria-label="Breadcrumb"><a href="<?= e(base_url('courses/index.php')) ?>">Schools</a><span>/</span><b><?= e($schoolLabel) ?></b></nav></div>
+  </header>
+
+  <div class="b-w sp-grid">
+    <aside class="sp-card">
+      <div class="sp-avatar">
+        <?php if ($profile['avatar_url']): ?><img src="<?= e(asset_src($profile['avatar_url'])) ?>" alt="">
+        <?php else: ?><?= e(mb_strtoupper(mb_substr($schoolLabel, 0, 1))) ?><?php endif; ?>
       </div>
-      <div class="school-hero-actions">
+      <h1><?= e($schoolLabel) ?></h1>
+      <p class="sp-by">by <?= e($profile['name']) ?><?php if ($profile['role'] === 'ADMIN'): ?> · Admin<?php endif; ?></p>
+      <?php if ($profile['headline']): ?><p class="sp-headline"><?= e($profile['headline']) ?></p><?php endif; ?>
+
+      <div class="sp-actions">
         <?php if (!$isMe): ?>
-          <button type="button" class="school-hero-follow-btn<?= $isFollowing ? ' is-following' : '' ?>" data-follow-toggle
+          <button type="button" class="sp-follow<?= $isFollowing ? ' is-following' : '' ?>" data-follow-toggle
                   data-creator-id="<?= (int) $profileId ?>"
                   data-logged-in="<?= $user ? '1' : '0' ?>"
                   data-toggle-url="<?= e(base_url('api/toggle-school-follow.php')) ?>"
                   data-login-url="<?= e(base_url('login.php?redirect=' . urlencode('/profile.php?id=' . $profileId))) ?>">
             <span data-follow-label><?= $isFollowing ? 'Following' : 'Follow' ?></span>
           </button>
+        <?php else: ?>
+          <a href="<?= e(base_url('dashboard/settings.php')) ?>" class="sp-follow">Edit your school</a>
         <?php endif; ?>
-        <?php render_share_button(base_url('profile.php?id=' . $profile['id']), $schoolLabel, 'Share School', 'light', null, 'Share this school'); ?>
-        <?php if ($isMe): ?>
-          <a href="<?= e(base_url('dashboard/settings.php')) ?>" class="school-hero-edit-btn">Edit Your School</a>
-        <?php endif; ?>
+        <div class="sp-share"><?php render_share_button(base_url('profile.php?id=' . $profile['id']), $schoolLabel, 'Share', 'dark', null, 'Share this school'); ?></div>
       </div>
-    </div>
-  </section>
 
-  <?php if ($profile['bio'] || array_filter($socials)): ?>
-    <div class="container" style="max-width:900px; padding-top:40px; text-align:left;">
-      <div class="profile-section-eyebrow">About This School</div>
-      <div class="profile-about-card">
-        <?php if ($profile['bio']): ?><div class="profile-bio" style="font-size:16px;"><?= nl2br(e($profile['bio'])) ?></div><?php endif; ?>
-        <div class="profile-about-social-row">
-          <span class="label">Follow <?= e($schoolLabel) ?></span>
-          <?php render_social_links($socials); ?>
-        </div>
-      </div>
-    </div>
-  <?php endif; ?>
+      <dl class="sp-stats">
+        <div><dd><?= number_format($stats['teaching']) ?></dd><dt>Course<?= $stats['teaching'] === 1 ? '' : 's' ?></dt></div>
+        <div><dd><?= number_format($stats['students']) ?></dd><dt>Student<?= $stats['students'] === 1 ? '' : 's' ?></dt></div>
+        <div><dd><?= number_format($stats['views']) ?></dd><dt>View<?= $stats['views'] === 1 ? '' : 's' ?></dt></div>
+        <a href="<?= e(base_url('school-followers.php?id=' . $profileId)) ?>"><dd data-follower-count><?= number_format($followerCount) ?></dd><dt>Follower<?= $followerCount === 1 ? '' : 's' ?></dt></a>
+      </dl>
 
-  <div class="container" style="max-width:900px; padding-top:40px; padding-bottom:80px;">
-    <?php if ($publishedBundles): ?>
-      <div class="profile-section" style="margin-top:0;">
-        <div class="profile-section-head">
-          <h2>Bundles</h2>
-          <span class="count"><?= count($publishedBundles) ?> bundle<?= count($publishedBundles) === 1 ? '' : 's' ?></span>
-        </div>
-        <div class="stack gap-2">
-          <?php foreach ($publishedBundles as $b): ?>
-            <a href="<?= e(base_url('bundle.php?slug=' . $b['slug'])) ?>" class="card card-pad row between wrap gap-2" style="text-decoration:none; align-items:center;">
-              <div>
-                <div style="font-weight:700; color:var(--ink);"><?= e($b['title']) ?></div>
-                <div class="small muted"><?= (int) $b['course_count'] ?> courses</div>
-              </div>
-              <div style="font-weight:800; color:var(--ink);"><?= e(format_money((float) $b['price'])) ?></div>
-            </a>
-          <?php endforeach; ?>
-        </div>
-      </div>
-    <?php endif; ?>
-    <?php if ($stats['teaching'] > 0): ?>
-      <div class="profile-section" style="margin-top:<?= $publishedBundles ? '44px' : '0' ?>;">
-        <div class="profile-section-eyebrow">Courses</div>
-        <div class="profile-section-head" style="margin-top:6px;">
-          <h2><?= e($profile['name']) ?>'s Courses</h2>
-          <span class="count"><?= number_format($stats['teaching']) ?> course<?= $stats['teaching'] === 1 ? '' : 's' ?></span>
-        </div>
+      <?php if ($profile['bio']): ?>
+        <div class="sp-about"><small>About this school</small><p><?= nl2br(e($profile['bio'])) ?></p></div>
+      <?php endif; ?>
+      <?php if (array_filter($socials)): ?>
+        <div class="sp-social"><small>Follow <?= e($schoolLabel) ?></small><?php render_social_links($socials); ?></div>
+      <?php endif; ?>
+    </aside>
+
+    <main class="sp-main">
+      <?php if ($publishedBundles): ?>
+        <section class="sp-sec">
+          <div class="sp-head"><h2>Bundles</h2><span><?= count($publishedBundles) ?> bundle<?= count($publishedBundles) === 1 ? '' : 's' ?></span></div>
+          <div class="sp-bundles">
+            <?php foreach ($publishedBundles as $b): ?>
+              <a href="<?= e(base_url('bundle.php?slug=' . $b['slug'])) ?>">
+                <span><b><?= e($b['title']) ?></b><small><?= (int) $b['course_count'] ?> courses together</small></span>
+                <em><?= e(format_money((float) $b['price'])) ?></em>
+              </a>
+            <?php endforeach; ?>
+          </div>
+        </section>
+      <?php endif; ?>
+
+      <section class="sp-sec">
+        <div class="sp-head"><h2>Courses</h2><span><?= number_format($stats['teaching']) ?> course<?= $stats['teaching'] === 1 ? '' : 's' ?></span></div>
         <?php if ($teaching): ?>
           <?php
-            // In-school course search: shown once a school has enough courses
-            // that scrolling for one gets tedious. Filtering is client-side
-            // (school-search.js) over the cards already on the page, by title,
-            // category or summary — instant, no reload.
             $schoolCats = [];
             foreach ($teaching as $tc) {
                 $cid = (int) $tc['category_id'];
@@ -147,7 +129,7 @@ require __DIR__ . '/includes/header.php';
             <div class="school-search" data-school-search data-total="<?= count($teaching) ?>">
               <label class="school-search-box">
                 <?php dash_icon('search'); ?>
-                <input type="search" placeholder="Search <?= e($profile['name']) ?>'s courses by name or category" aria-label="Search this school's courses" data-school-search-input autocomplete="off">
+                <input type="search" placeholder="Search <?= e($schoolLabel) ?> by name or category" aria-label="Search this school's courses" data-school-search-input autocomplete="off">
                 <button type="button" class="school-search-clear" data-school-search-clear aria-label="Clear search" hidden>Clear</button>
               </label>
               <?php if (count($schoolCats) > 1): ?>
@@ -161,7 +143,7 @@ require __DIR__ . '/includes/header.php';
               <p class="school-search-status" data-school-search-status data-idle="true" aria-live="polite"><span data-school-search-text></span><button type="button" data-school-search-clear-filters>Clear filters</button></p>
             </div>
           <?php endif; ?>
-          <div class="grid sm:grid-2 lg:grid-2" data-school-courses>
+          <div class="sp-courses" data-school-courses>
             <?php foreach ($teaching as $c): ?>
               <div class="school-course" data-course-cat="<?= (int) $c['category_id'] ?>" data-course-text="<?= e(mb_strtolower(($c['title'] ?? '') . ' ' . ($c['category_name'] ?? '') . ' ' . ($c['summary'] ?? ''))) ?>">
                 <?php render_course_card($c); ?>
@@ -174,14 +156,13 @@ require __DIR__ . '/includes/header.php';
               <button type="button" class="btn btn-outline btn-sm" data-school-search-reset>Show all courses</button>
             </div>
           <?php endif; ?>
+        <?php else: ?>
+          <div class="sp-empty"><b>No courses yet</b><p><?= e($schoolLabel) ?> hasn't published a course yet. Follow this school to hear when the first one opens.</p></div>
         <?php endif; ?>
-      </div>
-    <?php else: ?>
-      <div class="card card-pad" style="text-align:center; border-style:dashed;">
-        <p class="muted"><?= e($profile['name']) ?> hasn't published any courses yet.</p>
-      </div>
-    <?php endif; ?>
+      </section>
+    </main>
   </div>
+</div>
 <?php else: ?>
   <div class="container" style="max-width:900px; padding-top:40px; padding-bottom:80px;">
     <div class="profile-hero">
