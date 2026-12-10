@@ -223,21 +223,6 @@ require __DIR__ . '/../includes/header.php';
           </div>
         </section>
 
-        <?php if (!empty($course['creator_bio']) || !empty($course['creator_headline'])): ?>
-        <section class="cv-sec" id="instructor">
-          <div class="cv-h"><h2>Your instructor</h2></div>
-          <div class="cv-inst">
-            <span class="cv-av cv-av-lg"><?php if (!empty($course['creator_avatar_url'])): ?><img src="<?= e(asset_src($course['creator_avatar_url'])) ?>" alt=""><?php else: ?><?= e(mb_strtoupper(mb_substr($course['creator_name'], 0, 1))) ?><?php endif; ?></span>
-            <div>
-              <b><?= e($course['creator_name']) ?></b>
-              <?php if (!empty($course['creator_headline'])): ?><em><?= e($course['creator_headline']) ?></em><?php endif; ?>
-              <?php if (!empty($course['creator_bio'])): ?><p><?= e(mb_strimwidth(trim($course['creator_bio']), 0, 320, '…')) ?></p><?php endif; ?>
-              <a class="cv-link" href="<?= e(base_url('profile.php?id=' . $course['creator_user_id'])) ?>">Visit <?= e($cvSchool) ?> &rarr;</a>
-            </div>
-          </div>
-        </section>
-        <?php endif; ?>
-
         <section class="cv-sec">
           <div class="course-flat-sec" id="reviews">
         <div class="cv-h"><h2>What learners say</h2></div>
@@ -427,12 +412,6 @@ require __DIR__ . '/../includes/header.php';
   </div>
 </div>
 
-<?php if (!$cvHasAccess && $course['status'] === 'PUBLISHED'): ?>
-  <div class="cv-bar" data-cv-bar>
-    <div><small><?= $cvSub ? 'Monthly subscription' : 'Course price' ?></small><b><?= e($cvBarLabel) ?></b></div>
-    <a href="#enroll" class="cv-bar-btn">Enrol now</a>
-  </div>
-<?php endif; ?>
 </section>
 
 <?php if (!$user && $course['status'] === 'PUBLISHED'): ?>
