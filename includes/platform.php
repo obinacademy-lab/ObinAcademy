@@ -43,10 +43,17 @@ function pl_render_head(?array $user, array $o = []): void {
         ['logout.php', 'Sign Out', '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>', true],
     ];
     ?>
-  <header class="pl-hd" data-site-header>
+  <?php $home = !empty($o['home']); ?>
+  <header class="pl-hd<?= $home ? ' pl-hd-home' : '' ?>" data-site-header>
     <div class="pl-w pl-hd-in">
       <?php pl_logo(); ?>
-      <nav class="pl-nav" aria-label="Main">
+      <?php if ($home): ?>
+      <form class="pl-hsearch" action="<?= e(base_url('index.php')) ?>" method="get" role="search" data-hsearch>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" name="q" placeholder="Search for anything" aria-label="Search schools and courses" autocomplete="off">
+      </form>
+      <?php endif; ?>
+      <nav class="pl-nav" aria-label="Main"<?= $home ? ' style="display:none"' : '' ?>>
         <?php foreach ($nav as $i => [$label, $href, $on]):
             $isOn = in_array($path, $on, true);
             $hasMega = false; ?>
@@ -74,8 +81,12 @@ function pl_render_head(?array $user, array $o = []): void {
             </div>
           </div>
         <?php else: ?>
+          <?php if ($home): ?>
+            <a href="<?= e(base_url('login.php')) ?>" class="pl-hlogin">Log in</a>
+          <?php else: ?>
           <a href="<?= e(base_url('login.php')) ?>" class="pl-login">Log in</a>
           <a href="<?= e(base_url('become-creator.php')) ?>" class="pl-btn p sm">Open your school</a>
+          <?php endif; ?>
         <?php endif; ?>
         <button class="pl-burger" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
           <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
@@ -114,7 +125,8 @@ function pl_render_head(?array $user, array $o = []): void {
 }
 
 /** The dark footer: about + payment logos, three link columns, legal line. */
-function pl_render_footer(?array $user): void {
+function pl_render_footer(?array $user, bool $home = false): void {
+    if ($home) return; // the home page draws its own thin footer row under the pagination
     ?>
   <footer class="pl-ft">
     <div class="pl-w">

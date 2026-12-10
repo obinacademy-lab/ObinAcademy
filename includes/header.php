@@ -60,7 +60,7 @@ $canonicalUrl = $canonicalUrl ?? base_url(ltrim($currentPath, '/')); // a page w
   <?php foreach ($pageCss ?? [] as $css): ?><link rel="stylesheet" href="<?= e(versioned_asset($css)) ?>">
   <?php endforeach; ?>
 </head>
-<body id="top" class="pl">
+<body id="top" class="pl<?= !empty($plHome) ? ' pl-home' : '' ?>">
 <?php
 $plBell = '';
 if ($user) {
@@ -83,7 +83,7 @@ if ($user) {
 <?php
     $plBell = ob_get_clean();
 }
-pl_render_head($user, ['bell' => $plBell]);
+pl_render_head($user, ['bell' => $plBell, 'home' => !empty($plHome)]);
 ?>
 
   <?php
