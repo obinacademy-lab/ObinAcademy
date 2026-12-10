@@ -125,6 +125,7 @@ if (!empty($course['creator_name'])) {
     ];
 }
 
+$pageCss = ['assets/css/course-page.css'];
 $courseBar = $course['title'];
 $courseBarRedirect = '/courses/view.php?slug=' . $course['slug'];
 require __DIR__ . '/../includes/header.php';
@@ -136,106 +137,110 @@ require __DIR__ . '/../includes/header.php';
   </div>
 <?php endif; ?>
 
-<section class="course-hero2">
-  <div class="container course-hero2-inner reveal">
-    <nav class="course-hero2-crumb">
-      <a href="<?= e(base_url('/')) ?>">Home</a> / <a href="<?= e(base_url('courses/index.php')) ?>">Courses</a> / <a href="<?= e(base_url('courses/index.php?category=' . $course['category_slug'])) ?>"><?= e($course['category_name']) ?></a>
+<?php
+  $cvSchool = $course['creator_school_name'] ?: $course['creator_name'];
+  $cvHasSale = course_has_active_sale($course);
+  $cvSub = $accessIsSubscription;
+  $cvPrice = $cvHasSale ? (float) $course['sale_price'] : (float) $course['price'];
+  $cvBarLabel = $cvSub ? format_money((float) $course['creator_school_monthly_price']) . ' / month' : ($cvPrice > 0 ? format_money($cvPrice) : 'Free');
+  $cvHasAccess = ($isEnrolled || $isOwner || ($user && $cvSub && learner_has_active_school_subscription((int) $user['id'], (int) $course['creator_user_id'], (int) $course['id'])));
+?>
+<div class="br cv">
+  <div class="b-w">
+    <nav class="cv-crumb" aria-label="Breadcrumb">
+      <a href="<?= e(base_url('index.php')) ?>">Schools</a><span>/</span>
+      <a href="<?= e(base_url('profile.php?id=' . $course['creator_user_id'])) ?>"><?= e($cvSchool) ?></a><span>/</span>
+      <b><?= e($course['title']) ?></b>
     </nav>
-    <span class="course-hero2-pill"><?= e($course['category_name']) ?></span>
-    <h1><?= e($course['title']) ?></h1>
-    <p class="course-hero2-sub"><?= e($course['summary']) ?></p>
 
-    <?php if ($reviewCount > 0): ?>
-      <div class="course-hero2-rating">
-        <span class="stars"><?= str_repeat('★', (int) round($avgRating)) . str_repeat('☆', 5 - (int) round($avgRating)) ?></span>
-        <span class="num"><?= number_format($avgRating, 1) ?></span>
-        <span class="count">&middot; <?= $reviewCount ?> review<?= $reviewCount === 1 ? '' : 's' ?></span>
-      </div>
-    <?php endif; ?>
-
-    <div class="course-hero2-meta">
-      <span class="item"><?php dash_icon('users'); ?><?= (int) $course['student_count'] ?> student<?= (int) $course['student_count'] === 1 ? '' : 's' ?></span>
-      <span class="item"><?php dash_icon('eye'); ?><?= number_format((int) $course['view_count']) ?> view<?= (int) $course['view_count'] === 1 ? '' : 's' ?></span>
-      <a href="<?= e(base_url('profile.php?id=' . $course['creator_user_id'])) ?>" class="course-hero2-instructor">
-        <span class="av">
-          <?php if (!empty($course['creator_avatar_url'])): ?>
-            <img src="<?= e(asset_src($course['creator_avatar_url'])) ?>" alt="">
-          <?php else: ?><?= e(mb_substr($course['creator_name'], 0, 1)) ?><?php endif; ?>
-        </span>
-        <span>
-          <span class="name"><?= e($course['creator_name']) ?></span>
-          <span class="role"><?= e($course['creator_headline'] ?: 'Instructor') ?></span>
-        </span>
-      </a>
-      <?php render_share_button(base_url('courses/view.php?slug=' . $course['slug']), $course['title'], 'Share Course', 'light', (int) $course['id'], 'Share this course'); ?>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="background:var(--surface);">
-  <div class="container course-layout">
-    <div class="course-top reveal reveal-delay-1">
-      <div class="course-flat-thumb course-flat-thumb-lg">
-        <?php if (!empty($course['thumbnail_url'])): ?>
-          <img src="<?= e(asset_src($course['thumbnail_url'])) ?>" alt="">
-        <?php else: ?>
-          <div class="placeholder">Obin Academy</div>
-        <?php endif; ?>
-      </div>
-
-      <div class="course-flat-sec">
-        <div class="course-flat-sec-head"><span class="sec-eyebrow">Overview</span><h2>About this course</h2></div>
-        <div class="muted course-description"><?= format_rich_text($course['description']) ?></div>
-        <div class="course-facts">
-          <div class="fact"><div class="v"><?= count($course['modules']) ?></div><div class="k">Module<?= count($course['modules']) === 1 ? '' : 's' ?></div></div>
-          <div class="fact"><div class="v"><?= $totalLessons ?></div><div class="k">Lesson<?= $totalLessons === 1 ? '' : 's' ?></div></div>
-          <div class="fact"><div class="v"><?= e($accessFactValue) ?></div><div class="k">Access</div></div>
-          <div class="fact"><div class="v">Included</div><div class="k">Certificate</div></div>
+    <div class="cv-grid">
+      <header class="cv-hero">
+        <div class="cv-thumb">
+          <?php if (!empty($course['thumbnail_url'])): ?><img src="<?= e(asset_src($course['thumbnail_url'])) ?>" alt="">
+          <?php else: ?><i>Obin Academy</i><?php endif; ?>
+          <?php if ($cvHasSale): ?><em>On sale</em><?php endif; ?>
         </div>
-      </div>
-    </div>
+        <span class="cv-pill"><?= e($course['category_name']) ?></span>
+        <h1><?= e($course['title']) ?></h1>
+        <p class="cv-sub"><?= e($course['summary']) ?></p>
+        <div class="cv-meta">
+          <?php if ($reviewCount > 0): ?><a href="#reviews" class="cv-rate"><b>&#9733; <?= number_format($avgRating, 1) ?></b> <span>(<?= $reviewCount ?> review<?= $reviewCount === 1 ? '' : 's' ?>)</span></a><?php endif; ?>
+          <span><?php dash_icon('users'); ?><?= number_format((int) $course['student_count']) ?> student<?= (int) $course['student_count'] === 1 ? '' : 's' ?></span>
+          <span><?php dash_icon('eye'); ?><?= number_format((int) $course['view_count']) ?> view<?= (int) $course['view_count'] === 1 ? '' : 's' ?></span>
+          <?php render_share_button(base_url('courses/view.php?slug=' . $course['slug']), $course['title'], 'Share', 'light', (int) $course['id'], 'Share this course'); ?>
+        </div>
+        <a class="cv-by" href="<?= e(base_url('profile.php?id=' . $course['creator_user_id'])) ?>">
+          <span class="cv-av"><?php if (!empty($course['creator_avatar_url'])): ?><img src="<?= e(asset_src($course['creator_avatar_url'])) ?>" alt=""><?php else: ?><?= e(mb_strtoupper(mb_substr($cvSchool, 0, 1))) ?><?php endif; ?></span>
+          <span><small>Taught by</small><b><?= e($course['creator_name']) ?></b><em><?= e($cvSchool) ?> &rarr;</em></span>
+        </a>
+      </header>
 
-    <aside class="course-sidebar">
-      <?php render_enroll_panel($course, $user, $isOwner, $isEnrolled, $isInterested); ?>
-    </aside>
+      <aside class="course-sidebar cv-side" id="enroll">
+        <?php render_enroll_panel($course, $user, $isOwner, $isEnrolled, $isInterested); ?>
+      </aside>
 
-    <div class="course-rest">
-      <div class="course-flat-sec">
-        <div class="course-flat-sec-head"><span class="sec-eyebrow">Curriculum</span><h2>Inside the course</h2></div>
-        <div class="curriculum-stat"><strong><?= count($course['modules']) ?></strong> module<?= count($course['modules']) === 1 ? '' : 's' ?> &middot; <strong><?= $totalLessons ?></strong> lesson<?= $totalLessons === 1 ? '' : 's' ?></div>
-        <div class="timeline">
-          <?php foreach ($course['modules'] as $mi => $module): ?>
-            <div class="tmod reveal reveal-delay-<?= min($mi + 1, 5) ?>">
-              <div class="tmod-num"><?= $mi + 1 ?></div>
-              <details class="tmod-card" <?= $mi === 0 ? 'open' : '' ?>>
-                <summary class="tmod-summary">
-                  <span class="tmod-title"><?= e($module['title']) ?></span>
-                  <span class="tmod-count"><?= count($module['lessons']) ?> lesson<?= count($module['lessons']) === 1 ? '' : 's' ?></span>
-                  <?php dash_icon('chevron-down', 'tmod-chevron'); ?>
+      <div class="cv-rest course-rest">
+        <nav class="cv-tabs" aria-label="On this page">
+          <a href="#overview">Overview</a>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#reviews">Reviews<?= $reviewCount ? ' <span>' . $reviewCount . '</span>' : '' ?></a>
+          <a href="#comments">Discussion<?= $commentCount ? ' <span>' . $commentCount . '</span>' : '' ?></a>
+        </nav>
+
+        <section class="cv-sec" id="overview">
+          <div class="cv-facts">
+            <div><b><?= count($course['modules']) ?></b><span>Module<?= count($course['modules']) === 1 ? '' : 's' ?></span></div>
+            <div><b><?= $totalLessons ?></b><span>Lesson<?= $totalLessons === 1 ? '' : 's' ?></span></div>
+            <div><b><?= e($accessFactValue) ?></b><span>Access</span></div>
+            <div><b>Included</b><span>Certificate</span></div>
+          </div>
+          <div class="cv-h"><h2>About this course</h2></div>
+          <div class="cv-desc"><div class="course-description"><?= format_rich_text($course['description']) ?></div></div>
+        </section>
+
+        <section class="cv-sec" id="curriculum">
+          <div class="cv-h"><h2>Inside the course</h2><span><?= count($course['modules']) ?> module<?= count($course['modules']) === 1 ? '' : 's' ?> &middot; <?= $totalLessons ?> lesson<?= $totalLessons === 1 ? '' : 's' ?></span></div>
+          <div class="cv-mods">
+            <?php foreach ($course['modules'] as $mi => $module): ?>
+              <details class="cv-mod" <?= $mi === 0 ? 'open' : '' ?>>
+                <summary>
+                  <span class="cv-n"><?= $mi + 1 ?></span>
+                  <span class="cv-mt"><?= e($module['title']) ?></span>
+                  <span class="cv-mc"><?= count($module['lessons']) ?> lesson<?= count($module['lessons']) === 1 ? '' : 's' ?></span>
+                  <?php dash_icon('chevron-down', 'cv-chev'); ?>
                 </summary>
-                <div class="tmod-body-outer"><div class="tmod-body-inner">
+                <ul>
                   <?php foreach ($module['lessons'] as $lesson): ?>
-                    <div class="tlesson">
-                      <span class="tlesson-icon"><?php dash_icon($lesson['type'] === 'VIDEO' ? 'play' : 'file-text'); ?></span>
-                      <span><?= e($lesson['title']) ?></span>
-                      <span class="tlesson-dur">
-                        <?php if (!empty($lesson['duration'])): $d = (int) $lesson['duration']; ?>
-                          <?= sprintf('%d:%02d', intdiv($d, 60), $d % 60) ?>
-                        <?php else: ?>
-                          <?= $lesson['type'] === 'VIDEO' ? 'Video' : 'PDF' ?>
-                        <?php endif; ?>
-                      </span>
-                    </div>
+                    <li>
+                      <span class="cv-li"><?php dash_icon($lesson['type'] === 'VIDEO' ? 'play' : 'file-text'); ?></span>
+                      <span class="cv-lt"><?= e($lesson['title']) ?></span>
+                      <span class="cv-ld"><?php if (!empty($lesson['duration'])): $d = (int) $lesson['duration']; ?><?= sprintf('%d:%02d', intdiv($d, 60), $d % 60) ?><?php else: ?><?= $lesson['type'] === 'VIDEO' ? 'Video' : 'PDF' ?><?php endif; ?></span>
+                    </li>
                   <?php endforeach; ?>
-                </div></div>
+                </ul>
               </details>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
+            <?php endforeach; ?>
+          </div>
+        </section>
 
-      <div class="course-flat-sec" id="reviews">
-        <div class="course-flat-sec-head"><span class="sec-eyebrow">Reviews</span><h2>What learners say</h2></div>
+        <?php if (!empty($course['creator_bio']) || !empty($course['creator_headline'])): ?>
+        <section class="cv-sec" id="instructor">
+          <div class="cv-h"><h2>Your instructor</h2></div>
+          <div class="cv-inst">
+            <span class="cv-av cv-av-lg"><?php if (!empty($course['creator_avatar_url'])): ?><img src="<?= e(asset_src($course['creator_avatar_url'])) ?>" alt=""><?php else: ?><?= e(mb_strtoupper(mb_substr($course['creator_name'], 0, 1))) ?><?php endif; ?></span>
+            <div>
+              <b><?= e($course['creator_name']) ?></b>
+              <?php if (!empty($course['creator_headline'])): ?><em><?= e($course['creator_headline']) ?></em><?php endif; ?>
+              <?php if (!empty($course['creator_bio'])): ?><p><?= e(mb_strimwidth(trim($course['creator_bio']), 0, 320, '…')) ?></p><?php endif; ?>
+              <a class="cv-link" href="<?= e(base_url('profile.php?id=' . $course['creator_user_id'])) ?>">Visit <?= e($cvSchool) ?> &rarr;</a>
+            </div>
+          </div>
+        </section>
+        <?php endif; ?>
+
+        <section class="cv-sec">
+          <div class="course-flat-sec" id="reviews">
+        <div class="cv-h"><h2>What learners say</h2></div>
 
         <div class="cpanel reviews-panel">
           <div class="rev-top">
@@ -312,9 +317,11 @@ require __DIR__ . '/../includes/header.php';
           <?php endforeach; ?>
         </div>
       </div>
+        </section>
 
-<div class="course-flat-sec" id="comments">
-        <div class="course-flat-sec-head"><span class="sec-eyebrow">Discussion</span><h2>Ask, answer, compare notes</h2></div>
+        <section class="cv-sec">
+          <div class="course-flat-sec" id="comments">
+        <div class="cv-h"><h2>Questions &amp; discussion</h2></div>
 
         <div class="cpanel comments-panel" data-comments-root data-course-id="<?= (int) $course['id'] ?>" data-submit-url="<?= e(base_url('api/submit-comment.php')) ?>" data-delete-url="<?= e(base_url('api/delete-comment.php')) ?>" data-like-url="<?= e(base_url('api/toggle-comment-like.php')) ?>" data-gif-search-url="<?= e(base_url('api/search-gifs.php')) ?>">
           <div class="disc-head">
@@ -407,20 +414,25 @@ require __DIR__ . '/../includes/header.php';
           <?php endif; ?>
         </div>
       </div>
+        </section>
+      </div>
     </div>
 
     <?php if ($relatedCourses): ?>
-      <div class="course-sab">
-        <div class="sab-head"><span class="dash" aria-hidden="true"></span><h2>Students Also Bought</h2></div>
-        <p class="sab-sub">More from <?= e($course['category_name']) ?> — picked from what other learners on Obin Academy bought.</p>
-        <div class="sab-strip">
-          <div class="grid sm:grid-2">
-            <?php foreach ($relatedCourses as $rc) render_course_card($rc); ?>
-          </div>
-        </div>
-      </div>
+      <section class="cv-more">
+        <div class="cv-h"><h2>You may also like</h2><span>More in <?= e($course['category_name']) ?></span></div>
+        <div class="cv-more-grid"><?php foreach ($relatedCourses as $rc) render_course_card($rc); ?></div>
+      </section>
     <?php endif; ?>
   </div>
+</div>
+
+<?php if (!$cvHasAccess && $course['status'] === 'PUBLISHED'): ?>
+  <div class="cv-bar" data-cv-bar>
+    <div><small><?= $cvSub ? 'Monthly subscription' : 'Course price' ?></small><b><?= e($cvBarLabel) ?></b></div>
+    <a href="#enroll" class="cv-bar-btn">Enrol now</a>
+  </div>
+<?php endif; ?>
 </section>
 
 <?php if (!$user && $course['status'] === 'PUBLISHED'): ?>
