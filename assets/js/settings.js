@@ -76,3 +76,53 @@
     form.submit();
   }));
 })();
+
+/* Photos and banners straight off a phone are often 5-12 MB, which is slow to upload and over the 5 MB limit.
+   Shrink them in the browser before saving (photo up to 900px, banner up to 2000px), show "Saving…" while the
+   form is sent, and bring an error message into view. */
+(function () {
+  const form = document.querySelector('form[data-profile]');
+  if (!form) return;
+
+  const shrink = (input, maxSide) => {
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type) || typeof DataTransfer === 'undefined') return;
+      if (file.size < 600 * 1024) return;
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob(blob => {
+          if (!blob || blob.size >= file.size) return;
+          const out = new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+          const dt = new DataTransfer();
+          dt.items.add(out);
+          input.files = dt.files;
+        }, 'image/jpeg', 0.86);
+      };
+      img.onerror = () => URL.revokeObjectURL(url);
+      img.src = url;
+    });
+  };
+  const photo = form.querySelector('[data-photo-input]');
+  const banner = form.querySelector('[data-banner-input]');
+  if (photo) shrink(photo, 900);
+  if (banner) shrink(banner, 2000);
+
+  form.addEventListener('submit', () => {
+    const btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+    setTimeout(() => { btn.disabled = true; btn.textContent = 'Saving…'; }, 0);
+  });
+
+  const alertBox = document.querySelector('.se-alert');
+  if (alertBox) alertBox.scrollIntoView({ block: 'center' });
+})();
