@@ -27,3 +27,11 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/analytics.php';
+require_once __DIR__ . '/affiliates.php';
+
+// The schools-and-courses pages need their tables (migration/restore-schools.sql). Until that has been run, send anyone
+// who opens one of those pages to the campuses instead of showing an error.
+if (PHP_SAPI !== 'cli' && !schools_ready()
+    && preg_match('#^/(courses/|learn\.php|stream\.php|access\.php|profile\.php|bundle\.php|gift\.php|claim-gift\.php|certificate\.php|skills\.php|school-followers\.php|become-creator\.php|dashboard/creator/|dashboard/gifts\.php|dashboard/learner/(courses|following|payment-plans|subscriptions)\.php|dashboard/admin/(creators?|creator-applications|invite-creator|courses|course-review|withdrawals|categories|comments|content-health|payment-plans|shares|affiliate-applications)\.php)#', current_path())) {
+    redirect('/campuses.php');
+}

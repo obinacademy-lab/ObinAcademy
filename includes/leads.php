@@ -257,3 +257,30 @@ function lead_whatsapp_url(string $name, string $leadType): string {
     $message = "Hi! I'm {$name}. I just signed up on Obin Academy and I'd like help choosing a campus.";
     return 'https://wa.me/256775361998?text=' . urlencode($message);
 }
+
+/** Distinct courses a visitor has viewed, resolved to real titles — same slug-parsing approach as the admin analytics page. */
+function get_lead_courses_viewed(?string $visitorId): array {
+    if (!$visitorId) return [];
+    $rows = db_all(
+        "SELECT DISTINCT path FROM visitor_pageviews WHERE visitor_id = ? AND path LIKE '%/courses/view.php?%'",
+        [$visitorId]
+    );
+    $slugs = [];
+    foreach ($rows as $r) {
+        $query = parse_url($r['path'], PHP_URL_QUERY) ?: '';
+        parse_str($query, $params);
+        if (!empty($params['slug'])) $slugs[$params['slug']] = true;
+    }
+    if (!$slugs) return [];
+    $slugList = array_keys($slugs);
+    $placeholders = implode(',', array_fill(0, count($slugList), '?'));
+    return db_all("SELECT slug, title FROM courses WHERE slug IN ($placeholders)", $slugList);
+}
+
+/** Courses genuinely on sale right now — for the day-7 email. Never a fabricated "limited time" claim. */
+function get_courses_on_sale(int $limit = 3): array {
+    return get_course_cards(
+        'c.sale_price IS NOT NULL AND c.sale_price > 0 AND c.sale_price < c.price AND (c.sale_ends_at IS NULL OR c.sale_ends_at > NOW())',
+        [], 'c.created_at DESC', $limit
+    );
+}

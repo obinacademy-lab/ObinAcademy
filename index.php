@@ -23,6 +23,15 @@ $dayPrices = $hasDay ? array_filter(array_map(fn($c) => (float) $c['daily_price'
 $dayFrom = $dayPrices ? min($dayPrices) : 0.0;
 $perDay = fn(float $v) => format_money(round($v / 30 / 100) * 100);
 
+// Schools: creators selling courses in their own school. Shown once the marketplace tables exist.
+$schoolsOn = schools_ready();
+$schools = [];
+if ($schoolsOn) {
+    require __DIR__ . '/includes/data.php';
+    try { $schools = search_schools('', '', 'popular', 3, 0); } catch (Throwable $e) { $schools = []; }
+}
+$creatorShare = defined('PLATFORM_FEE_RATE') ? (int) round((1 - PLATFORM_FEE_RATE) * 100) : 90;
+
 $pageTitle = 'Obin Academy Campuses — Learn a skill that pays, in 12 months';
 $pageDescription = 'Join an Obin Academy campus: a year-long programme with a professor who does it for a living. Step-by-step lessons, a live class every week and a private community'
     . ($fromText ? ', from ' . $fromText . ' a month' : '') . ', paid with MTN or Airtel Money.';
@@ -99,6 +108,16 @@ $plans[] = ['Yearly', $yearFrom > 0 ? format_money($yearFrom) : '—', '12 month
     <?php endif; ?>
   </div></section>
 
+  <?php if ($schoolsOn): ?>
+  <section class="b-sec b-schools" id="schools"><div class="b-w">
+    <div class="b-sh"><span class="b-eb">Schools</span><h2>Learn from <i>creators.</i> Or open your own school.</h2><p class="b-lead">Schools are run by people who do the work. Each sells its own courses, paid once with MTN or Airtel Money, and yours to keep.</p></div>
+    <?php if ($schools): ?>
+      <div class="b-cgrid"><?php foreach ($schools as $sc) echo br_school_card($sc); ?></div>
+      <p class="b-note"><a href="<?= e(base_url('courses/index.php')) ?>" style="color:var(--link);font-weight:600">Browse all schools →</a></p>
+    <?php endif; ?>
+    <div class="b-cta b-cta-school" style="margin-top:<?= $schools ? '40' : '0' ?>px"><div><h2>Teach what you know. Open your school.</h2><p>Build your own school on Obin Academy, sell your courses and keep <?= (int) $creatorShare ?>% of every sale. We handle payments, certificates and your page.</p></div><a class="b-btn a lg" href="<?= e(base_url('become-creator.php')) ?>">Open your school <?= br_ic('arrow') ?></a></div>
+  </div></section>
+  <?php endif; ?>
   <section class="b-sec alt" id="inside"><div class="b-w">
     <div class="b-sh"><span class="b-eb">What you get</span><h2>Everything inside <i>one campus.</i></h2><p class="b-lead">One membership opens all of it for your campus, on your phone or computer.</p></div>
     <div class="b-feat"><?php foreach ($inside as [$ic, $title, $text]): ?><div><i><?= br_ic($ic) ?></i><b><?= e($title) ?></b><span><?= e($text) ?></span></div><?php endforeach; ?></div>

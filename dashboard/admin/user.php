@@ -18,8 +18,8 @@ $memberships = campuses_ready() ? db_all(
     [$id]
 ) : [];
 $payments = db_all(
-    'SELECT p.*, u.name AS payer_name, u.email AS payer_email, ca.name AS campus_name, ca.slug AS campus_slug '
-    . ADMIN_PAYMENT_FROM . ' WHERE p.user_id = ? ORDER BY p.created_at DESC, p.id DESC LIMIT 20',
+    'SELECT p.*, u.name AS payer_name, u.email AS payer_email, ca.name AS campus_name, ca.slug AS campus_slug' . admin_payment_course_col() . ' '
+    . admin_payment_from() . ' WHERE p.user_id = ? ORDER BY p.created_at DESC, p.id DESC LIMIT 20',
     [$id]
 );
 $spent = (float) (db_one("SELECT COALESCE(SUM(amount),0) AS n FROM payments WHERE user_id = ? AND status = 'SUCCESS'", [$id])['n'] ?? 0);

@@ -46,7 +46,7 @@ function format_max_size(int $bytes): string {
  * Saves an uploaded file ($_FILES['field']) and returns a reference to it:
  * a web-relative URL for thumbnails, or an opaque private storage key
  * (e.g. "videos/<uuid>.mp4") for lesson videos/pdfs — resolved later via
- * resolve_private_path() and served only through campus-media.php.
+ * resolve_private_path() and served only through stream.php.
  *
  * @throws RuntimeException on validation or filesystem failure.
  */

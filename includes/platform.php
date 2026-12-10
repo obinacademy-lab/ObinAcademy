@@ -10,13 +10,16 @@ const PL_WHATSAPP_URL = 'https://wa.me/256775361998';
 
 /** The main navigation: [label, href, paths that count as "on"]. */
 function pl_nav_items(): array {
-    return [
+    $items = [
         ['Campuses', 'campuses.php', ['/campuses.php', '/campus.php', '/index.php', '/']],
+        ['Schools', 'courses/index.php', ['/courses/index.php', '/courses/view.php', '/profile.php', '/become-creator.php', '/bundle.php']],
         ['Teach', 'teach.php', ['/teach.php']],
         ['Earn', 'become-affiliate.php', ['/become-affiliate.php']],
         ['About', 'about.php', ['/about.php']],
         ['Contact', 'contact.php', ['/contact.php']],
     ];
+    if (!schools_ready()) $items = array_values(array_filter($items, fn($i) => $i[0] !== 'Schools'));
+    return $items;
 }
 
 function pl_logo(): void {
@@ -175,6 +178,7 @@ function pl_render_footer(?array $user): void {
           <h4>Learn</h4>
           <ul>
             <li><a href="<?= e(base_url('campuses.php')) ?>">All campuses</a></li>
+            <?php if (schools_ready()): ?><li><a href="<?= e(base_url('courses/index.php')) ?>">Browse schools</a></li><?php endif; ?>
             <li><a href="<?= e(base_url('index.php#how')) ?>">How it works</a></li>
             <li><a href="<?= e(base_url('index.php#prices')) ?>">Pricing</a></li>
             <li><a href="<?= e(base_url('index.php#faq')) ?>">Questions</a></li>
@@ -184,6 +188,7 @@ function pl_render_footer(?array $user): void {
           <h4>Earn</h4>
           <ul>
             <li><a href="<?= e(base_url('teach.php')) ?>">Teach at Obin Academy</a></li>
+            <?php if (schools_ready()): ?><li><a href="<?= e(base_url('become-creator.php')) ?>">Open your school</a></li><?php endif; ?>
             <li><a href="<?= e(base_url('become-affiliate.php')) ?>">Become an affiliate</a></li>
             <li><a href="<?= e(WHATSAPP_COMMUNITY_URL) ?>" target="_blank" rel="noopener noreferrer">Community</a></li>
           </ul>

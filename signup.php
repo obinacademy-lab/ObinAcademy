@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
-require __DIR__ . '/includes/affiliates.php';
+require_once __DIR__ . '/includes/affiliates.php';
 
 if (is_logged_in()) redirect('/dashboard.php');
 

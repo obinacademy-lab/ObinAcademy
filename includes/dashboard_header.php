@@ -19,12 +19,42 @@ $navByRole = [
     'LEARNER' => [
         'Learning' => [
             ['/dashboard/learner/index.php', 'My Campuses', 'graduation-cap'],
-            ['/campuses.php', 'All campuses', 'book-open'],
+            ['/dashboard/learner/courses.php', 'My Courses', 'book-open'],
+            ['/campuses.php', 'All campuses', 'layout-dashboard'],
+            ['/dashboard/learner/following.php', 'Following', 'users'],
+        ],
+        'Payments' => [
+            ['/dashboard/learner/subscriptions.php', 'My Subscriptions', 'wallet'],
+            ['/dashboard/learner/payment-plans.php', 'Payment Plans', 'tag'],
+            ['/dashboard/gifts.php', 'Gifts Sent', 'gift'],
         ],
         'Earn' => [
             ['/dashboard/learner/affiliate.php', 'My Referrals', 'users'],
         ],
         'Account' => [
+            ['/dashboard/settings.php', 'Settings', 'settings'],
+        ],
+    ],
+    'CREATOR' => [
+        'Courses' => [
+            ['/dashboard/creator/index.php', 'Studio', 'layout-dashboard'],
+            ['/dashboard/creator/course-build.php', 'Create Course', 'plus-circle'],
+            ['/dashboard/creator/bundles.php', 'Bundles', 'layout-dashboard'],
+        ],
+        'Students & Growth' => [
+            ['/dashboard/creator/students.php', 'My Students', 'users'],
+            ['/dashboard/creator/viewers.php', 'Course Viewers', 'eye'],
+            ['/dashboard/creator/leads.php', 'My Leads', 'user-plus'],
+            ['/dashboard/creator/shares.php', 'Course Shares', 'share'],
+            ['/dashboard/creator/coupons.php', 'Coupons', 'tag'],
+        ],
+        'Money' => [
+            ['/dashboard/creator/earnings.php', 'Earnings', 'wallet'],
+            ['/dashboard/gifts.php', 'Gifts Sent', 'gift'],
+        ],
+        'Account' => [
+            ['/dashboard/learner/index.php', 'My Campuses', 'graduation-cap'],
+            ['/dashboard/learner/courses.php', 'My Courses', 'book-open'],
             ['/dashboard/settings.php', 'Settings', 'settings'],
         ],
     ],
@@ -39,6 +69,17 @@ $navByRole = [
             ['/dashboard/admin/campuses.php', 'Campuses', 'graduation-cap'],
             ['/dashboard/admin/professor-pay.php', 'Professor Pay', 'banknote'],
             ['/dashboard/admin/instructor-applications.php', 'Teach Applications', 'user-plus'],
+        ],
+        'Schools' => [
+            ['/dashboard/admin/creators.php', 'Creators', 'graduation-cap'],
+            ['/dashboard/admin/invite-creator.php', 'Invite creator', 'user-plus'],
+            ['/dashboard/admin/creator-applications.php', 'Creator Applications', 'user-plus'],
+            ['/dashboard/admin/courses.php', 'Courses', 'book-open'],
+            ['/dashboard/admin/withdrawals.php', 'Withdrawals', 'banknote'],
+            ['/dashboard/admin/categories.php', 'Categories', 'tag'],
+            ['/dashboard/admin/comments.php', 'Comments', 'message-square'],
+            ['/dashboard/admin/payment-plans.php', 'Payment Plans', 'clock'],
+            ['/dashboard/admin/content-health.php', 'Content Health', 'clipboard-check'],
         ],
         'Manage' => [
             ['/dashboard/admin/users.php', 'Users', 'users'],
@@ -55,7 +96,13 @@ $navByRole = [
     ],
 ];
 // Anyone who is not an admin uses the learner dashboard (there are no other roles any more).
-$navGroups = $navByRole[$user['role'] === 'ADMIN' ? 'ADMIN' : 'LEARNER'];
+$roleKey = $user['role'] === 'ADMIN' ? 'ADMIN' : ($user['role'] === 'CREATOR' ? 'CREATOR' : 'LEARNER');
+$navGroups = $navByRole[$roleKey];
+if (!schools_ready()) {
+    // Before migration/restore-schools.sql has run: no course pages in the menus.
+    unset($navGroups['Payments'], $navGroups['Schools'], $navGroups['Courses'], $navGroups['Students & Growth'], $navGroups['Money']);
+    foreach ($navGroups as $g => $items) $navGroups[$g] = array_values(array_filter($items, fn($it) => !preg_match('#/(courses|following)\.php$#', $it[0])));
+}
 $currentPath = current_path();
 
 // Live counts shown as badges on the relevant nav item, and a small
@@ -118,7 +165,13 @@ if ($user['role'] === 'ADMIN') {
   <?php require __DIR__ . '/pwa-head.php'; ?>
 </head>
 <body class="pl pl-dashbody">
-<div class="dash dash-premium pl-dash theme-<?= e(dashboard_theme_for_user($user)) ?> <?= e($dashClass ?? '') ?>">
+<?php
+// The schools-and-courses pages (Studio, My Courses, the admin school tools) were built for the light dashboard theme; the
+// campus dashboards keep their own look. Pick the theme from the page being shown.
+$lightPage = (bool) preg_match('#^/dashboard/(creator/|gifts\.php$|learner/(courses|following|subscriptions|payment-plans)\.php$|admin/(creators?|creator-applications|invite-creator|courses|course-review|withdrawals|categories|comments|content-health|payment-plans|shares|affiliate-applications)\.php$)#', $currentPath);
+$themeName = $lightPage ? 'light' : dashboard_theme_for_user($user);
+?>
+<div class="dash dash-premium pl-dash theme-<?= e($themeName) ?> <?= e($dashClass ?? '') ?>">
   <div class="dash-main">
 <?php
 $plSearch = '';
@@ -172,7 +225,7 @@ pl_render_head($user, [
         ['logout.php', 'Sign Out', '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>', true],
     ],
 ]);
-pl_render_tabs($user['role'] === 'ADMIN' ? $navGroups : ['Menu' => array_merge(...array_values($navGroups))], $navBadges);
+pl_render_tabs(in_array($user['role'], ['ADMIN', 'CREATOR'], true) ? $navGroups : ['Menu' => array_merge(...array_values($navGroups))], $navBadges);
 ?>
     <div class="dash-content">
       <?php

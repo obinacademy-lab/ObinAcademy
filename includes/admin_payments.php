@@ -9,6 +9,13 @@
 
 const ADMIN_PAYMENT_TYPES = [
     'CAMPUS_MEMBERSHIP' => 'Campus',
+    'COURSE_PURCHASE' => 'Course',
+    'BUNDLE_PURCHASE' => 'Bundle',
+    'SCHOOL_SUBSCRIPTION' => 'School subscription',
+    'INSTALLMENT_PAYMENT' => 'Instalment',
+    'COURSE_GIFT' => 'Gift',
+    'SUBSCRIPTION' => 'Subscription',
+    'PREMIUM_UPGRADE' => 'Upgrade',
 ];
 
 /** A payment still PENDING after this many minutes is "stuck": the buyer left or the prompt expired. */
@@ -48,32 +55,45 @@ function admin_payment_where(array $f): array {
     return [implode(' AND ', $where), $params];
 }
 
-const ADMIN_PAYMENT_FROM = "
+/** FROM + joins for the payments list. The course is joined in only once the marketplace tables exist. */
+function admin_payment_from(): string {
+    return "
     FROM payments p
     LEFT JOIN users u ON u.id = p.user_id
-    LEFT JOIN campuses ca ON ca.id = p.campus_id";
+    LEFT JOIN campuses ca ON ca.id = p.campus_id" . (schools_ready() ? "
+    LEFT JOIN courses co ON co.id = p.course_id" : '');
+}
+
+/** The extra select column for the course title (empty before the marketplace tables exist). */
+function admin_payment_course_col(): string {
+    return schools_ready() ? ', co.title AS course_title' : ', NULL AS course_title';
+}
 
 function admin_count_payments(array $f): int {
     [$sql, $params] = admin_payment_where($f);
-    return (int) db_one('SELECT COUNT(*) AS n ' . ADMIN_PAYMENT_FROM . ' WHERE ' . $sql, $params)['n'];
+    return (int) db_one('SELECT COUNT(*) AS n ' . admin_payment_from() . ' WHERE ' . $sql, $params)['n'];
 }
 
 function admin_get_payments(array $f, int $limit, int $offset = 0): array {
     [$sql, $params] = admin_payment_where($f);
     return db_all(
-        'SELECT p.*, u.name AS payer_name, u.email AS payer_email, ca.name AS campus_name, ca.slug AS campus_slug '
-        . ADMIN_PAYMENT_FROM . ' WHERE ' . $sql . ' ORDER BY p.created_at DESC, p.id DESC LIMIT ' . (int) $limit . ' OFFSET ' . (int) $offset,
+        'SELECT p.*, u.name AS payer_name, u.email AS payer_email, ca.name AS campus_name, ca.slug AS campus_slug' . admin_payment_course_col() . ' '
+        . admin_payment_from() . ' WHERE ' . $sql . ' ORDER BY p.created_at DESC, p.id DESC LIMIT ' . (int) $limit . ' OFFSET ' . (int) $offset,
         $params
     );
 }
 
 /** One payment with the same joined columns as the list (used by the reminder buttons). */
 function admin_get_payment(int $id): ?array {
-    return db_one('SELECT p.*, u.name AS payer_name, u.email AS payer_email, ca.name AS campus_name, ca.slug AS campus_slug ' . ADMIN_PAYMENT_FROM . ' WHERE p.id = ?', [$id]);
+    return db_one('SELECT p.*, u.name AS payer_name, u.email AS payer_email, ca.name AS campus_name, ca.slug AS campus_slug' . admin_payment_course_col() . ' ' . admin_payment_from() . ' WHERE p.id = ?', [$id]);
 }
 
 /** What a payment was for, in words: "Campus: Crypto Trading (yearly)". */
 function admin_payment_what(array $p): string {
+    if (($p['type'] ?? 'CAMPUS_MEMBERSHIP') !== 'CAMPUS_MEMBERSHIP') {
+        $label = ADMIN_PAYMENT_TYPES[$p['type']] ?? 'Payment';
+        return $label . (!empty($p['course_title']) ? ': ' . $p['course_title'] : '');
+    }
     return 'Campus: ' . ($p['campus_name'] ?? 'a campus') . (!empty($p['campus_plan']) ? ' (' . strtolower($p['campus_plan']) . ')' : '');
 }
 
@@ -94,4 +114,65 @@ function admin_payment_health(): array {
     $attempts = $row['success_30d'] + $row['failed_30d'];
     $row['success_rate'] = $attempts > 0 ? round($row['success_30d'] / $attempts * 100) : null;
     return $row;
+}
+
+/** "Campus: Crypto Trading (yearly)". Looked up per row so the list never depends on the campuses table existing. */
+function admin_campus_payment_label(array $p): string {
+    static $names = null;
+    if ($names === null) {
+        try { $names = array_column(db_all('SELECT id, name FROM campuses'), 'name', 'id'); } catch (Throwable $e) { $names = []; }
+    }
+    $name = $names[(int) ($p['campus_id'] ?? 0)] ?? 'a campus';
+    return 'Campus: ' . $name . (!empty($p['campus_plan']) ? ' (' . strtolower($p['campus_plan']) . ')' : '');
+}
+
+/** Plans / subscriptions that need a human: past due, in grace, or already defaulted. */
+function admin_plan_health(): array {
+    $inst = db_one(
+        "SELECT COALESCE(SUM(status IN ('ACTIVE','GRACE') AND next_due_at < NOW()), 0) AS overdue,
+                COALESCE(SUM(status = 'DEFAULTED'), 0) AS defaulted,
+                COALESCE(SUM(status IN ('ACTIVE','GRACE')), 0) AS open_plans
+         FROM installment_plans"
+    );
+    $subs = db_one("SELECT COALESCE(SUM(status = 'GRACE'), 0) AS in_grace, COALESCE(SUM(status IN ('ACTIVE','GRACE')), 0) AS live FROM school_subscriptions");
+    return [
+        'overdue' => (int) $inst['overdue'], 'defaulted' => (int) $inst['defaulted'], 'open_plans' => (int) $inst['open_plans'],
+        'subs_in_grace' => (int) $subs['in_grace'], 'subs_live' => (int) $subs['live'],
+    ];
+}
+
+/** Installment plans for the monitor: view = attention | active | completed | all. */
+function admin_get_installment_plans(string $view, int $limit = 200): array {
+    $where = match ($view) {
+        'active' => "ip.status IN ('ACTIVE','GRACE')",
+        'completed' => "ip.status = 'COMPLETED'",
+        'all' => '1=1',
+        default => "(ip.status = 'DEFAULTED' OR (ip.status IN ('ACTIVE','GRACE') AND ip.next_due_at < NOW()) OR ip.status = 'GRACE')",
+    };
+    return db_all(
+        "SELECT ip.*, u.name AS learner_name, u.email AS learner_email, c.title AS course_title,
+                COALESCE(cr.school_name, cr.name) AS creator_label
+         FROM installment_plans ip
+         JOIN users u ON u.id = ip.learner_id
+         JOIN courses c ON c.id = ip.course_id
+         JOIN users cr ON cr.id = ip.creator_id
+         WHERE $where ORDER BY ip.next_due_at ASC LIMIT " . (int) $limit
+    );
+}
+
+function admin_get_school_subscriptions(string $view, int $limit = 200): array {
+    $where = match ($view) {
+        'active' => "ss.status IN ('ACTIVE','GRACE')",
+        'ended' => "ss.status IN ('EXPIRED','CANCELED')",
+        'all' => '1=1',
+        default => "ss.status = 'GRACE'",
+    };
+    return db_all(
+        "SELECT ss.*, u.name AS learner_name, u.email AS learner_email, COALESCE(cr.school_name, cr.name) AS creator_label, c.title AS course_title
+         FROM school_subscriptions ss
+         JOIN users u ON u.id = ss.learner_id
+         JOIN users cr ON cr.id = ss.creator_id
+         LEFT JOIN courses c ON c.id = ss.course_id
+         WHERE $where ORDER BY ss.current_period_ends_at ASC LIMIT " . (int) $limit
+    );
 }

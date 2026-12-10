@@ -65,6 +65,7 @@ require __DIR__ . '/includes/header.php';
         <div class="acts">
           <a class="tx-btn solid" href="#apply">Apply to teach <?= $arr ?></a>
           <a class="tx-btn" href="#role">See the role</a>
+          <?php if (schools_ready()): ?><a class="tx-btn" href="<?= e(base_url('become-creator.php')) ?>">Or sell your own courses</a><?php endif; ?>
         </div>
         <div class="rule" aria-hidden="true"></div>
         <div class="tx-facts">
