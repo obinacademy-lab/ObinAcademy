@@ -77,18 +77,9 @@ body:has(.br.sp3){background:#f7f6f3}
 .br .sp3-social>span{font:600 14px var(--sans);color:var(--mute)}
 .br .sp3-social .creator-social{display:flex;gap:10px;flex-wrap:wrap}
 
-/* thin footer, the same as the home page */
-.pl-tf{background:transparent;padding:30px 0 0}
-body:has(.br.sp3) .pl-tf{background:#f7f6f3}
-.pl-tf-in{max-width:1120px;margin:0 auto;padding:6px 24px 40px;display:flex;justify-content:flex-end}
-.pl-tf nav{display:flex;gap:22px;flex-wrap:wrap;font:600 13.5px var(--font-sans,inherit)}
-.pl-tf a{color:#6b7088}
-.pl-tf a:hover{color:#0b00ff}
-
 @media(max-width:900px){
   .br .sp3-grid{grid-template-columns:1fr;gap:22px}
   .br .sp3-bundles{grid-template-columns:1fr}
-  .pl-tf-in{justify-content:center}
 }
 @media(max-width:640px){
   .br .sp3-banner{aspect-ratio:16/8;border-radius:18px}
