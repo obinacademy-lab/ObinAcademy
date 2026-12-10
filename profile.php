@@ -32,7 +32,7 @@ $teaching = $isCreator ? get_course_cards('c.creator_id = ?', [$profileId], 'c.c
 $publishedBundles = $isCreator ? array_values(array_filter(get_bundles_for_creator($profileId), fn($b) => $b['status'] === 'PUBLISHED')) : [];
 // No school_cover_url of their own yet — borrow a thumbnail from one of
 // their own published courses instead of showing a bare flat hero.
-$schoolCoverUrl = $isCreator ? ($profile['school_cover_url'] ?: get_creator_fallback_thumbnail($profileId)) : null;
+$schoolCoverUrl = $isCreator ? ($profile['school_cover_url'] ?: null) : null;
 $schoolLabel = $profile['school_name'] ?: $profile['name'];
 $followerCount = $isCreator ? get_school_follower_count($profileId) : 0;
 $isFollowing = $isCreator && $user && !$isMe && is_following_school((int) $user['id'], $profileId);

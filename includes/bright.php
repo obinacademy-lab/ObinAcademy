@@ -55,17 +55,15 @@ function br_ic(string $name): string {
  */
 function br_school_card(array $school): string {
     $label = $school['school_name'] ?: $school['name'];
-    $cover = $school['school_cover_url'] ?: ($school['fallback_thumbnail_url'] ?? null);
+    $cover = $school['school_cover_url'] ?: null;
     $sub = ($school['pricing_model'] ?? 'PER_COURSE') === 'MONTHLY_SUBSCRIPTION';
     $courses = (int) $school['course_count'];
     $students = (int) $school['student_count'];
-    $from = (float) ($school['min_price'] ?? 0);
-    $price = $sub ? '<b>' . e(format_money((float) $school['school_monthly_price'])) . ' <small>/ month</small></b>'
-        : ($from > 0 ? '<b>' . e(format_money($from)) . ' <small>from</small></b>' : '<b>Free</b>');
+
     $im = $cover ? '<img src="' . e(asset_src($cover)) . '" alt="" loading="lazy">' : '<span class="b-initial">' . e(mb_strtoupper(mb_substr($label, 0, 1))) . '</span>';
     $meta = $courses . ' course' . ($courses === 1 ? '' : 's') . ($students > 0 ? ' · ' . $students . ' student' . ($students === 1 ? '' : 's') : '');
     return '<a class="b-card" href="' . e(base_url('profile.php?id=' . (int) $school['id'])) . '">'
         . '<div class="b-im">' . $im . '<span class="b-tag">School</span></div>'
         . '<div class="b-bd"><div class="b-tx"><h3>' . e($label) . '</h3><p>' . e(trim((string) ($school['headline'] ?? '')) ?: 'Courses by ' . $school['name']) . '</p></div>'
-        . '<div class="b-pr"><div>' . $price . '<span>' . e($meta) . '</span></div><span class="b-go">Visit school ' . br_ic('arrow') . '</span></div></div></a>';
+        . '<div class="b-pr"><div><span class="b-meta">' . e($meta) . '</span></div><span class="b-go">Visit school ' . br_ic('arrow') . '</span></div></div></a>';
 }

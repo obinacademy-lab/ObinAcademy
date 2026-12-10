@@ -11,6 +11,7 @@ require __DIR__ . '/../includes/bootstrap.php';
 require __DIR__ . '/../includes/storage.php';
 $user = require_login();
 $isProf = false;
+$isCreator = in_array($user['role'], ['CREATOR', 'ADMIN'], true);
 
 $errors = [];
 $pwErrors = [];
@@ -42,7 +43,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('formName') === 'password') {
     }
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !in_array(post('formName'), ['theme', 'password', 'sound'], true)) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('formName') === 'school' && $isCreator) {
+    csrf_verify();
+    $schoolName = trim(post('schoolName'));
+    if (mb_strlen($schoolName) > 120) $schoolName = mb_substr($schoolName, 0, 120);
+    $coverUrl = null;
+    if (!empty($_FILES['schoolCover']['name'])) {
+        try {
+            $coverUrl = save_upload($_FILES['schoolCover'], 'thumbnails');
+        } catch (Throwable $e) {
+            $errors[] = $e->getMessage();
+        }
+    }
+    if (!$errors) {
+        $params = [$schoolName ?: null];
+        if ($coverUrl) $params[] = $coverUrl;
+        $params[] = $user['id'];
+        db_run('UPDATE users SET school_name=?' . ($coverUrl ? ', school_cover_url=?' : '') . ' WHERE id=?', $params);
+        flash_set('success', 'Your school has been updated.');
+        redirect('/dashboard/settings.php#school');
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !in_array(post('formName'), ['theme', 'password', 'sound', 'school'], true)) {
     csrf_verify();
     $name = trim(post('name'));
     $phone = trim(post('phone'));
@@ -126,6 +149,44 @@ require __DIR__ . '/../includes/dashboard_header.php';
       <p class="se-why"><?= $pct === 100 ? 'Your profile is complete. Learners and creators see your photo and headline.' : 'A photo and headline help learners and creators know who you are in campus communities. Your phone number is used for renewal reminders and as your Mobile Money number.' ?></p>
     </div>
   </section>
+
+  <?php if ($isCreator): ?>
+  <section class="acx-sec acx-slam" style="--i:1;margin-bottom:22px" id="school">
+    <div class="se-h"><div><h2>Your school</h2><p>The name and banner shown on your school page and in the schools list. Your profile photo (below) is the separate round logo.</p></div></div>
+    <form method="post" enctype="multipart/form-data" class="se-form">
+      <?= csrf_field() ?><input type="hidden" name="formName" value="school">
+      <div class="se-upload" style="grid-template-columns:1fr">
+        <div style="width:100%">
+          <b>School banner</b>
+          <small>A wide picture works best (about 1600 × 500). PNG, JPG or WebP, up to <?= e(format_max_size(UPLOAD_MAX_BYTES['thumbnails'])) ?>. This is what visitors see for your school, not your course thumbnails.</small>
+          <span data-banner-box style="display:block;width:100%;aspect-ratio:16/5;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#0b00ff,#2a1fff 55%,#070b24);margin:8px 0">
+            <?php if (!empty($user['school_cover_url'])): ?><img src="<?= e(asset_src($user['school_cover_url'])) ?>" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><?php endif; ?>
+          </span>
+          <label class="se-btn ghost sm" for="schoolCover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-banner-label><?= !empty($user['school_cover_url']) ? 'Change banner' : 'Upload banner' ?></span></label>
+          <input id="schoolCover" name="schoolCover" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="se-file" data-banner-input>
+        </div>
+      </div>
+      <div class="se-grid">
+        <label for="schoolName">School name<input id="schoolName" name="schoolName" type="text" maxlength="120" placeholder="e.g. <?= e($user['name']) ?>'s School" value="<?= e($user['school_name'] ?? '') ?>"><small class="hint">Leave blank to use your own name.</small></label>
+      </div>
+      <div class="se-actions"><button type="submit" class="se-btn lime">Save school <span>→</span></button></div>
+    </form>
+    <script>
+      (() => {
+        const input = document.querySelector('[data-banner-input]'), box = document.querySelector('[data-banner-box]'), label = document.querySelector('[data-banner-label]');
+        if (!input || !box) return;
+        input.addEventListener('change', () => {
+          const f = input.files && input.files[0];
+          if (!f) return;
+          let img = box.querySelector('img');
+          if (!img) { img = document.createElement('img'); img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block'; box.appendChild(img); }
+          img.src = URL.createObjectURL(f);
+          if (label) label.textContent = 'Change banner';
+        });
+      })();
+    </script>
+  </section>
+  <?php endif; ?>
 
   <div class="se-cols">
     <section class="acx-sec acx-slam" style="--i:2" id="profile">

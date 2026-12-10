@@ -25,7 +25,7 @@ function render_school_card(array $school): void {
     // No school_cover_url of its own yet — borrow a course thumbnail
     // (get_school_cards()'s fallback_thumbnail_url) rather than showing the
     // plain placeholder box.
-    $coverUrl = $school['school_cover_url'] ?: ($school['fallback_thumbnail_url'] ?? null);
+    $coverUrl = $school['school_cover_url'] ?: null;
     ?>
     <a href="<?= e(base_url('profile.php?id=' . $school['id'])) ?>" class="home-discover-card reveal">
       <div class="thumb">
@@ -34,11 +34,6 @@ function render_school_card(array $school): void {
         <?php else: ?>
           <div class="placeholder">Obin Academy</div>
         <?php endif; ?>
-        <span class="price-tag">
-          <?php if ($isSubscription): ?><?= e(format_money((float) $school['school_monthly_price'])) ?>/mo
-          <?php elseif (!empty($school['min_price']) && (float) $school['min_price'] > 0): ?>From <?= e(format_money((float) $school['min_price'])) ?>
-          <?php else: ?>Free<?php endif; ?>
-        </span>
       </div>
       <div class="body">
         <div class="school-id">
