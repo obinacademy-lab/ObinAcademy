@@ -118,43 +118,57 @@ function pl_render_footer(?array $user): void {
     ?>
   <footer class="pl-ft">
     <div class="pl-w">
-      <div class="pl-ft-cols">
-        <div class="pl-ft-about">
-          <?php pl_logo(); ?>
-          <p>The marketplace where creators open a school and sell their courses.</p>
-          <div class="pl-pay"><img src="<?= e(versioned_asset('assets/img/trust-mtn-logo.jpg')) ?>" alt="MTN Mobile Money" width="28" height="28" loading="lazy"><img src="<?= e(versioned_asset('assets/img/trust-airtel-logo.png')) ?>" alt="Airtel Money" width="28" height="28" loading="lazy"></div>
+      <div class="pl-ft-card">
+        <div class="pl-ft-top">
+          <div>
+            <h3>Have something to teach?</h3>
+            <p>Open your school and keep <?= (int) round((1 - PLATFORM_FEE_RATE) * 100) ?>% of every sale.</p>
+          </div>
+          <div class="pl-ft-cta">
+            <a class="pl-btn a" href="<?= e(base_url('become-creator.php')) ?>">Open your school</a>
+            <a class="pl-ft-ghost" href="<?= e(base_url('courses/index.php')) ?>">Browse schools</a>
+          </div>
         </div>
-        <div>
-          <h4>Learn</h4>
-          <ul>
-            <li><a href="<?= e(base_url('courses/index.php')) ?>">Browse schools</a></li>
-            <li><a href="<?= e(base_url('index.php#categories')) ?>">Topics</a></li>
-            <li><a href="<?= e(base_url('index.php#how')) ?>">How it works</a></li>
-            <li><a href="<?= e(base_url('index.php#prices')) ?>">Pricing</a></li>
-            <li><a href="<?= e(base_url('index.php#faq')) ?>">Questions</a></li>
-          </ul>
+
+        <div class="pl-ft-cols">
+          <div class="pl-ft-about">
+            <?php pl_logo(); ?>
+            <p>The marketplace where creators open a school and sell their courses.</p>
+            <div class="pl-pay"><img src="<?= e(versioned_asset('assets/img/trust-mtn-logo.jpg')) ?>" alt="MTN Mobile Money" width="28" height="28" loading="lazy"><img src="<?= e(versioned_asset('assets/img/trust-airtel-logo.png')) ?>" alt="Airtel Money" width="28" height="28" loading="lazy"></div>
+          </div>
+          <nav aria-label="Learn">
+            <h4>Learn</h4>
+            <ul>
+              <li><a href="<?= e(base_url('courses/index.php')) ?>">Browse schools</a></li>
+              <li><a href="<?= e(base_url('index.php#categories')) ?>">Topics</a></li>
+              <li><a href="<?= e(base_url('index.php#how')) ?>">How it works</a></li>
+              <li><a href="<?= e(base_url('index.php#faq')) ?>">Questions</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Teach and earn">
+            <h4>Teach &amp; earn</h4>
+            <ul>
+              <li><a href="<?= e(base_url('become-creator.php')) ?>">Open your school</a></li>
+              <li><a href="<?= e(base_url('become-affiliate.php')) ?>">Become an affiliate</a></li>
+              <li><a href="<?= e(WHATSAPP_COMMUNITY_URL) ?>" target="_blank" rel="noopener noreferrer">Community</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Company">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="<?= e(base_url('about.php')) ?>">About us</a></li>
+              <li><a href="<?= e(base_url('contact.php')) ?>">Contact us</a></li>
+              <li><?php if ($user): ?><a href="<?= e(base_url('dashboard.php')) ?>">Dashboard</a><?php else: ?><a href="<?= e(base_url('login.php')) ?>">Sign in</a><?php endif; ?></li>
+              <li><a href="#" data-install-app hidden>Install the app</a></li>
+            </ul>
+          </nav>
         </div>
-        <div>
-          <h4>Earn</h4>
-          <ul>
-            <li><a href="<?= e(base_url('become-creator.php')) ?>">Open your school</a></li>
-            <li><a href="<?= e(base_url('become-affiliate.php')) ?>">Become an affiliate</a></li>
-            <li><a href="<?= e(WHATSAPP_COMMUNITY_URL) ?>" target="_blank" rel="noopener noreferrer">Community</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="<?= e(base_url('about.php')) ?>">About us</a></li>
-            <li><a href="<?= e(base_url('contact.php')) ?>">Contact us</a></li>
-            <li><a href="<?= e(base_url('terms.php')) ?>">Terms</a></li>
-            <li><a href="<?= e(base_url('privacy.php')) ?>">Privacy</a></li>
-            <li><?php if ($user): ?><a href="<?= e(base_url('dashboard.php')) ?>">Dashboard</a><?php else: ?><a href="<?= e(base_url('login.php')) ?>">Sign in</a><?php endif; ?></li>
-            <li><a href="#" data-install-app hidden>Install the app</a></li>
-          </ul>
+
+        <div class="pl-ft-legal">
+          <span>&copy; <?= date('Y') ?> Obin Academy · Kampala, Uganda</span>
+          <span class="pl-ft-links"><a href="<?= e(base_url('terms.php')) ?>">Terms</a><a href="<?= e(base_url('privacy.php')) ?>">Privacy</a><a href="<?= e(PL_WHATSAPP_URL) ?>" target="_blank" rel="noopener noreferrer">WhatsApp us</a></span>
         </div>
       </div>
-      <div class="pl-ft-legal"><span>&copy; <?= date('Y') ?> Obin Academy · Kampala, Uganda</span><span>Pay with MTN or Airtel Money · <a href="<?= e(PL_WHATSAPP_URL) ?>" target="_blank" rel="noopener noreferrer">WhatsApp us</a></span></div>
     </div>
   </footer>
     <?php
