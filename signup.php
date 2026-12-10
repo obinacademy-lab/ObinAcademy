@@ -44,7 +44,7 @@ $authTab = 'signup';
 require __DIR__ . '/includes/auth_header.php';
 ?>
   <h1 class="auth-headline" style="--i:0">Start your <em>journey</em></h1>
-  <p class="auth-sub" style="--i:1">Join a campus and master one skill in a year. Free to sign up.</p>
+  <p class="auth-sub" style="--i:1">Learn from creators, or open your own school. Free to sign up.</p>
 
   <?php if ($errors): ?>
     <div class="alert alert-error" style="margin-top:14px;"><?= e(implode(' ', $errors)) ?></div>

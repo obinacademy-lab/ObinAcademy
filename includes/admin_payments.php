@@ -1,21 +1,20 @@
 <?php
 /**
- * Admin-side payment queries: the all-payments list (filters, search, paging, CSV) and the money
- * health numbers shown on the admin Overview. Read-only; the one write the Payments page offers
- * (re-check a pending payment with the provider) reuses resolve_payment_with_iotec(), which claims a
- * payment atomically and so can't double-credit. Every payment is a campus membership
- * (migration/remove-old-payment-data.sql removed what was left of the old per-course platform).
+ * Admin-side payment queries: the all-payments list (filters, search, paging, CSV), the money
+ * health numbers shown on the admin Overview, and the payment-plan monitor. Read-only; the one
+ * write the Payments page offers (re-check a pending payment with the provider) reuses
+ * resolve_payment_with_iotec(), which claims a payment atomically and so can't double-credit.
  */
 
 const ADMIN_PAYMENT_TYPES = [
-    'CAMPUS_MEMBERSHIP' => 'Campus',
     'COURSE_PURCHASE' => 'Course',
     'BUNDLE_PURCHASE' => 'Bundle',
+    'INSTALLMENT_PAYMENT' => 'Installment',
     'SCHOOL_SUBSCRIPTION' => 'School subscription',
-    'INSTALLMENT_PAYMENT' => 'Instalment',
     'COURSE_GIFT' => 'Gift',
-    'SUBSCRIPTION' => 'Subscription',
-    'PREMIUM_UPGRADE' => 'Upgrade',
+    'CAMPUS_MEMBERSHIP' => 'Campus',
+    'PREMIUM_UPGRADE' => 'Downloads',
+    'SUBSCRIPTION' => 'Old subscription',
 ];
 
 /** A payment still PENDING after this many minutes is "stuck": the buyer left or the prompt expired. */
@@ -49,52 +48,66 @@ function admin_payment_where(array $f): array {
     if ($f['to'] !== '') { $where[] = 'p.created_at <= ?'; $params[] = $f['to'] . ' 23:59:59'; }
     if ($f['q'] !== '') {
         $like = '%' . addcslashes($f['q'], '%_\\') . '%';
-        $where[] = '(p.phone LIKE ? OR p.iotec_transaction_id LIKE ? OR u.name LIKE ? OR u.email LIKE ? OR ca.name LIKE ?)';
-        array_push($params, $like, $like, $like, $like, $like);
+        $where[] = '(p.phone LIKE ? OR p.iotec_transaction_id LIKE ? OR p.guest_name LIKE ? OR p.guest_email LIKE ? OR u.name LIKE ? OR u.email LIKE ? OR c.title LIKE ? OR b.title LIKE ?)';
+        array_push($params, $like, $like, $like, $like, $like, $like, $like, $like);
     }
     return [implode(' AND ', $where), $params];
 }
 
-/** FROM + joins for the payments list. The course is joined in only once the marketplace tables exist. */
-function admin_payment_from(): string {
-    return "
+const ADMIN_PAYMENT_FROM = "
     FROM payments p
     LEFT JOIN users u ON u.id = p.user_id
-    LEFT JOIN campuses ca ON ca.id = p.campus_id" . (schools_ready() ? "
-    LEFT JOIN courses co ON co.id = p.course_id" : '');
-}
-
-/** The extra select column for the course title (empty before the marketplace tables exist). */
-function admin_payment_course_col(): string {
-    return schools_ready() ? ', co.title AS course_title' : ', NULL AS course_title';
-}
+    LEFT JOIN courses c ON c.id = p.course_id
+    LEFT JOIN bundles b ON b.id = p.bundle_id
+    LEFT JOIN users sc ON sc.id = p.school_subscription_creator_id";
 
 function admin_count_payments(array $f): int {
     [$sql, $params] = admin_payment_where($f);
-    return (int) db_one('SELECT COUNT(*) AS n ' . admin_payment_from() . ' WHERE ' . $sql, $params)['n'];
+    return (int) db_one('SELECT COUNT(*) AS n ' . ADMIN_PAYMENT_FROM . ' WHERE ' . $sql, $params)['n'];
 }
 
 function admin_get_payments(array $f, int $limit, int $offset = 0): array {
     [$sql, $params] = admin_payment_where($f);
     return db_all(
-        'SELECT p.*, u.name AS payer_name, u.email AS payer_email, ca.name AS campus_name, ca.slug AS campus_slug' . admin_payment_course_col() . ' '
-        . admin_payment_from() . ' WHERE ' . $sql . ' ORDER BY p.created_at DESC, p.id DESC LIMIT ' . (int) $limit . ' OFFSET ' . (int) $offset,
+        'SELECT p.*, u.name AS payer_name, u.email AS payer_email, c.title AS course_title, c.slug AS course_slug, b.title AS bundle_title, b.slug AS bundle_slug,
+                COALESCE(sc.school_name, sc.name) AS school_label '
+        . ADMIN_PAYMENT_FROM . ' WHERE ' . $sql . ' ORDER BY p.created_at DESC, p.id DESC LIMIT ' . (int) $limit . ' OFFSET ' . (int) $offset,
         $params
     );
 }
 
 /** One payment with the same joined columns as the list (used by the reminder buttons). */
 function admin_get_payment(int $id): ?array {
-    return db_one('SELECT p.*, u.name AS payer_name, u.email AS payer_email, ca.name AS campus_name, ca.slug AS campus_slug' . admin_payment_course_col() . ' ' . admin_payment_from() . ' WHERE p.id = ?', [$id]);
+    return db_one(
+        'SELECT p.*, u.name AS payer_name, u.email AS payer_email, c.title AS course_title, c.slug AS course_slug, b.title AS bundle_title, b.slug AS bundle_slug,
+                COALESCE(sc.school_name, sc.name) AS school_label '
+        . ADMIN_PAYMENT_FROM . ' WHERE p.id = ?',
+        [$id]
+    );
 }
 
-/** What a payment was for, in words: "Campus: Crypto Trading (yearly)". */
+/** What a payment was for, in words. */
 function admin_payment_what(array $p): string {
-    if (($p['type'] ?? 'CAMPUS_MEMBERSHIP') !== 'CAMPUS_MEMBERSHIP') {
-        $label = ADMIN_PAYMENT_TYPES[$p['type']] ?? 'Payment';
-        return $label . (!empty($p['course_title']) ? ': ' . $p['course_title'] : '');
+    return match ($p['type']) {
+        'BUNDLE_PURCHASE' => 'Bundle: ' . ($p['bundle_title'] ?: 'removed bundle'),
+        'SCHOOL_SUBSCRIPTION' => 'School subscription: ' . ($p['school_label'] ?: 'a school'),
+        'SUBSCRIPTION' => 'Old platform subscription',
+        'COURSE_GIFT' => 'Gift: ' . ($p['course_title'] ?: 'a course'),
+        'INSTALLMENT_PAYMENT' => 'Installment: ' . ($p['course_title'] ?: 'a course'),
+        'PREMIUM_UPGRADE' => 'Downloads: ' . ($p['course_title'] ?: 'a course'),
+        'CAMPUS_MEMBERSHIP' => admin_campus_payment_label($p),
+        default => $p['course_title'] ?: 'Removed course',
+    };
+}
+
+/** "Campus: Crypto Trading (yearly)". Looked up per row so the list never depends on the campuses table existing. */
+function admin_campus_payment_label(array $p): string {
+    static $names = null;
+    if ($names === null) {
+        try { $names = array_column(db_all('SELECT id, name FROM campuses'), 'name', 'id'); } catch (Throwable $e) { $names = []; }
     }
-    return 'Campus: ' . ($p['campus_name'] ?? 'a campus') . (!empty($p['campus_plan']) ? ' (' . strtolower($p['campus_plan']) . ')' : '');
+    $name = $names[(int) ($p['campus_id'] ?? 0)] ?? 'a campus';
+    return 'Campus: ' . $name . (!empty($p['campus_plan']) ? ' (' . strtolower($p['campus_plan']) . ')' : '');
 }
 
 /** Figures for the cards on the Payments page (last 30 days) and the Overview alerts. */
@@ -114,16 +127,6 @@ function admin_payment_health(): array {
     $attempts = $row['success_30d'] + $row['failed_30d'];
     $row['success_rate'] = $attempts > 0 ? round($row['success_30d'] / $attempts * 100) : null;
     return $row;
-}
-
-/** "Campus: Crypto Trading (yearly)". Looked up per row so the list never depends on the campuses table existing. */
-function admin_campus_payment_label(array $p): string {
-    static $names = null;
-    if ($names === null) {
-        try { $names = array_column(db_all('SELECT id, name FROM campuses'), 'name', 'id'); } catch (Throwable $e) { $names = []; }
-    }
-    $name = $names[(int) ($p['campus_id'] ?? 0)] ?? 'a campus';
-    return 'Campus: ' . $name . (!empty($p['campus_plan']) ? ' (' . strtolower($p['campus_plan']) . ')' : '');
 }
 
 /** Plans / subscriptions that need a human: past due, in grace, or already defaulted. */

@@ -106,7 +106,7 @@ if ($detailId && !$lead) { flash_set('error', 'Lead not found.'); redirect('/das
 if ($lead) {
     $notes = get_lead_notes($detailId);
     $pageHistory = get_lead_page_history($lead['visitor_id']);
-    $campusesViewed = get_lead_campuses_viewed($lead['visitor_id']);
+    $campusesViewed = get_lead_courses_viewed($lead['visitor_id']);
     $location = trim(($lead['city'] ?? '') . (!empty($lead['city']) && !empty($lead['country']) ? ', ' : '') . (!empty($lead['country']) ? country_name($lead['country']) : ''), ' ,');
     $msgTemplates = lead_message_templates();
     $msgDefault = lead_message_default_for($lead);
@@ -314,10 +314,10 @@ require __DIR__ . '/../../includes/dashboard_header.php';
       </section>
 
       <section class="lx-in" style="--j:4">
-        <h3>Campuses viewed</h3>
+        <h3>Courses viewed</h3>
         <?php if ($campusesViewed): ?>
-          <div class="lx-camps"><?php foreach ($campusesViewed as $c): ?><a href="<?= e(base_url('campus.php?slug=' . $c['slug'])) ?>" target="_blank" rel="noopener"><?= e($c['name']) ?></a><?php endforeach; ?></div>
-        <?php else: ?><p class="lx-hint">No campus pages viewed yet.</p><?php endif; ?>
+          <div class="lx-camps"><?php foreach ($campusesViewed as $c): ?><a href="<?= e(base_url('courses/view.php?slug=' . $c['slug'])) ?>" target="_blank" rel="noopener"><?= e($c['title']) ?></a><?php endforeach; ?></div>
+        <?php else: ?><p class="lx-hint">No course pages viewed yet.</p><?php endif; ?>
       </section>
 
       <section class="lx-in" style="--j:5">

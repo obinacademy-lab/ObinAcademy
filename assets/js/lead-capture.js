@@ -116,7 +116,7 @@
         const successText = overlay.querySelector("[data-lead-success-text]");
         const waLink = overlay.querySelector("[data-lead-whatsapp]");
         successTitle.textContent = "You're in!";
-        successText.textContent = "Check your email. We will send you what each campus teaches and when the next intake opens.";
+        successText.textContent = "Check your email. We will send you the best schools and courses on Obin Academy.";
         if (waLink) waLink.href = data.whatsappUrl || "#";
         Object.values(panels).forEach((p) => p && p.classList.add("hidden"));
         if (panels.success) panels.success.classList.remove("hidden");

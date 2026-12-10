@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin outreach: one-tap follow-ups to leads and to people whose campus payment failed.
+ * Admin outreach: one-tap follow-ups to leads.
  *
  * WhatsApp has no bulk API on this platform, so a "WhatsApp" action opens the admin's own WhatsApp with the
  * message already written (wa.me link) and records that it was done. Email is sent through Resend. Both are
@@ -17,17 +17,17 @@ function lead_message_templates(): array {
         'welcome' => [
             'label' => 'Welcome',
             'subject' => 'Welcome to Obin Academy',
-            'text' => "Hi {name}, this is Obin Academy. Thanks for signing up with us.\n\nWhich skill would you like to master this year? Tell me and I will point you to the right campus.\n\nSee the campuses: {link}",
+            'text' => "Hi {name}, this is Obin Academy. Thanks for signing up with us.\n\nWhich skill would you like to learn? Tell me and I will point you to the right school.\n\nBrowse the schools: {link}",
         ],
         'follow_up' => [
             'label' => 'Follow-up',
             'subject' => 'Can we help you get started?',
-            'text' => "Hi {name}, just checking in from Obin Academy.\n\nIs anything stopping you from joining a campus? If you are stuck on payment or choosing a campus, reply here and we will sort it out with you.\n\nCampuses: {link}",
+            'text' => "Hi {name}, just checking in from Obin Academy.\n\nIs anything stopping you from getting started? If you are stuck on payment or choosing a course, reply here and we will sort it out with you.\n\nSchools: {link}",
         ],
         'campuses' => [
-            'label' => 'Recommend campuses',
-            'subject' => 'Which campus is right for you?',
-            'text' => "Hi {name}, here are the Obin Academy campuses: a year-long programme each, with lessons every month and a live class every week. You can pay monthly or yearly with mobile money.\n\n{link}",
+            'label' => 'Recommend schools',
+            'subject' => 'Which school is right for you?',
+            'text' => "Hi {name}, Obin Academy is where creators run their own schools and sell courses you can learn at your own pace, paid with mobile money.\n\n{link}",
         ],
     ];
 }
@@ -41,7 +41,7 @@ function lead_message_default_for(array $lead): string {
 }
 
 function lead_message_link(array $lead, string $template): string {
-    return base_url('campuses.php');
+    return base_url('courses/index.php');
 }
 
 function lead_message_render(string $text, array $lead, string $template): string {
@@ -91,24 +91,9 @@ function send_lead_message_email(array $lead, string $subject, string $bodyText,
 
 // ---------------------------------------------------------------- failed / stuck payments
 
-/**
- * Who to remind about a campus payment, or null when a reminder makes no sense (already successful, still
- * fresh, or the person has since joined that campus by another payment). Expects a row from admin_get_payments().
- */
+/** Reminders were for failed campus payments; campuses are gone, so there is nobody to remind. */
 function payment_reminder_target(array $p): ?array {
-    if ($p['type'] !== 'CAMPUS_MEMBERSHIP' || empty($p['campus_slug']) || !$p['user_id']) return null;
-    if (!in_array($p['status'], ['FAILED', 'PENDING'], true)) return null;
-    if ($p['status'] === 'PENDING' && strtotime($p['created_at']) > time() - ADMIN_STUCK_PAYMENT_MINUTES * 60) return null;
-    $joined = db_one('SELECT 1 FROM campus_memberships WHERE campus_id = ? AND user_id = ? AND access_until > NOW()', [$p['campus_id'], $p['user_id']]);
-    if ($joined) return null;
-
-    return [
-        'name' => $p['payer_name'],
-        'email' => $p['payer_email'],
-        'wa' => whatsapp_number($p['phone']),
-        'title' => $p['campus_name'] . ' Campus',
-        'url' => base_url('campus.php?slug=' . $p['campus_slug'] . '#join'),
-    ];
+    return null;
 }
 
 function payment_reminder_whatsapp_text(array $target): string {

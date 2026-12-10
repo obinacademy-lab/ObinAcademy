@@ -35,3 +35,12 @@ Options -Indexes
   php_value max_input_time 300
   php_value memory_limit 256M
 </IfModule>
+
+# Campuses moved out of Obin Academy: send every old campus address to the schools.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(campuses|campus|campus-learn|campus-certificate|campus-media|teach|stories)\.php$ /courses/index.php [R=301,L]
+  RewriteRule ^dashboard/(professor|campus-studio)(/.*|\.php)?$ /dashboard.php [R=302,L]
+  RewriteRule ^dashboard/admin/(campuses|campus-edit|professor-pay|instructor-applications|testimonials|storage-cleanup)\.php$ /dashboard/admin/index.php [R=302,L]
+  RewriteRule ^api/(initiate-campus|class-room|chat-alerts)\.php$ - [R=410,L]
+</IfModule>

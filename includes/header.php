@@ -6,7 +6,7 @@
  *   $pageImage       — absolute or base_url()-relative image for social share previews (falls back to a default photo)
  *   $pageType        — og:type, e.g. 'website' (default) or 'article'
  *   $noindex         — set true on pages that shouldn't be indexed (defaults false)
- *   $canonicalUrl    — the page's own canonical address, for pages that differ only by their query string (campus.php)
+ *   $canonicalUrl    — the page's own canonical address, for pages that differ only by their query string (a school page)
  * Usage: require __DIR__ . '/../includes/header.php';
  */
 $user = current_user();
@@ -15,8 +15,8 @@ require_once __DIR__ . '/affiliates.php';
 require_once __DIR__ . '/platform.php';
 ensure_referral_cookie(); // remembers ?ref=CODE for up to 30 days, in case this visitor signs up later
 
-$seoTitle = $pageTitle ?? 'Obin Academy Campuses — Learn a skill for one year';
-$seoDescription = $pageDescription ?? 'Obin Academy Campuses: year-long programmes in business, trading, content creation, fitness, AI and e-commerce, taught by professors we choose. Lessons, PDF guides and a weekly live class, paid monthly or yearly with MTN or Airtel Mobile Money.';
+$seoTitle = $pageTitle ?? 'Obin Academy — Open your school and sell your courses';
+$seoDescription = $pageDescription ?? 'Open your own school on Obin Academy, sell your courses and keep 90% of every sale. Learners pay with MTN or Airtel Mobile Money.';
 $seoImage = isset($pageImage) ? (str_starts_with($pageImage, 'http') ? $pageImage : base_url($pageImage)) : base_url('assets/img/hero-couch-learner.jpg');
 $seoType = $pageType ?? 'website';
 $canonicalUrl = $canonicalUrl ?? base_url(ltrim($currentPath, '/')); // a page whose address carries ?slug= sets its own
@@ -57,6 +57,8 @@ $canonicalUrl = $canonicalUrl ?? base_url(ltrim($currentPath, '/')); // a page w
   <link rel="stylesheet" href="<?= e(versioned_asset('assets/css/style.css')) ?>">
   <link rel="stylesheet" href="<?= e(versioned_asset('assets/css/platform.css')) ?>">
   <link rel="stylesheet" href="<?= e(versioned_asset('assets/css/bright.css')) ?>">
+  <?php foreach ($pageCss ?? [] as $css): ?><link rel="stylesheet" href="<?= e(versioned_asset($css)) ?>">
+  <?php endforeach; ?>
 </head>
 <body id="top" class="pl">
 <?php

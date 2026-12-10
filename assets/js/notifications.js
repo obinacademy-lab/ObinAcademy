@@ -1,4 +1,4 @@
-// Header notification bell on the public pages — polls every ~20s for new campus notifications
+// Header notification bell on the public pages — polls every ~20s for new notifications
 // (access, renewals, months opening, certificates, class room replies, professor pay). No WebSocket
 // server on this host, so polling is the deliberate choice; class room alerts with sound are in
 // chat-alerts.js.

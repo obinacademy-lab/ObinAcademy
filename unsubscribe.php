@@ -18,7 +18,7 @@ require __DIR__ . '/includes/header.php';
   <?php if ($lead): ?>
     <div style="font-size:40px;">✓</div>
     <h1 class="h3" style="margin-top:16px;">You're unsubscribed</h1>
-    <p class="muted" style="margin-top:10px;"><?= e($lead['email']) ?> won't receive marketing emails from Obin Academy anymore. You'll still get emails you need for your account, like receipts, campus reminders or password resets.</p>
+    <p class="muted" style="margin-top:10px;"><?= e($lead['email']) ?> won't receive marketing emails from Obin Academy anymore. You'll still get emails you need for your account, like receipts or password resets.</p>
   <?php else: ?>
     <div style="font-size:40px;">🔒</div>
     <h1 class="h3" style="margin-top:16px;">This link no longer works</h1>

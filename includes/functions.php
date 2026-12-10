@@ -741,3 +741,26 @@ function schools_ready(): bool {
     if ($ready !== null) return $ready;
     try { db_one('SELECT 1 FROM courses LIMIT 1'); return $ready = true; } catch (Throwable $e) { return $ready = false; }
 }
+
+/** First word of a name, for greetings; "there" when empty. */
+function campus_first_name(string $name): string {
+    return trim(explode(' ', trim($name))[0] ?? '') ?: 'there';
+}
+
+/** A plain branded email body. $bodyHtml must already be escaped. */
+function campus_email_html(string $heading, string $bodyHtml, string $cta, string $url): string {
+    $h = e($heading); $c = e($cta); $u = e($url);
+    return <<<HTML
+        <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; color: #0e1124; line-height: 1.55;">
+          <h2 style="color: #0a0f2c; font-family: Georgia, serif; font-weight: 500;">{$h}</h2>
+          <p>{$bodyHtml}</p>
+          <p style="margin-top: 22px;"><a href="{$u}" style="display: inline-block; background: #0a0f2c; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600;">{$c}</a></p>
+          <p style="color: #6c7086; font-size: 12px; margin-top: 26px;">Obin Academy</p>
+        </div>
+        HTML;
+}
+
+/** "40%" or "37.5%". */
+function format_share(float $pct): string {
+    return rtrim(rtrim(number_format($pct, 2, '.', ''), '0'), '.') . '%';
+}

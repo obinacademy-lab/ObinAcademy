@@ -12,7 +12,6 @@
  */
 require __DIR__ . '/../../includes/bootstrap.php';
 require __DIR__ . '/../../includes/audit.php';
-require __DIR__ . '/../../includes/campuses.php';
 $user = require_role(['ADMIN']);
 
 if (!affiliates_ready()) {

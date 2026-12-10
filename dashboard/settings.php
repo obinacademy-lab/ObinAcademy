@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings, for every account (members, professors and admins): a dark identity console with the
+ * Settings, for every account (learners, creators and admins): a dark identity console with the
  * profile card and how complete the profile is; below, the profile form (photo with a live preview,
  * name, headline, phone), the password change and the dashboard colour.
  *
@@ -9,9 +9,8 @@
  */
 require __DIR__ . '/../includes/bootstrap.php';
 require __DIR__ . '/../includes/storage.php';
-require __DIR__ . '/../includes/professor.php';
 $user = require_login();
-$isProf = is_professor($user); // professors have no sidebar, so no sidebar colour
+$isProf = false;
 
 $errors = [];
 $pwErrors = [];
@@ -24,14 +23,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('formName') === 'theme') {
         flash_set('success', 'Dashboard theme updated.');
     }
     redirect('/dashboard/settings.php#look');
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('formName') === 'sound') {
-    csrf_verify();
-    // Class room alerts: the short sound when someone posts in a campus class room.
-    try { db_run('UPDATE users SET chat_sound = ? WHERE id = ?', [post('chatSound') === '1' ? 1 : 0, $user['id']]); } catch (Throwable $e) {}
-    flash_set('success', post('chatSound') === '1' ? 'Notification sound is on.' : 'Notification sound is off. You still get notifications, without the sound.');
-    redirect('/dashboard/settings.php#alerts');
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('formName') === 'password') {
@@ -119,7 +110,7 @@ require __DIR__ . '/../includes/dashboard_header.php';
         <div><span>Email</span><b class="se-small" title="<?= e($user['email']) ?>"><?= e($user['email']) ?></b></div>
         <div><span>Phone</span><b class="se-small"><?= e($user['phone'] ?: 'Not added') ?></b></div>
         <div><span>Member since</span><b class="se-small"><?= e(date('j M Y', strtotime($user['created_at']))) ?></b></div>
-        <?php if ($isProf): ?><div><span>Teaching</span><b class="se-small"><?= e(implode(', ', array_column(professor_campuses($user), 'name'))) ?></b></div><?php else: ?><div><span>Dashboard colour</span><b class="se-small"><i class="se-dot" style="--sw:<?= e(DASHBOARD_THEMES[$currentTheme]['swatch']) ?>"></i><?= e(DASHBOARD_THEMES[$currentTheme]['label']) ?></b></div><?php endif; ?>
+        <div><span>Dashboard colour</span><b class="se-small"><i class="se-dot" style="--sw:<?= e(DASHBOARD_THEMES[$currentTheme]['swatch']) ?>"></i><?= e(DASHBOARD_THEMES[$currentTheme]['label']) ?></b></div>
       </div>
     </div>
     <div>
@@ -132,7 +123,7 @@ require __DIR__ . '/../includes/dashboard_header.php';
           <?php endforeach; ?>
         </ul>
       </div>
-      <p class="se-why"><?= $pct === 100 ? 'Your profile is complete. Professors and other members see your photo and headline in campus communities.' : 'A photo and headline help professors and other members know who you are in campus communities. Your phone number is used for renewal reminders and as your Mobile Money number.' ?></p>
+      <p class="se-why"><?= $pct === 100 ? 'Your profile is complete. Learners and creators see your photo and headline.' : 'A photo and headline help learners and creators know who you are in campus communities. Your phone number is used for renewal reminders and as your Mobile Money number.' ?></p>
     </div>
   </section>
 
@@ -175,16 +166,6 @@ require __DIR__ . '/../includes/dashboard_header.php';
           <div class="se-strength" data-strength><i></i><i></i><i></i><i></i><span>At least 8 characters</span></div>
           <label for="confirm_password">Repeat new password<span class="se-pw"><input id="confirm_password" name="confirm_password" type="password" required minlength="8" autocomplete="new-password" data-confirm-pw><button type="button" data-reveal aria-label="Show password">Show</button></span></label>
           <div class="se-actions"><button type="submit" class="se-btn">Change password</button><a class="se-link" href="<?= e(base_url('forgot-password.php')) ?>">Forgot it?</a></div>
-        </form>
-      </section>
-
-      <?php $soundOn = !array_key_exists('chat_sound', $user) || (int) $user['chat_sound'] === 1; ?>
-      <section class="acx-sec acx-slam" style="--i:4" id="alerts">
-        <div class="se-h"><div><h2>Notifications</h2><p>When someone posts or replies in your campus class room, you get a notification and a short sound.</p></div></div>
-        <form method="post" class="se-form se-sound">
-          <?= csrf_field() ?><input type="hidden" name="formName" value="sound"><input type="hidden" name="chatSound" value="<?= $soundOn ? '0' : '1' ?>">
-          <div class="se-sound-row"><span><b>Notification sound</b><small><?= $soundOn ? 'On. A short sound plays for new class room messages.' : 'Off. You still see notifications, just without the sound.' ?></small></span>
-            <button type="submit" class="se-switch" role="switch" aria-checked="<?= $soundOn ? 'true' : 'false' ?>" aria-label="Notification sound"></button></div>
         </form>
       </section>
 

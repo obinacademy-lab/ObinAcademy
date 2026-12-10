@@ -80,7 +80,7 @@
     if (!empty) s += `<path d="${P(c)}L${x(n - 1)},${y(0)}L${L},${y(0)}Z" fill="url(#rvg)"/><path d="${P(k)}" fill="none" stroke="${KEPT}" stroke-width="1.6" stroke-dasharray="4 4"/>`;
     s += `</g><path class="main" d="${P(c)}" fill="none" stroke="${LIME}" stroke-width="2.4" stroke-linecap="round" stroke-opacity="${empty ? .3 : 1}"/>`;
     if (!empty) s += `<circle class="pen" r="5.5" fill="${LIME}" filter="url(#rvglow)" cx="${x(n - 1)}" cy="${y(c[n - 1])}"/><circle class="hd" r="5" fill="${LIME}" stroke="#07081f" stroke-width="2"/><rect class="hit" x="${L}" y="0" width="${iw}" height="${T + ih}" fill="transparent"/>`;
-    s += `</svg>` + (empty ? '<div class="note">No campus payments in the last 30 days</div>' : '<div class="tip"></div>');
+    s += `</svg>` + (empty ? '<div class="note">No sales in the last 30 days</div>' : '<div class="tip"></div>');
     host.innerHTML = s;
     const main = host.querySelector('.main'), pen = host.querySelector('.pen'), rect = host.querySelector('#rvclip rect');
     if (animate && !reduce) {

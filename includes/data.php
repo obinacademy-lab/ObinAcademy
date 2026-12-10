@@ -375,35 +375,16 @@ function get_platform_rating(): array {
 }
 
 function get_platform_stats(): array {
-    $stats = ['campus_count' => 0, 'member_count' => 0, 'learner_count' => 0, 'course_count' => 0, 'creator_count' => 0, 'paid_creators' => 0.0, 'paid_affiliates' => 0.0];
-    try {
-        $stats['campus_count'] = (int) db_one('SELECT COUNT(*) AS n FROM campuses')['n'];
-        $stats['member_count'] = (int) db_one('SELECT COUNT(DISTINCT user_id) AS n FROM campus_memberships WHERE access_until > NOW()')['n'];
-    } catch (Throwable $e) {}
-    $stats['learner_count'] = (int) db_one("SELECT COUNT(*) AS n FROM users WHERE role <> 'ADMIN'")['n'];
-    try {
-        // The schools marketplace (these tables exist once migration/restore-schools.sql has run).
-        $stats['course_count'] = (int) db_one("SELECT COUNT(*) AS n FROM courses WHERE status = 'PUBLISHED'")['n'];
-        $stats['creator_count'] = (int) db_one("SELECT COUNT(*) AS n FROM users WHERE role = 'CREATOR'")['n'];
-        // "Paid" means actually approved/sent (dashboard/admin/withdrawals.php is the only place status flips to APPROVED).
-        $stats['paid_creators'] = (float) (db_one("SELECT COALESCE(SUM(amount),0) AS n FROM withdrawal_requests WHERE status='APPROVED' AND payee_type='CREATOR'")['n'] ?? 0);
-        $stats['paid_affiliates'] = (float) (db_one("SELECT COALESCE(SUM(amount),0) AS n FROM withdrawal_requests WHERE status='APPROVED' AND payee_type='AFFILIATE'")['n'] ?? 0);
-    } catch (Throwable $e) {}
-    return $stats;
-}
-
-/** Professors' share of the campus payments made on each day, keyed by Y-m-d. Empty before professor pay exists. */
-function campus_professor_share_by_day(string $fromDate, ?string $toDate = null): array {
-    try {
-        $rows = db_all(
-            'SELECT DATE(p.created_at) AS d, SUM(e.amount) AS s FROM campus_professor_earnings e JOIN payments p ON p.id = e.payment_id
-             WHERE p.created_at >= ? AND p.created_at <= ? GROUP BY DATE(p.created_at)',
-            [$fromDate . ' 00:00:00', ($toDate ?? date('Y-m-d')) . ' 23:59:59']
-        );
-    } catch (Throwable $e) {
-        return [];
-    }
-    return array_column(array_map(fn($r) => ['d' => $r['d'], 's' => (float) $r['s']], $rows), 's', 'd');
+    return [
+        'course_count' => (int) db_one("SELECT COUNT(*) AS n FROM courses WHERE status = 'PUBLISHED'")['n'],
+        'learner_count' => (int) db_one("SELECT COUNT(*) AS n FROM users WHERE role = 'LEARNER'")['n'],
+        'creator_count' => (int) db_one("SELECT COUNT(*) AS n FROM users WHERE role = 'CREATOR'")['n'],
+        // "Paid" means actually approved/sent (see dashboard/admin/withdrawals.php,
+        // the only place status flips to APPROVED) — not gross earnings sitting
+        // unwithdrawn, which hasn't actually reached anyone yet.
+        'paid_creators' => (float) (db_one("SELECT COALESCE(SUM(amount),0) AS n FROM withdrawal_requests WHERE status='APPROVED' AND payee_type='CREATOR'")['n'] ?? 0),
+        'paid_affiliates' => (float) (db_one("SELECT COALESCE(SUM(amount),0) AS n FROM withdrawal_requests WHERE status='APPROVED' AND payee_type='AFFILIATE'")['n'] ?? 0),
+    ];
 }
 
 /**
@@ -412,29 +393,23 @@ function campus_professor_share_by_day(string $fromDate, ?string $toDate = null)
  * admin dashboard's revenue growth curve.
  */
 function get_daily_revenue_series(int $days = 30): array {
-    // What Obin Academy keeps: campus money after the professors' share, plus the platform fee on course sales.
-    $share = campus_professor_share_by_day(date('Y-m-d', strtotime('-' . ($days - 1) . ' days')));
-    $courseFee = [];
-    try {
-        foreach (db_all(
-            "SELECT DATE(created_at) AS d, SUM(platform_fee) AS fee FROM earnings
-             WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY) GROUP BY DATE(created_at)",
-            [$days - 1]
-        ) as $r) $courseFee[$r['d']] = (float) $r['fee'];
-    } catch (Throwable $e) {}
-    $campusOnly = [];
-    foreach (db_all(
-        "SELECT DATE(created_at) AS d, SUM(amount) AS s FROM payments
-         WHERE type = 'CAMPUS_MEMBERSHIP' AND status = 'SUCCESS' AND created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY) GROUP BY DATE(created_at)",
+    $rows = db_all(
+        "SELECT DATE(created_at) AS d, SUM(platform_fee) AS fee
+         FROM earnings
+         WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY)
+         GROUP BY DATE(created_at)",
         [$days - 1]
-    ) as $r) $campusOnly[$r['d']] = (float) $r['s'];
+    );
+    $byDate = [];
+    foreach ($rows as $r) $byDate[$r['d']] = (float) $r['fee'];
+
     $series = [];
     $cumulative = 0.0;
-    foreach (get_daily_collections_series($days) as $row) {
-        $d = $row['date'];
-        $kept = max(0.0, ($campusOnly[$d] ?? 0.0) - ($share[$d] ?? 0.0)) + ($courseFee[$d] ?? 0.0);
-        $cumulative += $kept;
-        $series[] = ['date' => $d, 'fee' => $kept, 'cumulative' => $cumulative];
+    for ($i = $days - 1; $i >= 0; $i--) {
+        $date = date('Y-m-d', strtotime("-$i days"));
+        $fee = $byDate[$date] ?? 0.0;
+        $cumulative += $fee;
+        $series[] = ['date' => $date, 'fee' => $fee, 'cumulative' => $cumulative];
     }
     return $series;
 }
@@ -446,21 +421,16 @@ function get_daily_revenue_series(int $days = 30): array {
  * the admin "Revenue" tab's collections chart.
  */
 function get_daily_collections_series(int $days = 30): array {
-    // Campus memberships (payments) plus course sales (earnings.gross_amount); the second part only exists once the schools are back.
-    $byDate = [];
-    foreach (db_all(
-        "SELECT DATE(created_at) AS d, SUM(amount) AS collected FROM payments
-         WHERE type = 'CAMPUS_MEMBERSHIP' AND status = 'SUCCESS' AND created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY)
+    $rows = db_all(
+        "SELECT DATE(created_at) AS d, SUM(gross_amount) AS collected
+         FROM earnings
+         WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY)
          GROUP BY DATE(created_at)",
         [$days - 1]
-    ) as $r) $byDate[$r['d']] = (float) $r['collected'];
-    try {
-        foreach (db_all(
-            "SELECT DATE(created_at) AS d, SUM(gross_amount) AS collected FROM earnings
-             WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY) GROUP BY DATE(created_at)",
-            [$days - 1]
-        ) as $r) $byDate[$r['d']] = ($byDate[$r['d']] ?? 0.0) + (float) $r['collected'];
-    } catch (Throwable $e) {}
+    );
+    $byDate = [];
+    foreach ($rows as $r) $byDate[$r['d']] = (float) $r['collected'];
+
     $series = [];
     $cumulative = 0.0;
     for ($i = $days - 1; $i >= 0; $i--) {
@@ -505,33 +475,26 @@ function get_creator_daily_earnings_series(int $creatorId, int $days = 30): arra
  * tab shows when looking up a specific date's collections.
  */
 function get_day_collection_summary(string $date): array {
-    $payments = db_all(
-        "SELECT p.id, p.amount, p.campus_plan, p.created_at, c.name AS campus_name, u.name AS learner_name
-         FROM payments p LEFT JOIN campuses c ON c.id = p.campus_id LEFT JOIN users u ON u.id = p.user_id
-         WHERE p.type = 'CAMPUS_MEMBERSHIP' AND p.status = 'SUCCESS' AND DATE(p.created_at) = ?
-         ORDER BY p.created_at DESC",
+    $totals = db_one(
+        "SELECT COALESCE(SUM(gross_amount),0) AS collected, COALESCE(SUM(platform_fee),0) AS fee,
+                COALESCE(SUM(amount),0) AS creator_net, COUNT(*) AS n
+         FROM earnings WHERE DATE(created_at) = ?",
         [$date]
     );
-    $campusCollected = array_sum(array_map(fn($p) => (float) $p['amount'], $payments));
-    $share = campus_professor_share_by_day($date, $date)[$date] ?? 0.0;
-    // Course sales on the same day (schools marketplace): gross, the creators' part and Obin Academy's fee.
-    $sales = []; $courseGross = 0.0; $courseFee = 0.0; $creatorNet = 0.0;
-    try {
-        $sales = db_all(
-            "SELECT e.gross_amount, e.platform_fee, e.amount, e.created_at, c.title AS course_title, u.name AS creator_name
-             FROM earnings e JOIN courses c ON c.id = e.course_id JOIN users u ON u.id = e.creator_id
-             WHERE DATE(e.created_at) = ? AND e.gross_amount > 0 ORDER BY e.created_at DESC",
-            [$date]
-        );
-        foreach ($sales as $x) { $courseGross += (float) $x['gross_amount']; $courseFee += (float) $x['platform_fee']; $creatorNet += (float) $x['amount']; }
-    } catch (Throwable $e) {}
+    $sales = db_all(
+        "SELECT e.gross_amount, e.platform_fee, e.amount, e.created_at, c.title AS course_title, u.name AS creator_name
+         FROM earnings e
+         JOIN courses c ON c.id = e.course_id
+         JOIN users u ON u.id = e.creator_id
+         WHERE DATE(e.created_at) = ?
+         ORDER BY e.created_at DESC",
+        [$date]
+    );
     return [
-        'collected' => $campusCollected + $courseGross,
-        'professors' => $share,
-        'creators' => $creatorNet,
-        'kept' => max(0.0, $campusCollected - $share) + $courseFee,
-        'count' => count($payments) + count($sales),
-        'payments' => $payments,
+        'collected' => (float) $totals['collected'],
+        'fee' => (float) $totals['fee'],
+        'creator_net' => (float) $totals['creator_net'],
+        'count' => (int) $totals['n'],
         'sales' => $sales,
     ];
 }

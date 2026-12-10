@@ -11,8 +11,8 @@
 
     <div data-lead-panel="learner">
       <div class="lead-modal-icon">🎓</div>
-      <h2 id="lead-modal-title">Get the campus guide</h2>
-      <p class="lead-sub">Leave your details and we will send you what each campus teaches, the prices, and when the next intake opens.</p>
+      <h2 id="lead-modal-title">Get the best of Obin Academy</h2>
+      <p class="lead-sub">Leave your details and we will send you the best schools and new courses, with prices.</p>
       <form class="guest-form" data-lead-form data-lead-type="learner">
         <div class="field-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>

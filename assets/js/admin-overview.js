@@ -259,7 +259,7 @@
       labels: b.map(x => x.label),
       series: [{ values: tot ? cc : b.map(x => x.c), color: C.brand, fill: 0.18, width: 2.25 }, { values: tot ? ck : b.map(x => x.k), color: C.kept, fill: 0.05, width: 2 }],
       yfmt: v => v === 0 ? '0' : short(v),
-      emptyMax: 1000000, emptyText: 'No campus payments in this period',
+      emptyMax: 1000000, emptyText: 'No sales in this period',
       tip: i => `<h4>${b[i].full}</h4>
         <div><span><i style="background:${C.brand}"></i>Collected</span><b>UGX ${fmt(b[i].c)}</b></div>
         <div><span><i style="background:${C.muted}"></i>Professors</span><b>UGX ${fmt(b[i].p)}</b></div>

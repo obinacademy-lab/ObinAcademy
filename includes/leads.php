@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/email.php';
 require_once __DIR__ . '/notifications.php';
-require_once __DIR__ . '/campuses.php';
 
 /** Signed, stateless unsubscribe token — no separate token table needed. */
 function unsubscribe_token(int $leadId): string {
@@ -52,7 +51,7 @@ function capture_lead(array $data, ?string $visitorId, string $referrerSource): 
 
     if ($isNewLead) {
         $unsubscribeUrl = base_url('unsubscribe.php?token=' . unsubscribe_token($leadId));
-        send_lead_welcome_email($email, $name, get_published_campuses(), $unsubscribeUrl);
+        send_lead_welcome_email($email, $name, [], $unsubscribeUrl);
         create_admin_notification('new_lead', "New lead: {$name} ({$email})", $leadId);
     }
 
@@ -200,19 +199,6 @@ function get_lead_page_history(?string $visitorId, int $limit = 50): array {
     );
 }
 
-/** Campus pages a visitor has viewed, resolved to the campuses themselves. */
-function get_lead_campuses_viewed(?string $visitorId): array {
-    if (!$visitorId) return [];
-    $slugs = [];
-    foreach (db_all("SELECT DISTINCT path FROM visitor_pageviews WHERE visitor_id = ? AND path LIKE '%campus.php?%'", [$visitorId]) as $r) {
-        parse_str(parse_url($r['path'], PHP_URL_QUERY) ?: '', $params);
-        if (!empty($params['slug'])) $slugs[$params['slug']] = true;
-    }
-    if (!$slugs) return [];
-    $list = array_keys($slugs);
-    return db_all('SELECT slug, name FROM campuses WHERE slug IN (' . implode(',', array_fill(0, count($list), '?')) . ')', $list);
-}
-
 /**
  * Sends whatever drip-sequence step (3/5/7) is due for each eligible lead —
  * range-based ("at least N days old"), not exact-day equality, so a missed
@@ -241,7 +227,7 @@ function send_due_step(int $step): int {
         $unsubscribeUrl = base_url('unsubscribe.php?token=' . unsubscribe_token((int) $lead['id']));
         match ($step) {
             3 => send_lead_day3_email($lead['email'], $lead['name'], $unsubscribeUrl),
-            5 => send_lead_day5_email($lead['email'], $lead['name'], get_published_campuses(), $unsubscribeUrl),
+            5 => send_lead_day5_email($lead['email'], $lead['name'], [], $unsubscribeUrl),
             7 => send_lead_day7_email($lead['email'], $lead['name'], $unsubscribeUrl),
             default => null,
         };
@@ -254,7 +240,7 @@ function send_due_step(int $step): int {
 }
 
 function lead_whatsapp_url(string $name, string $leadType): string {
-    $message = "Hi! I'm {$name}. I just signed up on Obin Academy and I'd like help choosing a campus.";
+    $message = "Hi! I'm {$name}. I just signed up on Obin Academy and I'd like help getting started.";
     return 'https://wa.me/256775361998?text=' . urlencode($message);
 }
 

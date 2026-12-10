@@ -51,28 +51,6 @@ function br_ic(string $name): string {
 }
 
 /**
- * One campus card (home and campuses page). Open campuses link to their page with the live monthly price (and the day
- * pass when it is on); campuses that are not open yet read "Opening soon".
- */
-function br_campus_card(array $c, bool $hasDay): string {
-    $open = $c['status'] === 'PUBLISHED';
-    $photo = campus_photo($c);
-    $day = $hasDay ? (float) ($c['daily_price'] ?? 0) : 0.0;
-    $tag = $open ? 'a' : 'div';
-    $href = $open ? ' href="' . e(base_url('campus.php?slug=' . rawurlencode($c['slug']))) . '"' : '';
-    $im = $photo ? '<img src="' . e($photo) . '" alt="" loading="lazy">' : campus_icon($c['icon'], 1.6);
-    if ($open) {
-        $pr = '<div class="b-pr"><div><b>' . e(format_money((float) $c['monthly_price'])) . ' <small>/ month</small></b>'
-            . ($day > 0 ? '<span>Day pass ' . e(format_money($day)) . '</span>' : '') . '</div><span class="b-go">View campus ' . br_ic('arrow') . '</span></div>';
-    } else {
-        $pr = '<div class="b-pr"><div><b style="font-family:var(--sans)">Opening soon</b></div></div>';
-    }
-    return '<' . $tag . ' class="b-card' . ($open ? '' : ' soon') . '" data-cat="' . e(pl_campus_category($c)) . '" data-open="' . ($open ? '1' : '0') . '"' . $href . '>'
-        . '<div class="b-im">' . $im . '<span class="b-tag">' . ($open ? 'Open now' : 'Opening soon') . '</span></div>'
-        . '<div class="b-bd"><div class="b-tx"><h3>' . e($c['name']) . '</h3><p>' . e($c['tagline']) . '</p></div>' . $pr . '</div></' . $tag . '>';
-}
-
-/**
  * One school card (home, schools catalogue): a creator's storefront. Takes a search_schools() / get_featured_schools() row.
  */
 function br_school_card(array $school): string {

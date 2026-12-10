@@ -34,7 +34,7 @@ $authTab = 'login';
 require __DIR__ . '/includes/auth_header.php';
 ?>
   <h1 class="auth-headline" style="--i:0">Welcome <em>back!</em></h1>
-  <p class="auth-sub" style="--i:1">Log in to continue at your campus.</p>
+  <p class="auth-sub" style="--i:1">Log in to continue learning or manage your school.</p>
 
   <?php if ($errors): ?>
     <div class="alert alert-error" style="margin-top:14px;"><?= e(implode(' ', $errors)) ?></div>
@@ -58,7 +58,7 @@ require __DIR__ . '/includes/auth_header.php';
   </form>
 
   <div class="auth-or" style="--i:6">Or</div>
-  <a class="auth-ghost" style="--i:6" href="<?= e(base_url('campuses.php')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explore the campuses</a>
+  <a class="auth-ghost" style="--i:6" href="<?= e(base_url('courses/index.php')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Browse schools</a>
 
   <p class="switch-line" style="--i:7">
     Don't have an account? <a href="<?= e(base_url('signup.php?redirect=' . urlencode($redirectTo))) ?>">Sign Up</a>

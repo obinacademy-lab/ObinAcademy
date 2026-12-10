@@ -1,6 +1,6 @@
 <?php
 /**
- * The platform shell ("Bright"): the header every page shares (with the Campuses mega-menu), the footer, and the dashboard tab bar.
+ * The platform shell ("Bright"): the header every page shares , the footer, and the dashboard tab bar.
  * Public pages (header.php / footer.php) and the learner and admin dashboards (dashboard_header.php) all build
  * their chrome from here, so a change to the nav or a link happens in one place. Styles: assets/css/platform.css.
  * Behaviour reuses main.js: [data-site-header] shadow on scroll, [data-nav-toggle] / [data-mobile-menu] for the phone menu.
@@ -11,14 +11,12 @@ const PL_WHATSAPP_URL = 'https://wa.me/256775361998';
 /** The main navigation: [label, href, paths that count as "on"]. */
 function pl_nav_items(): array {
     $items = [
-        ['Campuses', 'campuses.php', ['/campuses.php', '/campus.php', '/index.php', '/']],
-        ['Schools', 'courses/index.php', ['/courses/index.php', '/courses/view.php', '/profile.php', '/become-creator.php', '/bundle.php']],
-        ['Teach', 'teach.php', ['/teach.php']],
+        ['Schools', 'courses/index.php', ['/courses/index.php', '/courses/view.php', '/profile.php', '/bundle.php', '/index.php', '/']],
+        ['Open your school', 'become-creator.php', ['/become-creator.php']],
         ['Earn', 'become-affiliate.php', ['/become-affiliate.php']],
         ['About', 'about.php', ['/about.php']],
         ['Contact', 'contact.php', ['/contact.php']],
     ];
-    if (!schools_ready()) $items = array_values(array_filter($items, fn($i) => $i[0] !== 'Schools'));
     return $items;
 }
 
@@ -31,30 +29,7 @@ function pl_logo(): void {
 }
 
 /**
- * The open campuses for the header mega-menu, plus the line shown in its promo card. Never throws: if the database is
- * unreachable the header simply has no mega-menu.
- * @return array{0: array, 1: ?float} [published campuses, cheapest day pass or null]
- */
-function pl_mega_campuses(): array {
-    static $cache = null;
-    if ($cache !== null) return $cache;
-    $cache = [[], null];
-    try {
-        require_once __DIR__ . '/campuses.php';
-        $open = get_published_campuses();
-        $day = null;
-        if ($open && campus_daily_ready()) {
-            $prices = array_filter(array_map(fn($c) => (float) ($c['daily_price'] ?? 0), $open), fn($v) => $v > 0);
-            $day = $prices ? min($prices) : null;
-        }
-        $cache = [$open, $day];
-    } catch (Throwable $e) {
-    }
-    return $cache;
-}
-
-/**
- * The top of every page: the sticky header (with the Campuses mega-menu) and the phone menu.
+ * The top of every page: the sticky header  and the phone menu.
  * $o['bell']     HTML for the notification bell (shown before the account menu)
  * $o['search']   HTML for a search box between the nav and the account area (admin)
  * $o['account']  [[href, label, icon-svg-inner, danger?], ...] links in the account dropdown
@@ -67,7 +42,6 @@ function pl_render_head(?array $user, array $o = []): void {
         ['dashboard/settings.php', 'Settings', '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>', false],
         ['logout.php', 'Sign Out', '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>', true],
     ];
-    [$megaCampuses, $megaDay] = pl_mega_campuses();
     ?>
   <header class="pl-hd" data-site-header>
     <div class="pl-w pl-hd-in">
@@ -75,7 +49,7 @@ function pl_render_head(?array $user, array $o = []): void {
       <nav class="pl-nav" aria-label="Main">
         <?php foreach ($nav as $i => [$label, $href, $on]):
             $isOn = in_array($path, $on, true);
-            $hasMega = $i === 0 && $megaCampuses; ?>
+            $hasMega = false; ?>
           <a href="<?= e(base_url($href)) ?>" class="<?= $isOn ? 'on' : '' ?><?= $hasMega ? ' pl-hasm' : '' ?>"<?= $isOn ? ' aria-current="page"' : '' ?>><?= e($label) ?><?php if ($hasMega): ?><svg class="pl-dd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><?php endif; ?></a>
         <?php endforeach; ?>
       </nav>
@@ -101,7 +75,7 @@ function pl_render_head(?array $user, array $o = []): void {
           </div>
         <?php else: ?>
           <a href="<?= e(base_url('login.php')) ?>" class="pl-login">Log in</a>
-          <a href="<?= e(base_url('campuses.php')) ?>" class="pl-btn p sm">Join a campus</a>
+          <a href="<?= e(base_url('become-creator.php')) ?>" class="pl-btn p sm">Open your school</a>
         <?php endif; ?>
         <button class="pl-burger" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
           <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
@@ -109,30 +83,6 @@ function pl_render_head(?array $user, array $o = []): void {
         </button>
       </div>
     </div>
-    <?php if ($megaCampuses): ?>
-    <div class="pl-mega" aria-label="Campuses">
-      <div class="pl-w">
-        <div class="pl-ml">
-          <?php foreach ($megaCampuses as $mc): $mp = campus_photo($mc); ?>
-            <a class="pl-mi" href="<?= e(base_url('campus.php?slug=' . rawurlencode($mc['slug']))) ?>">
-              <?php if ($mp): ?><img src="<?= e($mp) ?>" alt="" width="54" height="54" loading="lazy"><?php else: ?><span class="pl-mi-ic"><?= campus_icon($mc['icon'], 1.6) ?></span><?php endif; ?>
-              <span><b><?= e($mc['name']) ?></b><small><?= e(format_money((float) $mc['monthly_price'])) ?>/mo</small></span>
-            </a>
-          <?php endforeach; ?>
-        </div>
-        <div class="pl-mp">
-          <?php if ($megaDay): ?>
-            <small>New · Day pass</small>
-            <b>Try any campus for <?= e(format_money($megaDay)) ?> a day.</b>
-          <?php else: ?>
-            <small>Pay your way</small>
-            <b>Monthly or yearly, with MTN or Airtel Money.</b>
-          <?php endif; ?>
-          <a class="pl-btn a sm" href="<?= e(base_url('index.php#how')) ?>">See how it works</a>
-        </div>
-      </div>
-    </div>
-    <?php endif; ?>
   </header>
 
   <div class="mobile-menu pl-mm" data-mobile-menu>
@@ -153,7 +103,7 @@ function pl_render_head(?array $user, array $o = []): void {
         <a href="<?= e(base_url('logout.php')) ?>" class="mm-danger">Sign Out</a>
       <?php else: ?>
         <a href="<?= e(base_url('login.php')) ?>" class="mm-cta mm-cta-ink">Log In</a>
-        <a href="<?= e(base_url('campuses.php')) ?>" class="mm-cta mm-cta-gold">Join a Campus →</a>
+        <a href="<?= e(base_url('become-creator.php')) ?>" class="mm-cta mm-cta-gold">Open your school →</a>
       <?php endif; ?>
       <a href="<?= e(PL_WHATSAPP_URL) ?>" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
       <a href="#" data-install-app hidden>Install the app</a>
@@ -171,14 +121,14 @@ function pl_render_footer(?array $user): void {
       <div class="pl-ft-cols">
         <div class="pl-ft-about">
           <?php pl_logo(); ?>
-          <p>Learn a skill that pays, step by step, from professors who do it for a living.</p>
+          <p>The marketplace where creators open a school and sell their courses.</p>
           <div class="pl-pay"><img src="<?= e(versioned_asset('assets/img/trust-mtn-logo.jpg')) ?>" alt="MTN Mobile Money" width="28" height="28" loading="lazy"><img src="<?= e(versioned_asset('assets/img/trust-airtel-logo.png')) ?>" alt="Airtel Money" width="28" height="28" loading="lazy"></div>
         </div>
         <div>
           <h4>Learn</h4>
           <ul>
-            <li><a href="<?= e(base_url('campuses.php')) ?>">All campuses</a></li>
-            <?php if (schools_ready()): ?><li><a href="<?= e(base_url('courses/index.php')) ?>">Browse schools</a></li><?php endif; ?>
+            <li><a href="<?= e(base_url('courses/index.php')) ?>">Browse schools</a></li>
+            <li><a href="<?= e(base_url('index.php#categories')) ?>">Topics</a></li>
             <li><a href="<?= e(base_url('index.php#how')) ?>">How it works</a></li>
             <li><a href="<?= e(base_url('index.php#prices')) ?>">Pricing</a></li>
             <li><a href="<?= e(base_url('index.php#faq')) ?>">Questions</a></li>
@@ -187,8 +137,7 @@ function pl_render_footer(?array $user): void {
         <div>
           <h4>Earn</h4>
           <ul>
-            <li><a href="<?= e(base_url('teach.php')) ?>">Teach at Obin Academy</a></li>
-            <?php if (schools_ready()): ?><li><a href="<?= e(base_url('become-creator.php')) ?>">Open your school</a></li><?php endif; ?>
+            <li><a href="<?= e(base_url('become-creator.php')) ?>">Open your school</a></li>
             <li><a href="<?= e(base_url('become-affiliate.php')) ?>">Become an affiliate</a></li>
             <li><a href="<?= e(WHATSAPP_COMMUNITY_URL) ?>" target="_blank" rel="noopener noreferrer">Community</a></li>
           </ul>
@@ -250,12 +199,3 @@ function pl_render_tabs(array $groups, array $badges = []): void {
     <?php
 }
 
-/** Which campus category a campus belongs to, for the filter chips on the campuses page. */
-function pl_campus_category(array $campus): string {
-    $s = strtolower($campus['slug'] . ' ' . $campus['name']);
-    if (preg_match('/forex|crypto|trading/', $s)) return 'Trading';
-    if (preg_match('/content|creat/', $s)) return 'Creative';
-    if (preg_match('/\bai\b|tech|ai-/', $s)) return 'Technology';
-    if (preg_match('/fitness|nutrition|health/', $s)) return 'Health';
-    return 'Business';
-}

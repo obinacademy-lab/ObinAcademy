@@ -4,23 +4,15 @@
  * optionally $pageTitle, $pageCss (extra stylesheets) and $dashClass (a class on the shell) before include.
  */
 require_once __DIR__ . '/notifications.php';
-require_once __DIR__ . '/professor.php';
 require_once __DIR__ . '/platform.php';
-
-// Professors get their own dashboard shell (a top dock, no student pages): includes/professor_header.php.
-if (is_professor($user)) {
-    require __DIR__ . '/professor_header.php';
-    return;
-}
 
 // Grouped as [group label => [href, label, icon name]] so the sidebar reads
 // as sections of related tasks rather than one flat list of links.
 $navByRole = [
     'LEARNER' => [
         'Learning' => [
-            ['/dashboard/learner/index.php', 'My Campuses', 'graduation-cap'],
             ['/dashboard/learner/courses.php', 'My Courses', 'book-open'],
-            ['/campuses.php', 'All campuses', 'layout-dashboard'],
+            ['/courses/index.php', 'Browse courses', 'layout-dashboard'],
             ['/dashboard/learner/following.php', 'Following', 'users'],
         ],
         'Payments' => [
@@ -29,7 +21,6 @@ $navByRole = [
             ['/dashboard/gifts.php', 'Gifts Sent', 'gift'],
         ],
         'Earn' => [
-            ['/dashboard/learner/affiliate.php', 'My Referrals', 'users'],
         ],
         'Account' => [
             ['/dashboard/settings.php', 'Settings', 'settings'],
@@ -53,7 +44,6 @@ $navByRole = [
             ['/dashboard/gifts.php', 'Gifts Sent', 'gift'],
         ],
         'Account' => [
-            ['/dashboard/learner/index.php', 'My Campuses', 'graduation-cap'],
             ['/dashboard/learner/courses.php', 'My Courses', 'book-open'],
             ['/dashboard/settings.php', 'Settings', 'settings'],
         ],
@@ -64,11 +54,6 @@ $navByRole = [
             ['/dashboard/admin/analytics.php', 'Visitors', 'globe'],
             ['/dashboard/admin/leads.php', 'Leads', 'sparkle'],
             ['/dashboard/admin/logins.php', 'Login Activity', 'shield'],
-        ],
-        'Campuses' => [
-            ['/dashboard/admin/campuses.php', 'Campuses', 'graduation-cap'],
-            ['/dashboard/admin/professor-pay.php', 'Professor Pay', 'banknote'],
-            ['/dashboard/admin/instructor-applications.php', 'Teach Applications', 'user-plus'],
         ],
         'Schools' => [
             ['/dashboard/admin/creators.php', 'Creators', 'graduation-cap'],
@@ -86,11 +71,9 @@ $navByRole = [
             ['/dashboard/admin/revenue.php', 'Revenue', 'trending-up'],
             ['/dashboard/admin/payments.php', 'Payments', 'wallet'],
             ['/dashboard/admin/affiliate-pay.php', 'Affiliate Pay', 'share'],
-            ['/dashboard/admin/testimonials.php', 'Stories', 'quote'],
         ],
         'System' => [
             ['/dashboard/admin/audit-log.php', 'Audit Log', 'scroll-text'],
-            ['/dashboard/admin/storage-cleanup.php', 'Storage', 'trash'],
             ['/dashboard/settings.php', 'Settings', 'settings'],
         ],
     ],
@@ -115,29 +98,13 @@ $unreadNotifCount = 0;
 if ($user['role'] === 'ADMIN') {
     $adminNotifications = get_admin_notifications(8);
     $unreadNotifCount = get_unread_notification_count();
-    try { $navBadges['/dashboard/admin/professor-pay.php'] = (int) db_one("SELECT COUNT(*) AS n FROM campus_payout_requests WHERE status = 'PENDING'")['n']; } catch (Throwable $e) {} // professors asking to be paid
     $navBadges['/dashboard/admin/leads.php'] = (int) db_one("SELECT COUNT(*) AS n FROM leads WHERE status='NEW'")['n'];
-    try {
-        $navBadges['/dashboard/admin/instructor-applications.php'] = (int) db_one("SELECT COUNT(*) AS n FROM instructor_applications WHERE status='NEW'")['n'];
-    } catch (Throwable $e) {
-        $navBadges['/dashboard/admin/instructor-applications.php'] = 0;
-    }
     $sidebarWidget = [
         'title' => 'This Month',
         'icon' => 'trending-up',
         'rows' => [
-            ['label' => 'Campus payments', 'value' => format_money((float) (db_one("SELECT COALESCE(SUM(amount),0) AS n FROM payments WHERE type='CAMPUS_MEMBERSHIP' AND status='SUCCESS' AND created_at >= DATE_FORMAT(CURDATE(), '%Y-%m-01')")['n'] ?? 0))],
+            ['label' => 'Sales this month', 'value' => format_money((float) (db_one("SELECT COALESCE(SUM(amount),0) AS n FROM payments WHERE type <> 'CAMPUS_MEMBERSHIP' AND status='SUCCESS' AND created_at >= DATE_FORMAT(CURDATE(), '%Y-%m-01')")['n'] ?? 0))],
             ['label' => 'New Signups', 'value' => (string) (int) db_one("SELECT COUNT(*) AS n FROM users WHERE created_at >= DATE_FORMAT(CURDATE(), '%Y-%m-01')")['n']],
-        ],
-    ];
-} else {
-    $mine = db_one('SELECT COUNT(*) AS n, MIN(access_until) AS next_end FROM campus_memberships WHERE user_id = ? AND access_until > NOW()', [$user['id']]);
-    $sidebarWidget = [
-        'title' => 'Your Campuses',
-        'icon' => 'graduation-cap',
-        'rows' => [
-            ['label' => 'Active campuses', 'value' => (string) (int) ($mine['n'] ?? 0)],
-            ['label' => 'Next access ends', 'value' => !empty($mine['next_end']) ? date('j M Y', strtotime($mine['next_end'])) : '—'],
         ],
     ];
 }
@@ -167,7 +134,7 @@ if ($user['role'] === 'ADMIN') {
 <body class="pl pl-dashbody">
 <?php
 // The schools-and-courses pages (Studio, My Courses, the admin school tools) were built for the light dashboard theme; the
-// campus dashboards keep their own look. Pick the theme from the page being shown.
+// other dashboards keep their own look. Pick the theme from the page being shown.
 $lightPage = (bool) preg_match('#^/dashboard/(creator/|gifts\.php$|learner/(courses|following|subscriptions|payment-plans)\.php$|admin/(creators?|creator-applications|invite-creator|courses|course-review|withdrawals|categories|comments|content-health|payment-plans|shares|affiliate-applications)\.php$)#', $currentPath);
 $themeName = $lightPage ? 'light' : dashboard_theme_for_user($user);
 ?>

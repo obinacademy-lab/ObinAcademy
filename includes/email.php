@@ -1,8 +1,6 @@
 <?php
 /**
- * Email through Resend: account emails, the admin payment alert and the lead welcome sequence. Campus
- * emails (welcome, renewal reminders, certificates, professor statements) are written in campuses.php
- * with campus_email_html().
+ * Email through Resend: account emails, the admin payment alert and the lead welcome sequence.
  */
 
 /**
@@ -108,55 +106,37 @@ function lead_email_html(string $heading, string $bodyHtml, string $cta, string 
         HTML;
 }
 
-/** Campus rows for a lead email: name, one line, and the monthly price. */
-function lead_email_campus_rows(array $campuses): string {
-    $rows = '';
-    foreach (array_slice($campuses, 0, 7) as $c) {
-        $url = e(base_url('campus.php?slug=' . $c['slug']));
-        $name = e($c['name']);
-        $line = e($c['tagline']);
-        $price = e(format_money((float) $c['monthly_price']));
-        $rows .= <<<HTML
-            <tr><td style="padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
-              <a href="{$url}" style="color: #0e1124; text-decoration: none; font-weight: 700; font-size: 14px;">{$name} Campus</a>
-              <div style="color: #5b6670; font-size: 12.5px; margin-top: 2px;">{$line} &middot; from {$price} a month</div>
-            </td></tr>
-            HTML;
-    }
-    return $rows ? '<table role="presentation" style="width: 100%; border-collapse: collapse; margin-top: 8px;">' . $rows . '</table>' : '';
-}
-
-/** Sent right after the lead popup is submitted: welcome, plus the campuses that are open. */
-function send_lead_welcome_email(string $to, string $name, array $campuses, string $unsubscribeUrl): void {
-    $first = e(trim(explode(' ', trim($name))[0] ?? '') ?: 'there');
+/** Sent right after the lead popup is submitted. */
+function send_lead_welcome_email(string $to, string $name, array $unused, string $unsubscribeUrl): void {
+    $first = trim(explode(' ', trim($name))[0] ?? '') ?: 'there';
     resend_send($to, 'Welcome to Obin Academy', lead_email_html(
-        'Welcome, ' . (trim(explode(' ', trim($name))[0] ?? '') ?: 'there'),
-        "<p>Thanks for your interest, {$first}. Obin Academy runs year-long campuses: one stage of lessons each month, a live class every week and a community of people learning the same skill.</p>" . lead_email_campus_rows($campuses),
-        'See the campuses', base_url('campuses.php'), $unsubscribeUrl
+        'Welcome, ' . $first,
+        '<p>Thanks for your interest, ' . e($first) . '. Obin Academy is where creators open a school and sell their courses, and where learners find a skill taught by someone who does it for a living.</p>',
+        'Browse schools', base_url('courses/index.php'), $unsubscribeUrl
     ));
 }
 
-/** Day 3: how a campus year works. */
+/** Day 3: how it works for a creator. */
 function send_lead_day3_email(string $to, string $name, string $unsubscribeUrl): void {
     $first = trim(explode(' ', trim($name))[0] ?? '') ?: 'there';
-    resend_send($to, 'How a year at an Obin Academy campus works', lead_email_html(
+    resend_send($to, 'How a school on Obin Academy works', lead_email_html(
         "Hi {$first}, here is how it works",
         '<ul style="padding-left: 20px; font-size: 14px;">'
-        . '<li style="margin-bottom:10px;">Each month a new stage of short video lessons and PDF guides opens.</li>'
-        . '<li style="margin-bottom:10px;">Every week your professor teaches a live class, with time for questions.</li>'
-        . '<li style="margin-bottom:10px;">Pay monthly or for the year with MTN or Airtel Mobile Money. Nothing renews by itself.</li>'
-        . '<li style="margin-bottom:10px;">Finish the twelve stages and you earn your certificate.</li></ul>',
-        'Choose your campus', base_url('campuses.php'), $unsubscribeUrl
+        . '<li style="margin-bottom:10px;">A creator opens a school and publishes courses.</li>'
+        . '<li style="margin-bottom:10px;">Learners pay once with MTN or Airtel Mobile Money.</li>'
+        . '<li style="margin-bottom:10px;">The creator keeps ' . (100 - (int) round(PLATFORM_FEE_RATE * 100)) . '% of every sale.</li>'
+        . '<li style="margin-bottom:10px;">Finish a course and you earn your certificate.</li></ul>',
+        'Browse schools', base_url('courses/index.php'), $unsubscribeUrl
     ));
 }
 
-/** Day 5: the campuses again, with prices. */
-function send_lead_day5_email(string $to, string $name, array $campuses, string $unsubscribeUrl): void {
+/** Day 5: invite to look again. */
+function send_lead_day5_email(string $to, string $name, array $unused, string $unsubscribeUrl): void {
     $first = trim(explode(' ', trim($name))[0] ?? '') ?: 'there';
-    resend_send($to, 'Which skill will you master this year?', lead_email_html(
+    resend_send($to, 'Which skill will you learn next?', lead_email_html(
         "Still deciding, {$first}?",
-        '<p>Here are the campuses open right now. Each one is a full year, taught live.</p>' . lead_email_campus_rows($campuses),
-        'See the campuses', base_url('campuses.php'), $unsubscribeUrl
+        '<p>New courses are published every week. Find a school you like and learn at your own pace, on your phone.</p>',
+        'Browse schools', base_url('courses/index.php'), $unsubscribeUrl
     ));
 }
 
@@ -165,8 +145,8 @@ function send_lead_day7_email(string $to, string $name, string $unsubscribeUrl):
     $first = trim(explode(' ', trim($name))[0] ?? '') ?: 'there';
     resend_send($to, "Whenever you're ready, {$first}", lead_email_html(
         "No pressure, {$first}",
-        '<p>If now isn\'t the right time, that is fine. When you are ready, your campus will be here, and you can start any day: your year begins the day you join.</p>',
-        'See the campuses', base_url('campuses.php'), $unsubscribeUrl
+        '<p>If now is not the right time, that is fine. Your courses and schools will be here when you are ready, and if you have something to teach you can open your own school any day.</p>',
+        'See Obin Academy', base_url(''), $unsubscribeUrl
     ));
 }
 

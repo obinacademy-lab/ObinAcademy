@@ -97,20 +97,20 @@ if (!array_key_exists($presetInquiry, $inquiryTypes)) $presetInquiry = '';
 $whatsappHref = 'https://wa.me/' . $WHATSAPP_NUMBER . '?text=' . urlencode('Hi, I have a question about Obin Academy');
 
 $faqs = [
-    ['How do I join a campus?', 'Open the campus you want, choose monthly or yearly, and pay with MTN or Airtel Mobile Money. You approve a prompt on your phone and your campus opens straight away.'],
-    ['Can I learn from my phone?', "Yes. Lessons, PDF guides, live classes and the community all work in the browser on any phone, tablet or laptop. There's nothing extra to install."],
-    ['What is the difference between monthly and yearly?', 'Monthly gives you 30 days of access at a time. Yearly gives you twelve months at once and costs less overall. Nothing renews by itself: we remind you by email before your access ends.'],
-    ['How do certificates work?', 'Complete every lesson of your campus\'s twelve stages and your certificate is issued automatically, ready to view and share.'],
+    ['How do I buy a course?', 'Open the course you want and pay with MTN or Airtel Mobile Money. You approve a prompt on your phone and the course opens straight away.'],
+    ['Can I learn from my phone?', "Yes. Lessons, PDF guides and certificates all work in the browser on any phone, tablet or laptop. There's nothing extra to install."],
+    ['Do I keep a course after I buy it?', 'Yes. You pay once and the course stays in your account.'],
+    ['How do certificates work?', 'Complete every lesson of a course and your certificate is issued automatically, ready to view and share.'],
     ['What payment methods are accepted?', 'MTN Mobile Money and Airtel Money. You approve a payment prompt on your phone, so no bank account or card is needed.'],
     ['Can I request a refund?', "Refund requests are reviewed case by case. If you were charged in error, contact us within 48 hours of paying and we'll sort it out."],
-    ['How do I become a professor?', 'Apply on the Teach page. We read every application and call the people who are a fit to talk through the role.'],
+    ['How do I open a school?', 'Apply on the Open your school page. We read every application and get back to the people who are a fit.'],
     ['How long does support take to respond?', "Email and contact-form requests are answered within 24 hours. WhatsApp during business hours (Mon–Fri, 8:00 AM–6:00 PM EAT) is usually much faster."],
 ];
 
 $stats = get_platform_stats();
 
 $pageTitle = 'Contact & Support — Obin Academy';
-$pageDescription = "Get in touch with Obin Academy — support for learners, future professors and businesses. Real human support, replies within 24 hours.";
+$pageDescription = "Get in touch with Obin Academy — support for learners, creators and businesses. Real human support, replies within 24 hours.";
 require __DIR__ . '/includes/header.php';
 br_sprite();
 ?>
@@ -120,8 +120,8 @@ br_sprite();
       <div>
         <span class="b-eb">Support &amp; contact</span>
         <h1>We're here <i>to help.</i></h1>
-        <p class="b-lead">Whether you are a learner, a future professor, a business or a partner, our team is ready to answer your questions.</p>
-        <div class="b-acts"><a class="b-btn p lg" href="#contact-form">Contact support <?= br_ic('arrow') ?></a><a class="b-btn o lg" href="<?= e(base_url('campuses.php')) ?>">See the campuses</a></div>
+        <p class="b-lead">Whether you are a learner, a creator, a business or a partner, our team is ready to answer your questions.</p>
+        <div class="b-acts"><a class="b-btn p lg" href="#contact-form">Contact support <?= br_ic('arrow') ?></a><a class="b-btn o lg" href="<?= e(base_url('courses/index.php')) ?>">Browse schools</a></div>
       </div>
     </div>
   </section>
@@ -143,8 +143,8 @@ br_sprite();
         <h2 style="font-size:clamp(30px,3.6vw,48px);line-height:1.06;margin:12px 0 18px">Tell us how <i>we can help.</i></h2>
         <p class="b-lead">Fill out the form and our team will get back to you within 24 hours.</p>
         <div class="b-promise" style="margin-top:28px">
-          <div><b>I am a learner</b><span>Campus access, certificates, learning help and payments.</span><a class="b-link" href="?type=student_support#contact-form">Get learner support →</a></div>
-          <div><b>I want to teach</b><span>Leading a campus, your application, live classes and professor pay.</span><a class="b-link" href="<?= e(base_url('teach.php')) ?>">Apply to teach →</a></div>
+          <div><b>I am a learner</b><span>Course access, certificates, learning help and payments.</span><a class="b-link" href="?type=student_support#contact-form">Get learner support →</a></div>
+          <div><b>I want to teach</b><span>Opening a school, your application, your courses and your earnings.</span><a class="b-link" href="<?= e(base_url('become-creator.php')) ?>">Open your school →</a></div>
           <div><b>Partnerships and press</b><span>Schools, organisations, interviews and brand collaborations.</span><a class="b-link" href="?type=partnership#contact-form">Partner with us →</a></div>
         </div>
       </div>
@@ -174,7 +174,7 @@ br_sprite();
   <section class="b-sec alt" id="help"><div class="b-w">
     <div class="b-sh"><span class="b-eb">Help center</span><h2>What learners <i>ask most.</i></h2></div>
     <div class="b-helpgrid">
-      <?php foreach (['How to create an account', 'How to join a campus', 'Monthly or yearly', 'Payment methods', 'Certificates', 'Reset your password'] as $h): ?><a href="#faq"><?= e($h) ?><?= br_ic('arrow') ?></a><?php endforeach; ?>
+      <?php foreach (['How to create an account', 'How to buy a course', 'Open your school', 'Payment methods', 'Certificates', 'Reset your password'] as $h): ?><a href="#faq"><?= e($h) ?><?= br_ic('arrow') ?></a><?php endforeach; ?>
     </div>
   </div></section>
 
@@ -201,7 +201,7 @@ br_sprite();
   </div></section>
 
   <section class="b-sec" style="padding:56px 0"><div class="b-w">
-    <div class="b-sh" style="margin-bottom:28px"><span class="b-eb">Stay connected</span><h2>Follow <i>us.</i></h2><p class="b-lead">Updates on new campuses, live classes and behind-the-scenes moments.</p></div>
+    <div class="b-sh" style="margin-bottom:28px"><span class="b-eb">Stay connected</span><h2>Follow <i>us.</i></h2><p class="b-lead">Updates on new schools, new courses and behind-the-scenes moments.</p></div>
 <div class="social-icons-light" style="justify-content:center; gap:14px; margin-top:28px;">
         <a href="https://www.facebook.com/profile.php?id=61591414895842" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.5-3H13.5V8.5c0-.9.25-1.5 1.53-1.5H16.5V4.34C16.19 4.3 15.13 4.2 14 4.2c-2.34 0-3.94 1.43-3.94 4.05V10.5H7.5v3H10V21h3.5z"/></svg></a>
         <a href="https://www.instagram.com/obinacademyofficial/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2zM12 2c-2.7 0-3.1 0-4.1.1-1.1 0-1.8.2-2.4.5A4.8 4.8 0 0 0 2.6 5.5c-.3.6-.5 1.3-.5 2.4C2 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 1.1.2 1.8.5 2.4a4.8 4.8 0 0 0 2.9 2.9c.6.3 1.3.5 2.4.5C8.9 22 9.3 22 12 22s3.1 0 4.1-.1c1.1-.1 1.8-.2 2.4-.5a4.8 4.8 0 0 0 2.9-2.9c.3-.6.5-1.3.5-2.4.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-1.1-.2-1.8-.5-2.4a4.8 4.8 0 0 0-2.9-2.9c-.6-.3-1.3-.5-2.4-.5C15.1 2 14.7 2 12 2zm0 1.8c2.6 0 3 0 4 .1.9 0 1.5.2 1.8.3.5.2.8.4 1.1.7.3.3.5.6.7 1.1.1.3.3.9.3 1.8.1 1 .1 1.4.1 4s0 3-.1 4c0 .9-.2 1.5-.3 1.8-.2.5-.4.8-.7 1.1-.3.3-.6.5-1.1.7-.3.1-.9.3-1.8.3-1 .1-1.4.1-4 .1s-3 0-4-.1c-.9 0-1.5-.2-1.8-.3a3 3 0 0 1-1.1-.7 3 3 0 0 1-.7-1.1c-.1-.3-.3-.9-.3-1.8-.1-1-.1-1.4-.1-4s0-3 .1-4c0-.9.2-1.5.3-1.8.2-.5.4-.8.7-1.1.3-.3.6-.5 1.1-.7.3-.1.9-.3 1.8-.3 1-.1 1.4-.1 4-.1z"/></svg></a>
@@ -212,7 +212,7 @@ br_sprite();
   </div></section>
 
   <section class="b-sec alt" id="newsletter" style="scroll-margin-top:90px"><div class="b-w">
-    <div class="b-sh" style="margin-bottom:28px"><span class="b-eb">Stay updated</span><h2>News of new <i>campuses.</i></h2><p class="b-lead">Intake dates, new campuses and learning resources, in your inbox.</p></div>
+    <div class="b-sh" style="margin-bottom:28px"><span class="b-eb">Stay updated</span><h2>News of new <i>courses.</i></h2><p class="b-lead">New schools, new courses and learning resources, in your inbox.</p></div>
     <form method="post" class="b-news" data-loading-submit>
       <?= csrf_field() ?>
       <input type="hidden" name="form_type" value="newsletter">
@@ -222,7 +222,7 @@ br_sprite();
   </div></section>
 
   <section class="b-sec" style="padding-top:20px"><div class="b-w">
-    <div class="b-cta"><div><h2>Teach what you know. Lead a campus.</h2><p>We are building a faculty of people who have done the work. Apply, and we will call you to talk it through.</p></div><a class="b-btn a lg" href="<?= e(base_url('teach.php')) ?>">Apply to teach <?= br_ic('arrow') ?></a></div>
+    <div class="b-cta"><div><h2>Teach what you know. Open your school.</h2><p>Sell your courses and keep 90% of every sale. We handle payments, certificates and your page.</p></div><a class="b-btn a lg" href="<?= e(base_url('become-creator.php')) ?>">Open your school <?= br_ic('arrow') ?></a></div>
   </div></section>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
