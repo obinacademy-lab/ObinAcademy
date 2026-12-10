@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('formName') === 'password') {
     }
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('formName') === 'school' && $isCreator) {
+if (false) {
     csrf_verify();
     $schoolName = trim(post('schoolName'));
     if (mb_strlen($schoolName) > 120) $schoolName = mb_substr($schoolName, 0, 120);
@@ -74,6 +74,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !in_array(post('formName'), ['theme
     if (strlen($name) < 1) $errors[] = 'Name is required.';
     if ($phone !== '' && !preg_match('/^[0-9+\s-]{9,}$/', $phone)) $errors[] = 'Enter a valid phone number.';
 
+    $schoolName = $isCreator ? mb_substr(trim(post('schoolName')), 0, 120) : '';
+    $coverUrl = null;
+    if (!$errors && $isCreator && !empty($_FILES['schoolCover']['name'])) {
+        try {
+            $coverUrl = save_upload($_FILES['schoolCover'], 'thumbnails');
+        } catch (Throwable $e) {
+            $errors[] = $e->getMessage();
+        }
+    }
+
     $avatarUrl = null;
     if (!$errors && !empty($_FILES['avatar']['name'])) {
         try {
@@ -88,6 +98,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !in_array(post('formName'), ['theme
         if ($avatarUrl) $params[] = $avatarUrl;
         $params[] = $user['id'];
         db_run('UPDATE users SET name=?, phone=?, headline=?' . ($avatarUrl ? ', avatar_url=?' : '') . ' WHERE id=?', $params);
+        if ($isCreator) {
+            $sp = [$schoolName ?: null];
+            if ($coverUrl) $sp[] = $coverUrl;
+            $sp[] = $user['id'];
+            db_run('UPDATE users SET school_name=?' . ($coverUrl ? ', school_cover_url=?' : '') . ' WHERE id=?', $sp);
+        }
         flash_set('success', 'Your settings have been saved.');
         redirect('/dashboard/settings.php');
     }
@@ -150,44 +166,6 @@ require __DIR__ . '/../includes/dashboard_header.php';
     </div>
   </section>
 
-  <?php if ($isCreator): ?>
-  <section class="acx-sec acx-slam" style="--i:1;margin-bottom:22px" id="school">
-    <div class="se-h"><div><h2>Your school</h2><p>The name and banner shown on your school page and in the schools list. Your profile photo (below) is the separate round logo.</p></div></div>
-    <form method="post" enctype="multipart/form-data" class="se-form">
-      <?= csrf_field() ?><input type="hidden" name="formName" value="school">
-      <div class="se-upload" style="grid-template-columns:1fr">
-        <div style="width:100%">
-          <b>School banner</b>
-          <small>A wide picture works best (about 1600 × 500). PNG, JPG or WebP, up to <?= e(format_max_size(UPLOAD_MAX_BYTES['thumbnails'])) ?>. This is what visitors see for your school, not your course thumbnails.</small>
-          <span data-banner-box style="display:block;width:100%;aspect-ratio:16/5;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#0b00ff,#2a1fff 55%,#070b24);margin:8px 0">
-            <?php if (!empty($user['school_cover_url'])): ?><img src="<?= e(asset_src($user['school_cover_url'])) ?>" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><?php endif; ?>
-          </span>
-          <label class="se-btn ghost sm" for="schoolCover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-banner-label><?= !empty($user['school_cover_url']) ? 'Change banner' : 'Upload banner' ?></span></label>
-          <input id="schoolCover" name="schoolCover" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="se-file" data-banner-input>
-        </div>
-      </div>
-      <div class="se-grid">
-        <label for="schoolName">School name<input id="schoolName" name="schoolName" type="text" maxlength="120" placeholder="e.g. <?= e($user['name']) ?>'s School" value="<?= e($user['school_name'] ?? '') ?>"><small class="hint">Leave blank to use your own name.</small></label>
-      </div>
-      <div class="se-actions"><button type="submit" class="se-btn lime">Save school <span>→</span></button></div>
-    </form>
-    <script>
-      (() => {
-        const input = document.querySelector('[data-banner-input]'), box = document.querySelector('[data-banner-box]'), label = document.querySelector('[data-banner-label]');
-        if (!input || !box) return;
-        input.addEventListener('change', () => {
-          const f = input.files && input.files[0];
-          if (!f) return;
-          let img = box.querySelector('img');
-          if (!img) { img = document.createElement('img'); img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block'; box.appendChild(img); }
-          img.src = URL.createObjectURL(f);
-          if (label) label.textContent = 'Change banner';
-        });
-      })();
-    </script>
-  </section>
-  <?php endif; ?>
-
   <div class="se-cols">
     <section class="acx-sec acx-slam" style="--i:2" id="profile">
       <div class="se-h"><div><h2>Profile</h2><p>How you appear across Obin Academy.</p></div></div>
@@ -203,6 +181,34 @@ require __DIR__ . '/../includes/dashboard_header.php';
             <input id="avatar" name="avatar" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="se-file" data-photo-input>
           </div>
         </div>
+        <?php if ($isCreator): ?>
+        <div class="se-upload" id="school" style="grid-template-columns:1fr">
+          <div style="width:100%">
+            <b>School banner</b>
+            <small>The wide picture visitors see for your school, on your school page and in the schools list. About 1600 × 500 works best. PNG, JPG or WebP, up to <?= e(format_max_size(UPLOAD_MAX_BYTES['thumbnails'])) ?>.</small>
+            <span data-banner-box style="display:block;width:100%;aspect-ratio:16/5;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#0b00ff,#2a1fff 55%,#070b24);margin:8px 0">
+              <?php if (!empty($user['school_cover_url'])): ?><img src="<?= e(asset_src($user['school_cover_url'])) ?>" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><?php endif; ?>
+            </span>
+            <label class="se-btn ghost sm" for="schoolCover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-banner-label><?= !empty($user['school_cover_url']) ? 'Change banner' : 'Upload banner' ?></span></label>
+            <input id="schoolCover" name="schoolCover" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="se-file" data-banner-input>
+          </div>
+        </div>
+        <label for="schoolName" style="display:block">School name<input id="schoolName" name="schoolName" type="text" maxlength="120" placeholder="e.g. <?= e($user['name']) ?>'s School" value="<?= e($user['school_name'] ?? '') ?>"><small class="hint">Leave blank to use your own name.</small></label>
+        <script>
+          (() => {
+            const input = document.querySelector('[data-banner-input]'), box = document.querySelector('[data-banner-box]'), label = document.querySelector('[data-banner-label]');
+            if (!input || !box) return;
+            input.addEventListener('change', () => {
+              const f = input.files && input.files[0];
+              if (!f) return;
+              let img = box.querySelector('img');
+              if (!img) { img = document.createElement('img'); img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block'; box.appendChild(img); }
+              img.src = URL.createObjectURL(f);
+              if (label) label.textContent = 'Change banner';
+            });
+          })();
+        </script>
+        <?php endif; ?>
         <div class="se-grid">
           <label for="name">Full name<input id="name" name="name" type="text" required maxlength="120" value="<?= e($val('name')) ?>"></label>
           <label for="headline"><span>Headline <small>optional</small></span><input id="headline" name="headline" type="text" maxlength="160" placeholder="e.g. Aspiring trader | Small business owner" value="<?= e($val('headline')) ?>"></label>

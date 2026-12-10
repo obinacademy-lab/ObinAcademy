@@ -22,7 +22,7 @@ const INSTALLMENT_REMINDER_WINDOW_DAYS = 3;
  * looked up by their own row, never by this flag.
  */
 function course_offers_installments(array $course): bool {
-    return (float) ($course['price'] ?? 0) > 0 && (int) ($course['installments_enabled'] ?? 0) === 1;
+    return false; // instalments were removed from the platform: one payment, paid once
 }
 
 /**
@@ -50,6 +50,7 @@ function get_installment_plan(int $learnerId, int $courseId): ?array {
  * recently — same approach as learner_has_active_school_subscription().
  */
 function learner_has_installment_access(array $plan): bool {
+    return true; // instalments were removed: nobody is locked out by an old plan
     if ($plan['status'] === 'COMPLETED') return true;
     if ($plan['status'] === 'DEFAULTED') return false;
     $graceDeadline = strtotime($plan['next_due_at']) + INSTALLMENT_GRACE_DAYS * 86400;

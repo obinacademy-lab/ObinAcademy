@@ -55,8 +55,9 @@ require __DIR__ . '/includes/header.php';
   <div class="sp-top">
     <div class="b-w">
       <nav class="sp-crumb" aria-label="Breadcrumb"><a href="<?= e(base_url('courses/index.php')) ?>">Schools</a><span>/</span><b><?= e($schoolLabel) ?></b></nav>
-      <?php if (!empty($schoolCoverUrl)): ?><div class="sp-cover"><img src="<?= e(asset_src($schoolCoverUrl)) ?>" alt=""></div><?php endif; ?>
-      <header class="sp-id<?= !empty($schoolCoverUrl) ? ' has-cover' : '' ?>">
+      <?php if (!empty($schoolCoverUrl)): ?><div class="sp-cover"><img src="<?= e(asset_src($schoolCoverUrl)) ?>" alt=""><?php if ($isMe): ?><a class="sp-cover-edit" href="<?= e(base_url('dashboard/settings.php#school')) ?>">Change banner</a><?php endif; ?></div>
+      <?php elseif ($isMe): ?><a class="sp-cover sp-cover-add" href="<?= e(base_url('dashboard/settings.php#school')) ?>"><b>Add your school banner</b><span>A wide picture visitors see first. Only you see this prompt.</span></a><?php endif; ?>
+      <header class="sp-id<?= (!empty($schoolCoverUrl) || $isMe) ? ' has-cover' : '' ?>">
         <div class="sp-avatar">
           <?php if ($profile['avatar_url']): ?><img src="<?= e(asset_src($profile['avatar_url'])) ?>" alt="">
           <?php else: ?><?= e(mb_strtoupper(mb_substr($schoolLabel, 0, 1))) ?><?php endif; ?>

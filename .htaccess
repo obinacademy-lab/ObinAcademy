@@ -44,3 +44,13 @@ Options -Indexes
   RewriteRule ^dashboard/admin/(campuses|campus-edit|professor-pay|instructor-applications|testimonials|storage-cleanup)\.php$ /dashboard/admin/index.php [R=302,L]
   RewriteRule ^api/(initiate-campus|class-room|chat-alerts)\.php$ - [R=410,L]
 </IfModule>
+
+# Instalments, coupons and gifting were removed: a course is paid for once with mobile money.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^gift\.php$ /courses/index.php [R=302,L]
+  RewriteRule ^dashboard/gifts\.php$ /dashboard.php [R=302,L]
+  RewriteRule ^dashboard/creator/coupons\.php$ /dashboard/creator/index.php [R=302,L]
+  RewriteRule ^dashboard/learner/payment-plans\.php$ /dashboard/learner/courses.php [R=302,L]
+  RewriteRule ^api/(initiate-gift-payment|initiate-installment-payment|preview-coupon)\.php$ - [R=410,L]
+</IfModule>

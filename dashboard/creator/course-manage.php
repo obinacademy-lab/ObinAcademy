@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $installmentIntervalDays = in_array(post('installmentIntervalDays'), ['7', '14', '30'], true) ? (int) post('installmentIntervalDays') : 14;
         $firstInstallmentAmountRaw = post('firstInstallmentAmount');
         $firstInstallmentAmount = $firstInstallmentAmountRaw === '' ? null : (float) $firstInstallmentAmountRaw;
-        $installmentsEnabled = (($creatorHasSubscription && $subscriptionIncluded === 1) || $price <= 0) ? 0 : (post('installmentsEnabled') === '1' ? 1 : 0);
+        $installmentsEnabled = 0;
         // Switched off: keep whatever split they had saved, and don't validate it.
         if (!$installmentsEnabled) $firstInstallmentAmount = $course['first_installment_amount'] !== null ? (float) $course['first_installment_amount'] : null;
 
@@ -390,26 +390,6 @@ require __DIR__ . '/../../includes/dashboard_header.php';
         </select>
       </div>
       <div class="field"><label>Premium Download Price (UGX, optional)</label><input name="premiumPrice" type="number" min="0" step="1" value="<?= e($course['premium_price'] !== null ? (string) $course['premium_price'] : '') ?>" placeholder="Leave blank to disable downloads"></div>
-    </div>
-    <?php $installmentsOn = (int) ($course['installments_enabled'] ?? 0) === 1; ?>
-    <div class="field" data-installment-field style="<?= $creatorHasSubscription && !$soldSeparately ? 'display:none;' : '' ?>">
-      <label class="row gap-2" style="align-items:flex-start; font-weight:600; cursor:pointer;">
-        <input type="checkbox" name="installmentsEnabled" value="1" data-installments-toggle <?= $installmentsOn ? 'checked' : '' ?> style="margin-top:3px;">
-        <span>Let learners pay in 2 installments<br><span class="help" style="font-weight:400;">Off by default: learners pay the full price at once. Tick this only if you want to offer a payment plan.</span></span>
-      </label>
-      <div data-installment-detail style="<?= $installmentsOn ? '' : 'display:none;' ?> margin-top:10px;">
-      <p class="help" style="margin-top:0; margin-bottom:8px;">By default the first payment is half the price — set your own split below if you'd rather.</p>
-      <div class="row gap-2" style="flex-wrap:wrap;">
-        <input type="number" name="firstInstallmentAmount" min="1" step="1" style="max-width:180px;" value="<?= e($course['first_installment_amount'] !== null ? (string) $course['first_installment_amount'] : '') ?>" placeholder="e.g. 25000 (optional)">
-        <select name="installmentIntervalDays">
-          <?php $intervalOptions = [7 => 'Every week', 14 => 'Every 2 weeks', 30 => 'Every month']; ?>
-          <?php foreach ($intervalOptions as $days => $label): ?>
-            <option value="<?= $days ?>" <?= (int) ($course['installment_interval_days'] ?? 14) === $days ? 'selected' : '' ?>><?= e($label) ?> (<?= $days ?> days)</option>
-          <?php endforeach; ?>
-        </select>
-      </div>
-      <p class="help">Full access unlocks after the first payment. The learner pays the rest on the schedule you pick, with a short grace period before access pauses if it's missed.</p>
-      </div>
     </div>
     <div class="field"><label>Replace Thumbnail (optional)</label><input name="thumbnail" type="file" accept="image/*"></div>
     <button type="submit" class="btn btn-primary">Save Changes</button>

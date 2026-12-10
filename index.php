@@ -104,7 +104,7 @@ br_sprite();
         <article class="t1"><i><?= br_ic('video') ?></i><h3>Build courses fast</h3><p>Upload video lessons, organise them, set your price and send it for review.</p></article>
         <article class="t2"><i><?= br_ic('wallet') ?></i><h3>Paid by Mobile Money</h3><p>MTN and Airtel Money. Earnings build in your Studio.</p></article>
         <article class="t3"><i><?= br_ic('award') ?></i><h3>Certificates</h3><p>Learners finish your course and get a certificate with your name on it.</p></article>
-        <article class="t4"><i><?= br_ic('share') ?></i><h3>Coupons, bundles and gifts</h3><p>Launch discounts, course bundles, and courses bought as gifts.</p></article>
+        <article class="t4"><i><?= br_ic('share') ?></i><h3>Bundles</h3><p>Group several of your courses into one bundle, sold at one price.</p></article>
         <article class="t5"><i><?= br_ic('users') ?></i><h3>Know your audience</h3><p>See who viewed, who is interested and who joined, and message your students.</p></article>
         <article class="t6"><i><?= br_ic('chart') ?></i><h3>Instalments and subscriptions</h3><p>Let learners pay in parts, or sell your whole school monthly.</p></article>
       </div>

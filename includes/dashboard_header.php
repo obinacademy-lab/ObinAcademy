@@ -17,8 +17,6 @@ $navByRole = [
         ],
         'Payments' => [
             ['/dashboard/learner/subscriptions.php', 'My Subscriptions', 'wallet'],
-            ['/dashboard/learner/payment-plans.php', 'Payment Plans', 'tag'],
-            ['/dashboard/gifts.php', 'Gifts Sent', 'gift'],
         ],
         'Earn' => [
         ],
@@ -37,14 +35,13 @@ $navByRole = [
             ['/dashboard/creator/viewers.php', 'Course Viewers', 'eye'],
             ['/dashboard/creator/leads.php', 'My Leads', 'user-plus'],
             ['/dashboard/creator/shares.php', 'Course Shares', 'share'],
-            ['/dashboard/creator/coupons.php', 'Coupons', 'tag'],
         ],
         'Money' => [
             ['/dashboard/creator/earnings.php', 'Earnings', 'wallet'],
-            ['/dashboard/gifts.php', 'Gifts Sent', 'gift'],
         ],
         'Account' => [
             ['/dashboard/learner/courses.php', 'My Courses', 'book-open'],
+            ['/dashboard/settings.php#school', 'School banner', 'graduation-cap'],
             ['/dashboard/settings.php', 'Settings', 'settings'],
         ],
     ],

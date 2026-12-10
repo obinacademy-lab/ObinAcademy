@@ -39,14 +39,13 @@ function render_enroll_panel(array $course, ?array $user, bool $isOwner, bool $i
     // picks back up. Never touches an enrollment created any other way.
     $installmentPlan = $user ? get_installment_plan((int) $user['id'], (int) $course['id']) : null;
     $installmentAccessBlocked = $installmentPlan && !learner_has_installment_access($installmentPlan);
-    if ($installmentAccessBlocked) $hasAccess = false;
     // Covers BOTH a learner who missed a later installment (access was
     // paused) AND one whose very first installment payment never went
     // through (abandoned/failed mobile money prompt) — either way a plan
     // row already exists, so the "start fresh" button below must not show
     // (it would create a second, conflicting plan), and this is the only
     // place left that offers a way to pay.
-    $showInstallmentResume = $installmentPlan && !$hasAccess;
+    $showInstallmentResume = false;
     // The 2-installment plan is the creator's choice per course (off unless they
     // switched it on) — see course_offers_installments(). default_first_installment_amount()
     // is the fallback split when they didn't set their own first-payment amount.
@@ -182,48 +181,7 @@ function render_enroll_panel(array $course, ?array $user, bool $isOwner, bool $i
         <?php elseif (!$user): ?>
           <a href="<?= e(base_url('signup.php?redirect=' . urlencode('/courses/view.php?slug=' . $course['slug']))) ?>" class="btn btn-gold btn-block btn-lg shine" style="margin-top:20px;">Sign Up to Enroll</a>
           <p class="guest-note">Paid courses need a free account first — that's where your receipt, access, and certificate live. <a href="<?= e($loginUrl) ?>">Already have an account? Log in</a></p>
-        <?php elseif ($showInstallmentResume): ?>
-          <?php if ($installmentAccessBlocked): ?>
-            <div class="alert alert-error" style="margin-top:20px;">Access paused — a payment plan installment was missed.</div>
-          <?php endif; ?>
-          <div style="margin-top:14px;" data-payment-widget
-               data-course-id="<?= (int) $course['id'] ?>"
-               data-initiate-url="<?= e(base_url('api/initiate-installment-payment.php')) ?>"
-               data-success-redirect="<?= e(base_url('learn.php?slug=' . $course['slug'])) ?>">
-            <div data-state="idle">
-              <button class="btn btn-gold btn-block btn-lg shine" data-action="start"><?= $installmentPlan['installments_paid'] > 0 ? 'Pay Next Installment to Resume' : 'Finish Your First Installment' ?></button>
-            </div>
-            <div data-state="phone" class="hidden guest-form">
-              <div class="field-icon">
-                <?php dash_icon('wallet'); ?>
-                <input type="tel" placeholder="Mobile money phone e.g. 0772 123 456" data-phone-input>
-              </div>
-              <button class="btn btn-primary btn-block" data-action="pay">Pay <?= e(format_money(installment_amount_due($installmentPlan))) ?></button>
-            </div>
-            <div data-state="waiting" class="hidden pay-waiting">
-              <div class="spinner"></div>
-              <p style="font-weight:700;">Waiting for approval...</p>
-              <p class="small muted" data-status-text></p>
-            </div>
-            <div data-state="success" class="hidden pay-success">
-              <p style="font-weight:700;">✓ Access restored!</p>
-            </div>
-            <div data-state="failed" class="hidden pay-failed">
-              <p style="font-weight:700;">Payment not completed</p>
-              <p class="small muted" data-fail-text></p>
-              <button class="btn btn-primary btn-sm" data-action="retry">Try Again</button>
-            </div>
-            <p class="error-text hidden" data-error></p>
-          </div>
         <?php elseif ($showPaidFlow): ?>
-          <div class="coupon-box" data-coupon-box data-preview-url="<?= e(base_url('api/preview-coupon.php')) ?>" data-course-id="<?= (int) $course['id'] ?>" style="margin-top:14px;">
-            <button type="button" class="coupon-toggle" data-coupon-toggle>Have a coupon code?</button>
-            <div class="coupon-apply-row hidden" data-coupon-row>
-              <input type="text" placeholder="Coupon code" data-coupon-input>
-              <button type="button" class="btn btn-outline btn-sm" data-coupon-apply>Apply</button>
-            </div>
-            <p class="coupon-msg" data-coupon-msg hidden></p>
-          </div>
           <div style="margin-top:14px;" data-payment-widget
                data-course-id="<?= (int) $course['id'] ?>"
                data-initiate-url="<?= e(base_url('api/initiate-payment.php')) ?>"
@@ -259,53 +217,6 @@ function render_enroll_panel(array $course, ?array $user, bool $isOwner, bool $i
             </div>
             <p class="error-text hidden" data-error></p>
           </div>
-          <?php if ($courseSupportsInstallments && !$installmentPlan):
-            // Installments always split the regular price, same as
-            // initiate_installment_payment() — not the current sale price,
-            // which could change or expire between installments. The first
-            // amount is the creator's own choice (courses.first_installment_amount),
-            // never auto-computed — the second is simply whatever's left.
-            $firstInstallmentAmount = (float) ($course['first_installment_amount'] ?? 0) > 0
-                ? (float) $course['first_installment_amount']
-                : default_first_installment_amount($price);
-            $secondInstallmentAmount = round($price - $firstInstallmentAmount, 2);
-          ?>
-            <div class="or-divider">or</div>
-            <div style="margin-top:0;" data-payment-widget
-                 data-course-id="<?= (int) $course['id'] ?>"
-                 data-initiate-url="<?= e(base_url('api/initiate-installment-payment.php')) ?>"
-                 data-success-redirect="<?= e(base_url('learn.php?slug=' . $course['slug'])) ?>">
-              <div data-state="idle">
-                <button class="btn btn-primary btn-block btn-installments" data-action="start">
-                  <span class="btn-installments-title">Pay in 2 installments</span>
-                  <span class="btn-installments-detail"><?= e(format_money($firstInstallmentAmount)) ?> now &middot; <?= e(format_money($secondInstallmentAmount)) ?> later</span>
-                  <span class="btn-installments-split" aria-hidden="true"><i></i><i></i></span>
-                </button>
-              </div>
-              <div data-state="phone" class="hidden guest-form">
-                <div class="field-icon">
-                  <?php dash_icon('wallet'); ?>
-                  <input type="tel" placeholder="Mobile money phone e.g. 0772 123 456" data-phone-input>
-                </div>
-                <button class="btn btn-primary btn-block" data-action="pay">Pay First Installment: <?= e(format_money($firstInstallmentAmount)) ?></button>
-              </div>
-              <div data-state="waiting" class="hidden pay-waiting">
-                <div class="spinner"></div>
-                <p style="font-weight:700;">Waiting for approval...</p>
-                <p class="small muted" data-status-text></p>
-              </div>
-              <div data-state="success" class="hidden pay-success">
-                <p style="font-weight:700;">✓ First installment paid — you're in!</p>
-              </div>
-              <div data-state="failed" class="hidden pay-failed">
-                <p style="font-weight:700;">Payment not completed</p>
-                <p class="small muted" data-fail-text></p>
-                <button class="btn btn-primary btn-sm" data-action="retry">Try Again</button>
-              </div>
-              <p class="error-text hidden" data-error></p>
-            </div>
-            <p class="small muted" style="margin-top:8px;">Full access unlocks after the first payment. The remaining <?= e(format_money($secondInstallmentAmount)) ?> is due <?= (int) ($course['installment_interval_days'] ?: 14) ?> days later.</p>
-          <?php endif; ?>
         <?php else: ?>
           <form method="post" action="<?= e(base_url('api/enroll-redirect.php')) ?>" style="margin-top:20px;">
             <input type="hidden" name="courseId" value="<?= (int) $course['id'] ?>">
@@ -327,8 +238,6 @@ function render_enroll_panel(array $course, ?array $user, bool $isOwner, bool $i
           <li><?php dash_icon('check-circle'); ?><?= !empty($course['premium_price']) ? 'Downloads available with Premium (' . e(format_money((float) $course['premium_price'])) . ')' : 'Certificate of completion' ?></li>
           <li><?php dash_icon('check-circle'); ?>Learn on any device</li>
         </ul>
-
-        <?php if ($user && !$isOwner && $isPublished): render_gift_panel($course, true); endif; ?>
 
         <div class="enroll-trust">
           <div class="pay-badges">
