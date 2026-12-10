@@ -125,8 +125,20 @@ function pl_render_head(?array $user, array $o = []): void {
 }
 
 /** The dark footer: about + payment logos, three link columns, legal line. */
-function pl_render_footer(?array $user, bool $home = false): void {
+function pl_render_footer(?array $user, bool $home = false, bool $thin = false): void {
     if ($home) return; // the home page draws its own thin footer row under the pagination
+    if ($thin): ?>
+  <footer class="pl-tf">
+    <div class="pl-tf-in">
+      <nav aria-label="Site">
+        <a href="<?= e(base_url('about.php')) ?>">About</a>
+        <a href="<?= e(base_url('contact.php')) ?>">Contact</a>
+        <a href="<?= e(base_url('privacy.php')) ?>">Privacy Policy</a>
+        <a href="<?= e(base_url('terms.php')) ?>">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
+    <?php return; endif;
     ?>
   <footer class="pl-ft">
     <div class="pl-w">

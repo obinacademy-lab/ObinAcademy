@@ -1,6 +1,6 @@
   </main>
 
-  <?php pl_render_footer($user ?? null, !empty($plHome)); ?>
+  <?php pl_render_footer($user ?? null, !empty($plHome), !empty($plThinFooter)); ?>
 
   <?php require __DIR__ . '/consent_banner.php'; ?>
   <?php require __DIR__ . '/lead_popup.php'; ?>
