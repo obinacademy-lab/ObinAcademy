@@ -1,5 +1,5 @@
 /* Inbox (dashboard/inbox.php). Two panes: conversation list and the open chat. Light page, brand yellow only on the send button and unread badges. */
-.ib{--ib-ink:#1c1810;--ib-mute:#6a634f;--ib-line:#ebe5d3;--ib-soft:#faf7ee}
+.ib{--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ib-ink:#1c1810;--ib-mute:#6a634f;--ib-line:#ebe5d3;--ib-soft:#faf7ee}
 .ib-wrap{display:grid;grid-template-columns:340px minmax(0,1fr);background:#fff;border:1px solid var(--ib-line);border-radius:22px;overflow:hidden;min-height:560px;height:calc(100vh - 230px);max-height:760px}
 .ib-list{border-right:1px solid var(--ib-line);overflow-y:auto;background:#fff}
 .ib-list-h{display:flex;align-items:baseline;justify-content:space-between;padding:20px 20px 14px;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--ib-line);z-index:1}
