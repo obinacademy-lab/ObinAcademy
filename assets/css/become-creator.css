@@ -1,7 +1,7 @@
 /* Become-a-creator page extras (earnings card, application form). Shares the calm au- system in about-page.css; yellow stays on buttons only. */
 
 .bc-paid{display:flex;align-items:center;gap:8px;margin:26px 0 0;font:500 14.5px var(--sans);color:var(--au-mute)}
-.bc-paid svg.i{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:#111111;color:#fff}
+.bc-paid svg.i{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:#a66f00;color:#fff}
 .bc-paid span{color:var(--au-ink);font-weight:700}
 
 /* earnings card */
@@ -15,7 +15,7 @@
 .bc-earn dl>div.total{border-top:2px solid var(--au-ink);padding-top:20px}
 .bc-earn dl>div.total dt{color:var(--au-ink);font-weight:700}
 .bc-earn dl>div.total dd{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em}
-.bc-earn small{display:block;margin-top:18px;font:400 13px/1.6 var(--sans);color:#8a8a85}
+.bc-earn small{display:block;margin-top:18px;font:400 13px/1.6 var(--sans);color:#7a725c}
 
 /* application form */
 .bc-form .au-card,.bc-form .card{background:#fff;border:1px solid var(--au-line);border-radius:24px;padding:clamp(24px,3.2vw,38px);box-shadow:0 30px 60px -44px rgba(17,17,17,.35)}
@@ -23,7 +23,7 @@
 .bc-form label{display:block;margin-bottom:8px;font:600 14.5px var(--sans);color:var(--au-ink)}
 .bc-form textarea,.bc-form input[type=text]{width:100%;border:1px solid #d9d6cc;border-radius:12px;background:#fff;padding:13px 15px;font:400 15.5px/1.5 var(--sans);color:var(--au-ink);transition:border-color .2s,box-shadow .2s}
 .bc-form textarea:focus,.bc-form input[type=text]:focus{outline:0;border-color:#111111;box-shadow:0 0 0 3px rgba(17,17,17,.08)}
-.bc-form .help{margin:8px 0 0;font:400 13px/1.55 var(--sans);color:#8a8a85}
+.bc-form .help{margin:8px 0 0;font:400 13px/1.55 var(--sans);color:#7a725c}
 .bc-form .alert{border-radius:14px;margin-bottom:18px}
 .bc-form .btn-block{width:100%}
 

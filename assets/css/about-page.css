@@ -1,11 +1,11 @@
 /* About page. Calm, editorial and well aligned: white and warm-grey surfaces, black type, grey secondary text.
    The brand yellow is used on buttons only, so it never competes with the words. Prefixed au-. */
 
-.br.au{--au-ink:#111111;--au-mute:#5c5c5c;--au-line:#e7e5df;--au-soft:#f7f6f2}
+.br.au{--au-ink:#1c1810;--au-mute:#5f5846;--au-line:#ebe5d3;--au-soft:#faf7ee;--au-gold:#a66f00;--au-label:#8a5a00}
 .br.au img{height:auto}
 .br.au h1,.br.au h2,.br.au h3{color:var(--au-ink);margin:0}
-.br.au em{font-style:normal;color:#8a8a85}
-.au-eb{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--au-mute)}
+.br.au em{font-style:normal;color:var(--au-gold)}
+.au-eb{display:inline-block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--au-label)}
 .au-lead{font:400 clamp(16px,1.3vw,18.5px)/1.7 var(--sans);color:var(--au-mute);margin:0}
 .au-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .au-acts.c{justify-content:center;margin-top:48px}
@@ -40,7 +40,7 @@
 
 /* mission */
 .au-mission{background:#111111;color:#fff;padding:clamp(56px,7vw,96px) 0;text-align:center}
-.au-mission .au-eb{color:rgba(255,255,255,.6)}
+.au-mission .au-eb{color:#e8c24a}
 .au-mission p{font:600 clamp(22px,3vw,38px)/1.28 var(--sans);letter-spacing:-.03em;max-width:900px;margin:18px auto 0;color:#fff}
 
 /* section heads */
@@ -53,9 +53,9 @@
 .au-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
 .au-cards article{background:#fff;border:1px solid var(--au-line);border-radius:20px;padding:28px 26px 30px;display:flex;flex-direction:column;gap:10px}
 .au-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.au-card-top i{width:48px;height:48px;border-radius:14px;background:var(--au-soft);border:1px solid var(--au-line);display:grid;place-items:center;color:var(--au-ink)}
+.au-card-top i{width:48px;height:48px;border-radius:14px;background:var(--au-soft);border:1px solid var(--au-line);display:grid;place-items:center;color:var(--au-gold)}
 .au-card-top svg.i{font-size:22px}
-.au-card-top small{font:500 13px var(--mono);color:#a3a39e}
+.au-card-top small{font:500 13px var(--mono);color:#b08a2e}
 .au-cards h3{font:700 18px/1.3 var(--sans);letter-spacing:-.01em}
 .au-cards p{margin:0;font:400 15px/1.65 var(--sans);color:var(--au-mute)}
 
@@ -63,7 +63,7 @@
 .au-list{list-style:none;margin:34px 0 0;padding:0}
 .au-list li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--au-line)}
 .au-list li:last-child{border-bottom:1px solid var(--au-line)}
-.au-list small{font:500 13px var(--mono);color:#a3a39e;padding-top:4px}
+.au-list small{font:500 13px var(--mono);color:#b08a2e;padding-top:4px}
 .au-list h3{font:700 18px/1.3 var(--sans);letter-spacing:-.01em;margin-bottom:6px}
 .au-list p{margin:0;font:400 15px/1.65 var(--sans);color:var(--au-mute)}
 
@@ -76,7 +76,7 @@
 .au-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--au-line)}
 .au-steps>div{padding:28px 26px 8px 0;margin-right:26px;border-right:1px solid var(--au-line)}
 .au-steps>div:last-child{border-right:0;margin-right:0}
-.au-steps small{display:block;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a3a39e;margin-bottom:14px}
+.au-steps small{display:block;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#b08a2e;margin-bottom:14px}
 .au-steps h3{font:700 19px/1.3 var(--sans);letter-spacing:-.01em;margin-bottom:10px}
 .au-steps p{margin:0;font:400 15px/1.65 var(--sans);color:var(--au-mute)}
 
