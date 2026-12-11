@@ -107,9 +107,9 @@ require __DIR__ . '/includes/header.php';
         <?php if ($profile['headline']): ?><p class="sp3-lead"><?= e($profile['headline']) ?></p><?php endif; ?>
 
         <ul class="sp3-facts">
-          <li><b><?= number_format($stats['teaching']) ?></b> course<?= $stats['teaching'] === 1 ? '' : 's' ?></li>
-          <li><b><?= number_format($stats['students']) ?></b> student<?= $stats['students'] === 1 ? '' : 's' ?></li>
-          <li><a href="<?= e(base_url('school-followers.php?id=' . $profileId)) ?>"><b data-follower-count><?= number_format($followerCount) ?></b> follower<?= $followerCount === 1 ? '' : 's' ?></a></li>
+          <li><b><?= number_format($stats['teaching']) ?></b><span>course<?= $stats['teaching'] === 1 ? '' : 's' ?></span></li>
+          <li><b><?= number_format($stats['students']) ?></b><span>student<?= $stats['students'] === 1 ? '' : 's' ?></span></li>
+          <li><a href="<?= e(base_url('school-followers.php?id=' . $profileId)) ?>"><b data-follower-count><?= number_format($followerCount) ?></b><span>follower<?= $followerCount === 1 ? '' : 's' ?></span></a></li>
         </ul>
 
         <div class="sp3-actions">
@@ -126,11 +126,12 @@ require __DIR__ . '/includes/header.php';
           <?php endif; ?>
           <div class="sp3-share"><?php render_share_button(base_url('profile.php?id=' . $profile['id']), $schoolLabel, 'Share', 'dark', null, 'Share this school'); ?></div>
         </div>
+        <p class="sp3-trust"><span>Pay once with MTN or Airtel Mobile Money</span><span>Certificate when you finish</span></p>
       </div>
     </div>
   </section>
 
-  <div class="b-w sp3-body">
+  <div class="b-w sp3-main">
     <section class="sp3-sec" id="courses">
       <div class="sp3-head"><h2>Courses</h2><span><?= number_format($stats['teaching']) ?> course<?= $stats['teaching'] === 1 ? '' : 's' ?></span></div>
       <?php if ($teaching): ?>
@@ -199,6 +200,13 @@ require __DIR__ . '/includes/header.php';
         <small>About this school</small>
         <?php if ($profile['bio']): ?><p><?= nl2br(e($profile['bio'])) ?></p><?php endif; ?>
         <?php if (array_filter($socials)): ?><div class="sp3-social"><span>Follow <?= e($schoolLabel) ?></span><?php render_social_links($socials); ?></div><?php endif; ?>
+      </section>
+    <?php endif; ?>
+
+    <?php if ($stats['teaching'] > 0): ?>
+      <section class="sp3-cta">
+        <div><h2>Start learning with <?= e($schoolLabel) ?></h2><p>Pick a course, pay once with Mobile Money and start straight away.</p></div>
+        <a class="sp3-cta-btn" href="#courses">Browse courses &rarr;</a>
       </section>
     <?php endif; ?>
   </div>
