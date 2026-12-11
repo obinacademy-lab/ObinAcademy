@@ -62,25 +62,15 @@ br_sprite();
   <section class="au-hero">
     <div class="b-w au-hero-in">
       <div class="au-hero-copy">
-        <span class="b-eb">About Obin Academy</span>
-        <h1>Where creators build schools and learners build <i>futures.</i></h1>
-        <p class="b-lead">Obin Academy is a marketplace where anyone with real skills opens their own school and sells their courses, and where learners find practical skills from people who do the work.</p>
-        <div class="b-acts">
+        <span class="au-eb">About Obin Academy</span>
+        <h1>Where creators build schools and learners build <em>futures.</em></h1>
+        <p class="au-lead">Obin Academy is a marketplace where anyone with real skills opens their own school and sells their courses, and where learners find practical skills from people who do the work.</p>
+        <div class="au-acts">
           <a class="b-btn p lg" href="<?= e(base_url('become-creator.php')) ?>">Open your school <?= br_ic('arrow') ?></a>
           <a class="b-btn o lg" href="<?= e(base_url('courses/index.php')) ?>">Browse schools</a>
         </div>
-        <div class="au-pay">
-          <span>Pay and get paid with</span>
-          <img src="<?= e(versioned_asset('assets/img/trust-mtn-logo.jpg')) ?>" alt="MTN Mobile Money" width="30" height="30">
-          <img src="<?= e(versioned_asset('assets/img/trust-airtel-logo.png')) ?>" alt="Airtel Money" width="30" height="30">
-        </div>
       </div>
-      <div class="au-collage">
-        <img class="au-c1" src="<?= $img('finance-creator.jpg') ?>" alt="A creator filming a lesson with a ring light and laptop" width="1500" height="1000" fetchpriority="high">
-        <img class="au-c2" src="<?= $img('teacher-hijab.jpg') ?>" alt="A teacher explaining a lesson at a board" width="1000" height="1500">
-        <div class="au-chip au-chip-a"><b><?= (int) $keep ?>%</b><span>kept by the creator</span></div>
-        <div class="au-chip au-chip-b"><?= br_ic('award') ?><span>Certificate on every course</span></div>
-      </div>
+      <div class="au-hero-photo"><img src="<?= $img('finance-creator.jpg') ?>" alt="A creator filming a lesson with a ring light and laptop" width="1500" height="1000" fetchpriority="high"></div>
     </div>
   </section>
 
@@ -90,77 +80,82 @@ br_sprite();
   </div></section>
 
   <!-- 3. story -->
-  <section class="b-sec"><div class="b-w au-split">
+  <section class="au-sec"><div class="b-w au-split">
     <div class="au-photo"><img src="<?= $img('students-laptop.jpg') ?>" alt="Two learners studying together on a laptop" width="1000" height="1500" loading="lazy"></div>
     <div class="au-text">
-      <span class="b-eb">Our story</span>
-      <h2>Education that creates <i>real results.</i></h2>
-      <p class="b-lead">We believe the people who do the work should be the ones who teach it, and get paid for it. So every creator on Obin Academy gets a school, a course builder and Mobile Money payments, for one simple fee.</p>
-      <ul class="au-ticks">
-        <li><?= br_ic('check') ?><span><b>Practical.</b> Skills you can use this week, not theory for its own sake.</span></li>
-        <li><?= br_ic('check') ?><span><b>Local.</b> Built for Uganda: Mobile Money, phone-first, priced in shillings.</span></li>
-        <li><?= br_ic('check') ?><span><b>Fair.</b> One <?= (int) $fee ?>% fee on every sale, and creators keep the rest.</span></li>
-      </ul>
-      <p class="au-mission"><small>Our mission</small>To help people across Africa turn what they know into income, and help learners find skills that change what they earn.</p>
+      <span class="au-eb">Our story</span>
+      <h2>Education that creates <em>real results.</em></h2>
+      <p class="au-lead">We believe the people who do the work should be the ones who teach it, and get paid for it. So every creator on Obin Academy gets a school, a course builder and Mobile Money payments, for one simple fee.</p>
+      <dl class="au-values">
+        <div><dt>Practical</dt><dd>Skills you can use this week, not theory for its own sake.</dd></div>
+        <div><dt>Local</dt><dd>Built for Uganda: Mobile Money, phone-first, priced in shillings.</dd></div>
+        <div><dt>Fair</dt><dd>One <?= (int) $fee ?>% fee on every sale, and creators keep the rest.</dd></div>
+      </dl>
     </div>
   </div></section>
 
-  <!-- 4. why creators -->
-  <section class="au-dark" id="creators"><div class="b-w au-split au-split-r">
+  <!-- 4. mission -->
+  <section class="au-mission"><div class="b-w">
+    <span class="au-eb">Our mission</span>
+    <p>To help people across Africa turn what they know into income, and help learners find skills that change what they earn.</p>
+  </div></section>
+
+  <!-- 5. why creators -->
+  <section class="au-sec au-soft" id="creators"><div class="b-w">
+    <div class="au-head">
+      <div><span class="au-eb">For creators</span><h2>Why creators join <em>Obin Academy.</em></h2></div>
+      <p class="au-lead">Turn what you know into a school people pay for, without building a website or chasing payments.</p>
+    </div>
+    <div class="au-wide"><img src="<?= $img('creator-earnings.jpg') ?>" alt="A creator relaxing on a sofa, checking his phone" width="1500" height="1000" loading="lazy"></div>
+    <div class="au-cards">
+      <?php foreach ($whyCreators as $i => [$ic, $t, $d]): ?>
+        <article><div class="au-card-top"><i><?= br_ic($ic) ?></i><small>0<?= $i + 1 ?></small></div><h3><?= e($t) ?></h3><p><?= e($d) ?></p></article>
+      <?php endforeach; ?>
+    </div>
+    <div class="au-acts c"><a class="b-btn p lg" href="<?= e(base_url('become-creator.php')) ?>">Open your school <?= br_ic('arrow') ?></a></div>
+  </div></section>
+
+  <!-- 6. why learners -->
+  <section class="au-sec" id="learners"><div class="b-w au-split au-split-top">
+    <div class="au-photo sticky"><img src="<?= $img('reading-growth.jpg') ?>" alt="A learner reading a book next to a video editing setup" width="1124" height="1500" loading="lazy"></div>
     <div class="au-text">
-      <span class="b-eb">For creators</span>
-      <h2>Why creators join <i>Obin Academy.</i></h2>
-      <p class="b-lead">Turn what you know into a school people pay for, without building a website or chasing payments.</p>
-      <div class="au-reasons">
-        <?php foreach ($whyCreators as [$ic, $t, $d]): ?>
-          <div class="au-reason"><i><?= br_ic($ic) ?></i><div><b><?= e($t) ?></b><span><?= e($d) ?></span></div></div>
+      <span class="au-eb">For learners</span>
+      <h2>Why learners join <em>Obin Academy.</em></h2>
+      <p class="au-lead">Real skills from real people, paid for the way you already pay, and learned on the phone in your pocket.</p>
+      <ol class="au-list">
+        <?php foreach ($whyLearners as $i => [$ic, $t, $d]): ?>
+          <li><small>0<?= $i + 1 ?></small><div><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div></li>
         <?php endforeach; ?>
-      </div>
-      <div class="b-acts"><a class="b-btn a lg" href="<?= e(base_url('become-creator.php')) ?>">Open your school <?= br_ic('arrow') ?></a></div>
-    </div>
-    <div class="au-photo tall"><img src="<?= $img('teacher-math.jpg') ?>" alt="A teacher delighted while teaching an online lesson" width="1000" height="1500" loading="lazy"><div class="au-chip au-chip-c"><b>UGX <?= e($minWithdraw) ?></b><span>minimum withdrawal</span></div></div>
-  </div></section>
-
-  <!-- 5. why learners -->
-  <section class="b-sec" id="learners"><div class="b-w au-split">
-    <div class="au-photo tall"><img src="<?= $img('reading-growth.jpg') ?>" alt="A learner reading a book next to a video editing setup" width="1124" height="1500" loading="lazy"></div>
-    <div class="au-text">
-      <span class="b-eb">For learners</span>
-      <h2>Why learners join <i>Obin Academy.</i></h2>
-      <p class="b-lead">Real skills from real people, paid for the way you already pay, and learned on the phone in your pocket.</p>
-      <div class="au-reasons light">
-        <?php foreach ($whyLearners as [$ic, $t, $d]): ?>
-          <div class="au-reason"><i><?= br_ic($ic) ?></i><div><b><?= e($t) ?></b><span><?= e($d) ?></span></div></div>
-        <?php endforeach; ?>
-      </div>
-      <div class="b-acts"><a class="b-btn p lg" href="<?= e(base_url('courses/index.php')) ?>">Browse schools <?= br_ic('arrow') ?></a></div>
+      </ol>
+      <div class="au-acts"><a class="b-btn p lg" href="<?= e(base_url('courses/index.php')) ?>">Browse schools <?= br_ic('arrow') ?></a></div>
     </div>
   </div></section>
 
-  <!-- 6. photo quote band -->
-  <section class="au-band" style="--au-bg:url('<?= $img('creator-earnings.jpg') ?>')">
+  <!-- 7. photo band -->
+  <section class="au-band" style="--au-bg:url('<?= $img('teacher-math.jpg') ?>')">
     <div class="b-w">
       <p>“The people who do the work should be the ones who teach it, and get paid for it.”</p>
-      <a class="b-btn a lg" href="<?= e(base_url('become-creator.php')) ?>">Start your school <?= br_ic('arrow') ?></a>
+      <a class="b-btn p lg" href="<?= e(base_url('become-creator.php')) ?>">Start your school <?= br_ic('arrow') ?></a>
     </div>
   </section>
 
-  <!-- 7. how it works -->
-  <section class="b-sec alt"><div class="b-w">
-    <div class="b-sh"><span class="b-eb">Simple by design</span><h2>How Obin Academy <i>works.</i></h2></div>
-    <div class="b-steps"><?php foreach ($howItWorks as $i => [$title, $desc]): ?><div><b class="b-n">STEP 0<?= $i + 1 ?></b><h3><?= e($title) ?></h3><p><?= e($desc) ?></p></div><?php endforeach; ?></div>
+  <!-- 8. how it works -->
+  <section class="au-sec"><div class="b-w">
+    <div class="au-head one"><div><span class="au-eb">Simple by design</span><h2>How Obin Academy <em>works.</em></h2></div></div>
+    <div class="au-steps"><?php foreach ($howItWorks as $i => [$title, $desc]): ?><div><small>Step 0<?= $i + 1 ?></small><h3><?= e($title) ?></h3><p><?= e($desc) ?></p></div><?php endforeach; ?></div>
   </div></section>
 
-  <!-- 8. faq + cta -->
-  <section class="b-sec"><div class="b-w">
-    <div class="b-sh"><span class="b-eb">Questions</span><h2>Good to <i>know.</i></h2></div>
+  <!-- 9. faq -->
+  <section class="au-sec au-soft"><div class="b-w">
+    <div class="au-head one"><div><span class="au-eb">Questions</span><h2>Good to <em>know.</em></h2></div></div>
     <div class="b-faq" style="max-width:820px;margin:0 auto">
       <?php foreach ($aboutFaqs as $i => [$q, $a]): ?><details<?= $i === 0 ? ' open' : '' ?>><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details><?php endforeach; ?>
     </div>
   </div></section>
 
-  <section class="b-sec" style="padding-top:20px"><div class="b-w">
-    <div class="b-cta"><div><h2>Your school can open today.</h2><p>Share what you know, set your price and keep <?= (int) $keep ?>% of every sale.</p></div><a class="b-btn a lg" href="<?= e(base_url('become-creator.php')) ?>">Open your school <?= br_ic('arrow') ?></a></div>
+  <!-- 10. cta -->
+  <section class="au-sec"><div class="b-w">
+    <div class="au-cta"><div><h2>Your school can open today.</h2><p>Share what you know, set your price and keep <?= (int) $keep ?>% of every sale.</p></div><a class="b-btn p lg" href="<?= e(base_url('become-creator.php')) ?>">Open your school <?= br_ic('arrow') ?></a></div>
   </div></section>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
