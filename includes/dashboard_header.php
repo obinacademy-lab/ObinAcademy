@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/notifications.php';
 require_once __DIR__ . '/platform.php';
+require_once __DIR__ . '/inbox.php';
 
 // Grouped as [group label => [href, label, icon name]] so the sidebar reads
 // as sections of related tasks rather than one flat list of links.
@@ -21,6 +22,7 @@ $navByRole = [
         'Earn' => [
         ],
         'Account' => [
+            ['/dashboard/inbox.php', 'Inbox', 'message-square'],
             ['/dashboard/settings.php', 'Settings', 'settings'],
         ],
     ],
@@ -34,6 +36,7 @@ $navByRole = [
             ['/dashboard/creator/students.php', 'My Students', 'users'],
             ['/dashboard/creator/viewers.php', 'Course Viewers', 'eye'],
             ['/dashboard/creator/leads.php', 'My Leads', 'user-plus'],
+            ['/dashboard/inbox.php', 'Inbox', 'message-square'],
             ['/dashboard/creator/shares.php', 'Course Shares', 'share'],
         ],
         'Money' => [
@@ -51,6 +54,7 @@ $navByRole = [
             ['/dashboard/admin/analytics.php', 'Visitors', 'globe'],
             ['/dashboard/admin/leads.php', 'Leads', 'sparkle'],
             ['/dashboard/admin/logins.php', 'Login Activity', 'shield'],
+            ['/dashboard/inbox.php', 'Inbox', 'message-square'],
         ],
         'Schools' => [
             ['/dashboard/admin/creators.php', 'Creators', 'graduation-cap'],
@@ -92,6 +96,7 @@ $navBadges = [];
 $sidebarWidget = null;
 $adminNotifications = [];
 $unreadNotifCount = 0;
+$navBadges['/dashboard/inbox.php'] = inbox_unread_count((int) $user['id']);
 if ($user['role'] === 'ADMIN') {
     $adminNotifications = get_admin_notifications(8);
     $unreadNotifCount = get_unread_notification_count();
@@ -132,7 +137,7 @@ if ($user['role'] === 'ADMIN') {
 <?php
 // The schools-and-courses pages (Studio, My Courses, the admin school tools) were built for the light dashboard theme; the
 // other dashboards keep their own look. Pick the theme from the page being shown.
-$lightPage = (bool) preg_match('#^/dashboard/(creator/|gifts\.php$|learner/(courses|following|subscriptions|payment-plans)\.php$|admin/(creators?|creator-applications|invite-creator|courses|course-review|withdrawals|categories|comments|content-health|payment-plans|shares|affiliate-applications)\.php$)#', $currentPath);
+$lightPage = (bool) preg_match('#^/dashboard/(creator/|gifts\.php$|inbox\.php$|learner/(courses|following|subscriptions|payment-plans)\.php$|admin/(creators?|creator-applications|invite-creator|courses|course-review|withdrawals|categories|comments|content-health|payment-plans|shares|affiliate-applications)\.php$)#', $currentPath);
 $themeName = $lightPage ? 'light' : dashboard_theme_for_user($user);
 ?>
 <div class="dash dash-premium pl-dash theme-<?= e($themeName) ?> <?= e($dashClass ?? '') ?>">

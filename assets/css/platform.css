@@ -212,3 +212,8 @@
   .pl-act > .pl-btn.p { display: none; }
   .mobile-menu { top: 78px; }
 }
+
+/* followers page: Message button */
+.followers-msg{margin-left:auto;flex:none;padding:8px 16px;border-radius:999px;background:#1c1810;color:#fff;font:600 13px var(--sans,system-ui);transition:filter .2s}
+.followers-msg:hover{filter:brightness(1.25)}
+@media(max-width:560px){.followers-msg{margin-left:64px;margin-top:6px}}

@@ -8,6 +8,14 @@ if (!$profile || !in_array($profile['role'], ['CREATOR', 'ADMIN'], true)) { http
 
 $schoolLabel = $profile['school_name'] ?: $profile['name'];
 $followers = get_school_followers_public($creatorId);
+require_once __DIR__ . '/includes/inbox.php';
+$me = current_user();
+$msgOk = [];
+if ($followers && inbox_ready()) {
+    $ids = array_map(fn($f) => (int) $f['id'], $followers);
+    $in = implode(',', array_fill(0, count($ids), '?'));
+    foreach (db_all("SELECT id FROM users WHERE allow_messages = 1 AND id IN ($in)", $ids) as $r) $msgOk[(int) $r['id']] = true;
+}
 
 $pageTitle = $schoolLabel . ' — Followers — Obin Academy';
 $pageDescription = 'People following ' . $schoolLabel . ' on Obin Academy.';
@@ -49,6 +57,9 @@ $avatarTints = ['#ffcc00', '#0e7490', '#b45309', '#15803d', '#7c3aed', '#a21caf'
           </div>
           <span class="followers-row-name"><?= e($f['name']) ?></span>
           <span class="followers-row-since">Since <?= e(format_date($f['created_at'])) ?></span>
+          <?php if (isset($msgOk[(int) $f['id']]) && (!$me || (int) $me['id'] !== (int) $f['id'])): ?>
+            <a class="followers-msg" href="<?= e(base_url($me ? 'dashboard/inbox.php?to=' . (int) $f['id'] : 'login.php?redirect=' . urlencode('/dashboard/inbox.php?to=' . (int) $f['id']))) ?>">Message</a>
+          <?php endif; ?>
         </div>
       <?php endforeach; ?>
     </div>

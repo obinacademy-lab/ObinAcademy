@@ -65,7 +65,18 @@ if (false) {
     }
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !in_array(post('formName'), ['theme', 'password', 'sound', 'school'], true)) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('formName') === 'privacy') {
+    csrf_verify();
+    try {
+        db_run('UPDATE users SET allow_messages=?, contact_visible_to_creators=? WHERE id=?', [post('allowMessages') === '1' ? 1 : 0, post('contactVisible') === '1' ? 1 : 0, $user['id']]);
+        flash_set('success', 'Your privacy settings have been saved.');
+    } catch (Throwable $e) {
+        flash_set('error', 'Privacy settings are not available yet. Please try again shortly.');
+    }
+    redirect('/dashboard/settings.php#privacy');
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !in_array(post('formName'), ['theme', 'password', 'sound', 'school', 'privacy'], true)) {
     csrf_verify();
     $name = trim(post('name'));
     $phone = trim(post('phone'));
@@ -220,6 +231,21 @@ require __DIR__ . '/../includes/dashboard_header.php';
     </section>
 
     <div class="se-side">
+      <?php
+        $pv = ['allow_messages' => 1, 'contact_visible_to_creators' => 1];
+        try { $pv = db_one('SELECT allow_messages, contact_visible_to_creators FROM users WHERE id = ?', [$user['id']]) ?: $pv; } catch (Throwable $e) { $pv = null; }
+      ?>
+      <?php if ($pv !== null): ?>
+      <section class="acx-sec acx-slam" style="--i:2" id="privacy">
+        <div class="se-h"><div><h2>Privacy</h2><p>Choose who can reach you on Obin Academy.</p></div></div>
+        <form method="post" class="se-form">
+          <?= csrf_field() ?><input type="hidden" name="formName" value="privacy">
+          <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" name="allowMessages" value="1" <?= (int) $pv['allow_messages'] === 1 ? 'checked' : '' ?> style="margin-top:4px"><span><b>Allow messages</b><small class="hint" style="display:block">School owners and other members can send you messages in your Inbox.</small></span></label>
+          <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" name="contactVisible" value="1" <?= (int) $pv['contact_visible_to_creators'] === 1 ? 'checked' : '' ?> style="margin-top:4px"><span><b>Show my contact details to creators</b><small class="hint" style="display:block">When you view or join a course, its creator can see your name, WhatsApp number and email.</small></span></label>
+          <div class="se-actions"><button type="submit" class="se-btn">Save privacy</button></div>
+        </form>
+      </section>
+      <?php endif; ?>
       <section class="acx-sec acx-slam" style="--i:3" id="security">
         <div class="se-h"><div><h2>Password</h2><p><?= !empty($user['password_hash']) ? 'Change the password you sign in with.' : 'Set a password to sign in with your email.' ?></p></div></div>
         <?php if ($pwErrors): ?><div class="se-alert"><?= e(implode(' ', $pwErrors)) ?></div><?php endif; ?>
