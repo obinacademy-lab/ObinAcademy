@@ -5,7 +5,7 @@
 $pwaScope = rtrim(dirname((string) parse_url(base_url('sw.js'), PHP_URL_PATH)), '/') . '/';
 ?>
 <link rel="manifest" href="<?= e(base_url('manifest.json')) ?>">
-<meta name="theme-color" content="#10b981">
+<meta name="theme-color" content="#dc2626">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Obin Academy">

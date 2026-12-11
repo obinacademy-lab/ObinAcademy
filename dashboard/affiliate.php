@@ -56,7 +56,7 @@ require __DIR__ . '/../includes/dashboard_header.php';
     <div class="icon"><?php dash_icon('banknote'); ?></div>
     <div class="value"><?= e(format_money($totalEarned)) ?></div><div class="label">Total Earned</div>
   </div>
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#34d399;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#ef4444;">
     <div class="icon"><?php dash_icon('check-circle'); ?></div>
     <div class="value"><?= e(format_money($available)) ?></div><div class="label">Available to Withdraw</div>
   </div>

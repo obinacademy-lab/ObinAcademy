@@ -51,7 +51,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 <div class="grid sm:grid-2 lg:grid-4" style="margin-top:20px; gap:14px;">
   <div class="mini-stat" style="--tint:#60a5fa;"><span class="mini-stat-value"><?= number_format($health['open_plans']) ?></span><span class="mini-stat-label">Installment plans running</span></div>
   <div class="mini-stat" style="--tint:#f87171;"><span class="mini-stat-value"><?= number_format($health['overdue']) ?></span><span class="mini-stat-label">Past their due date · <?= number_format($health['defaulted']) ?> defaulted</span></div>
-  <div class="mini-stat" style="--tint:#34d399;"><span class="mini-stat-value"><?= e(format_money($outstanding)) ?></span><span class="mini-stat-label">Still to be collected on plans</span></div>
+  <div class="mini-stat" style="--tint:#ef4444;"><span class="mini-stat-value"><?= e(format_money($outstanding)) ?></span><span class="mini-stat-label">Still to be collected on plans</span></div>
   <div class="mini-stat" style="--tint:#fbbf24;"><span class="mini-stat-value"><?= number_format($health['subs_live']) ?></span><span class="mini-stat-label">Live school subscriptions · <?= number_format($health['subs_in_grace']) ?> in grace</span></div>
 </div>
 

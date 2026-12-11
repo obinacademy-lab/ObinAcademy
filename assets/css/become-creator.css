@@ -1,7 +1,7 @@
 /* Become-a-creator page extras (earnings card, application form). Shares the calm au- system in about-page.css; yellow stays on buttons only. */
 
 .bc-paid{display:flex;align-items:center;gap:8px;margin:26px 0 0;font:500 14.5px var(--sans);color:var(--au-mute)}
-.bc-paid svg.i{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:#047857;color:#fff}
+.bc-paid svg.i{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:#b91c1c;color:#fff}
 .bc-paid span{color:var(--au-ink);font-weight:700}
 
 /* earnings card */

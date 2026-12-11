@@ -53,12 +53,12 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 </div>
 
 <div class="grid md:grid-3 reveal" style="margin-top:22px;">
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#10b981;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#dc2626;">
     <div class="icon"><?php dash_icon('layout-dashboard'); ?></div>
     <div class="value"><?= count($bundles) ?></div>
     <div class="label">Total bundles</div>
   </div>
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#059669;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#b91c1c;">
     <div class="icon"><?php dash_icon('check-circle'); ?></div>
     <div class="value"><?= $publishedCount ?></div>
     <div class="label">Published</div>

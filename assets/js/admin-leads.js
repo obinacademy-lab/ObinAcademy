@@ -72,7 +72,7 @@
     const P = curve(d.map((v, i) => [x(i), y(v)]));
     const label = s => { const [, mm, dd] = s.split('-').map(Number); return dd + ' ' + MON[mm - 1]; };
     let s = `<svg viewBox="0 0 ${W} ${H}"><defs>
-      <linearGradient id="lxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".2"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient>
+      <linearGradient id="lxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dc2626" stop-opacity=".2"/><stop offset="1" stop-color="#dc2626" stop-opacity="0"/></linearGradient>
       <filter id="lxglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <clipPath id="lxclip"><rect x="${L}" y="-6" height="${H + 12}" width="${reduce || !animate ? iw : 0}"/></clipPath></defs>`;
     for (let v = 0; v <= max; v += stepV) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="${v ? 'gl' : 'bl'}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="axis">${v}</text>`;
@@ -80,9 +80,9 @@
     dates.forEach((dt, i) => { if ((n - 1 - i) % every) return; s += `<text x="${x(i)}" y="${H - 5}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}" class="axis">${label(dt)}</text>`; });
     s += `<line class="cross" y1="${T}" y2="${T + ih}"/>
       <path d="${P}L${x(n - 1)},${y(0)}L${L},${y(0)}Z" fill="url(#lxg)" clip-path="url(#lxclip)"/>
-      <path class="main" d="${P}" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>
-      <circle class="pen" r="5" fill="#cdfb5e" stroke="#10b981" stroke-width="2" filter="url(#lxglow)" cx="${x(n - 1)}" cy="${y(d[n - 1])}"/>
-      <circle class="hd" r="5" fill="#10b981" stroke="#fff" stroke-width="2"/>
+      <path class="main" d="${P}" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="pen" r="5" fill="#cdfb5e" stroke="#dc2626" stroke-width="2" filter="url(#lxglow)" cx="${x(n - 1)}" cy="${y(d[n - 1])}"/>
+      <circle class="hd" r="5" fill="#dc2626" stroke="#fff" stroke-width="2"/>
       <rect class="hit" x="${L}" y="0" width="${iw}" height="${T + ih}" fill="transparent"/></svg><div class="tip"></div>`;
     host.innerHTML = s;
     const main = host.querySelector('.main'), pen = host.querySelector('.pen');

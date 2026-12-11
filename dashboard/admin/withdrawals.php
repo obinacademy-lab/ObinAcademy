@@ -57,7 +57,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 <h1 class="h2">Withdrawals</h1>
 
 <div class="grid md:grid-2" style="margin-top:20px;">
-  <div class="stat-card payout-stat-card" data-hoverable="true" style="--hover-color:#10b981;">
+  <div class="stat-card payout-stat-card" data-hoverable="true" style="--hover-color:#dc2626;">
     <div class="icon"><?php dash_icon('banknote'); ?></div>
     <div class="value" data-count-up data-count-value="<?= (int) round($totalPaidCreators) ?>" data-count-prefix="UGX " data-count-grouped data-count-suffix="">UGX 0</div>
     <div class="label">Paid to Creators</div>

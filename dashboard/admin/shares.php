@@ -22,11 +22,11 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 <p class="muted" style="margin-top:6px;">How course links are being shared, and how far each one is actually reaching — last 30 days.</p>
 
 <div class="grid md:grid-3" style="margin-top:20px;">
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#10b981;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#dc2626;">
     <div class="icon"><?php dash_icon('share'); ?></div>
     <div class="value"><?= number_format($summary['shares']) ?></div><div class="label">Shares</div>
   </div>
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#10b981;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#dc2626;">
     <div class="icon"><?php dash_icon('eye'); ?></div>
     <div class="value"><?= number_format($summary['visits']) ?></div><div class="label">Visits Via Shared Links</div>
   </div>

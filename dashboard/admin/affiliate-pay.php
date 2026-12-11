@@ -69,7 +69,7 @@ $payouts = $sel ? get_affiliate_payouts($selId) : [];
 $selRequest = $sel ? affiliate_payout_request_pending($selId) : null;
 $requests = affiliate_payout_requests_open();
 
-$colors = ['#10b981', '#0f766e', '#b45309', '#be185d', '#6d28d9', '#15803d', '#475569', '#0369a1'];
+$colors = ['#dc2626', '#0f766e', '#b45309', '#be185d', '#6d28d9', '#15803d', '#475569', '#0369a1'];
 $initial = fn(string $name) => mb_strtoupper(mb_substr(trim($name) ?: '?', 0, 1));
 $avatar = function (string $name, int $id, string $class) use ($colors, $initial): string {
     return '<span class="' . $class . ' afp-av" style="background:' . $colors[$id % count($colors)] . '">' . e($initial($name)) . '</span>';

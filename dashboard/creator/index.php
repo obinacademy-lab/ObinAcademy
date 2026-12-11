@@ -74,7 +74,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
     <div class="sd-hero-earn">
       <small>Earned in the last 30 days</small>
       <b><?= e(format_money($last30)) ?></b>
-      <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="<?= e($area) ?>" fill="rgba(16,185,129,.16)"/><polyline points="<?= e($line) ?>" fill="none" stroke="#10b981" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="<?= e($area) ?>" fill="rgba(220,38,38,.16)"/><polyline points="<?= e($line) ?>" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
       <a href="<?= e(base_url('dashboard/creator/earnings.php')) ?>">All-time <?= e(format_money($totalEarnings)) ?> &middot; View earnings <?php dash_icon('chevron-right'); ?></a>
     </div>
   </section>

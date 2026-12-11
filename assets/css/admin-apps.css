@@ -3,21 +3,21 @@
    application cards. Motion is off for reduced-motion users. */
 
 .ia .lc-eyebrow.calm i { background: #9a9a9a; }
-.ia .lc-stats b.lime { color: var(--lc-lime); text-shadow: 0 0 16px rgba(16,185,129,.4); }
+.ia .lc-stats b.lime { color: var(--lc-lime); text-shadow: 0 0 16px rgba(220,38,38,.4); }
 .ia .pp-dot { width: 22px; height: 22px; border-radius: 6px; flex: none; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); display: grid; place-items: center; color: #fff; font-weight: 600; }
 .ia .pp-dot svg { width: 12px; height: 12px; }
-.ia .badge.new { background: rgba(16,185,129,.14); color: var(--lc-lime); }
+.ia .badge.new { background: rgba(220,38,38,.14); color: var(--lc-lime); }
 
 /* faculty seats: one line per campus professor seat */
 .ia-seat { display: grid; grid-template-columns: 170px minmax(0, 1fr) 100px; gap: 12px; align-items: center; padding: 8px; margin: 0 -8px; border-top: 1px solid rgba(255, 255, 255, .06); border-radius: 7px; color: #fff !important; transition: background-color .25s ease; }
 .ia-seat:first-of-type { margin-top: 12px; }
-a.ia-seat:hover { background: rgba(16,185,129,.06); }
+a.ia-seat:hover { background: rgba(220,38,38,.06); }
 .ia-seat .nm { display: flex; align-items: center; gap: 9px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .ia-seat .who { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #d0d0d0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .ia-seat .who i { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #444444; }
-.ia-seat.filled .who i { background: var(--lc-lime); box-shadow: 0 0 10px rgba(16,185,129,.7); }
+.ia-seat.filled .who i { background: var(--lc-lime); box-shadow: 0 0 10px rgba(220,38,38,.7); }
 .ia-seat.open .who { color: #9a9a9a; }
-.ia-seat.open .who i { background: transparent; border: 1px dashed rgba(16,185,129,.7); }
+.ia-seat.open .who i { background: transparent; border: 1px dashed rgba(220,38,38,.7); }
 .ia-seat.proposal { border-top-style: dashed; }
 .ia-seat.proposal .who { color: #9a9a9a; font-size: 11.5px; }
 .ia-seat .n { text-align: right; font: 500 11.5px var(--ov-mono); color: #777777; white-space: nowrap; }
@@ -37,7 +37,7 @@ a.ia-seat:hover { background: rgba(16,185,129,.06); }
 /* an application */
 .ia-card { position: relative; }
 .ia-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--ov-line); }
-.ia-card.st-new::before { background: var(--lc-lime); box-shadow: 0 0 14px rgba(16,185,129,.8); }
+.ia-card.st-new::before { background: var(--lc-lime); box-shadow: 0 0 14px rgba(220,38,38,.8); }
 .ia-card.st-shortlisted::before { background: var(--ov-brand); }
 .ia-card.st-accepted::before { background: var(--ov-good); }
 .ia-head { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--ov-line-soft); }
@@ -85,18 +85,18 @@ a.ia-seat:hover { background: rgba(16,185,129,.06); }
 .ia-accept { display: flex; gap: 8px; margin-left: auto !important; flex-wrap: wrap; }
 .ia-accept select { height: 38px; border: 1px solid var(--ov-line); border-radius: 9px; background: var(--ov-panel); color: var(--ov-ink); font: inherit; font-size: 12.5px; padding: 0 30px 0 12px; max-width: 260px; }
 .ia-make { height: 38px; padding: 0 16px; border-radius: 9px; border: 0; background: var(--lc-void); color: var(--lc-lime); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform .35s var(--lc-spring), box-shadow .35s ease; }
-.ia-make:hover { transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(16,185,129,.22), 0 12px 24px -12px rgba(7, 8, 31, .8); }
+.ia-make:hover { transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(220,38,38,.22), 0 12px 24px -12px rgba(7, 8, 31, .8); }
 .ia-make span { transition: transform .35s var(--lc-spring); }
 .ia-make:hover span { transform: translateX(4px); }
 
 @media (prefers-reduced-motion: no-preference) {
   .ia-seat { animation: acx-whip .7s cubic-bezier(.2, 1, .3, 1) backwards; animation-delay: calc(.55s + var(--l, 0) * 70ms); }
   .ia-seat.filled .who i, .ia-seat .n.on { animation: ia-pulse 2.4s ease-in-out infinite; }
-  @keyframes ia-pulse { 50% { box-shadow: 0 0 16px rgba(16,185,129,.9); } }
+  @keyframes ia-pulse { 50% { box-shadow: 0 0 16px rgba(220,38,38,.9); } }
   .ia-seat.open .who i { animation: ia-spin 6s linear infinite; }
   @keyframes ia-spin { to { transform: rotate(360deg); } }
   .ia-card.st-new::before { animation: ia-glow 2.2s ease-in-out infinite; }
-  @keyframes ia-glow { 50% { box-shadow: 0 0 22px rgba(16,185,129,1); } }
+  @keyframes ia-glow { 50% { box-shadow: 0 0 22px rgba(220,38,38,1); } }
   .ia-st.new::before { animation: lc-siren 1.6s ease-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) {

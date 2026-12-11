@@ -8,9 +8,9 @@
 /* 30 days of actions */
 .au-bars { display: grid; grid-template-columns: repeat(30, 1fr); gap: 4px; align-items: end; height: 120px; margin-top: 16px; }
 .au-day { height: 100%; display: flex; align-items: flex-end; position: relative; cursor: default; }
-.au-day i { display: block; width: 100%; border-radius: 3px; background: linear-gradient(180deg, var(--lc-lime), rgba(16,185,129,.25)); transform-origin: bottom; }
+.au-day i { display: block; width: 100%; border-radius: 3px; background: linear-gradient(180deg, var(--lc-lime), rgba(220,38,38,.25)); transform-origin: bottom; }
 .au-day i.zero { background: rgba(255, 255, 255, .08); }
-.au-day.now i:not(.zero) { box-shadow: 0 0 14px rgba(16,185,129,.8); }
+.au-day.now i:not(.zero) { box-shadow: 0 0 14px rgba(220,38,38,.8); }
 .au-day:hover i { filter: brightness(1.3); }
 .au-day::after { content: attr(data-t); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%) scale(.8); opacity: 0; white-space: nowrap; font: 500 10.5px var(--ov-mono); background: #fff; color: var(--lc-void); padding: 4px 7px; border-radius: 6px; transition: opacity .2s ease, transform .25s var(--lc-spring); pointer-events: none; z-index: 2; }
 .au-day:hover::after { opacity: 1; transform: translateX(-50%) scale(1); }
@@ -23,7 +23,7 @@
 .au-split a { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; overflow: hidden; isolation: isolate; color: #e0e0e0 !important; font-size: 12px; transition: background-color .3s ease, transform .3s var(--lc-spring); }
 .au-split a { background: rgba(255, 255, 255, .025); }
 .au-split a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .07); z-index: -1; }
-.au-split a::before { content: ""; position: absolute; left: 10px; bottom: 4px; height: 2px; width: calc((100% - 20px) * var(--w) / 100); max-width: calc(100% - 20px); border-radius: 2px; background: var(--lc-lime); box-shadow: 0 0 8px rgba(16,185,129,.6); z-index: 0; }
+.au-split a::before { content: ""; position: absolute; left: 10px; bottom: 4px; height: 2px; width: calc((100% - 20px) * var(--w) / 100); max-width: calc(100% - 20px); border-radius: 2px; background: var(--lc-lime); box-shadow: 0 0 8px rgba(220,38,38,.6); z-index: 0; }
 .au-split a:hover { background: rgba(255, 255, 255, .05); transform: translateX(3px); }
 .au-split span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .au-split svg { width: 14px; height: 14px; flex: none; color: var(--lc-lime); }

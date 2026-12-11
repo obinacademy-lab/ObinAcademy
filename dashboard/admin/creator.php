@@ -93,7 +93,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 
 <div class="grid sm:grid-2 lg:grid-4" style="margin-top:18px; gap:14px;">
   <div class="mini-stat" style="--tint:#fbbf24;"><span class="mini-stat-value"><?= e(format_money($gross)) ?></span><span class="mini-stat-label">Gross sales · <?= number_format($sales) ?> sale<?= $sales === 1 ? '' : 's' ?></span></div>
-  <div class="mini-stat" style="--tint:#34d399;"><span class="mini-stat-value"><?= e(format_money($net)) ?></span><span class="mini-stat-label">Earned by creator (after fee)</span></div>
+  <div class="mini-stat" style="--tint:#ef4444;"><span class="mini-stat-value"><?= e(format_money($net)) ?></span><span class="mini-stat-label">Earned by creator (after fee)</span></div>
   <div class="mini-stat" style="--tint:#f87171;"><span class="mini-stat-value"><?= e(format_money($fee)) ?></span><span class="mini-stat-label">Platform fee</span></div>
   <div class="mini-stat" style="--tint:#a78bfa;"><span class="mini-stat-value"><?= e(format_money(max(0.0, $available))) ?></span><span class="mini-stat-label">Available to withdraw</span></div>
   <div class="mini-stat" style="--tint:#60a5fa;"><span class="mini-stat-value"><?= number_format($students) ?></span><span class="mini-stat-label">Students</span></div>

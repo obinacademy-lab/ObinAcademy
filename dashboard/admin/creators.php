@@ -97,7 +97,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 
 <div class="grid sm:grid-2 lg:grid-4" style="margin-top:20px; gap:14px;">
   <div class="mini-stat"><span class="mini-stat-value"><?= (int) $sum['creators'] ?></span><span class="mini-stat-label">Creators · <?= (int) $sum['selling'] ?> selling</span></div>
-  <div class="mini-stat" style="--tint:#34d399;"><span class="mini-stat-value"><?= (int) $sum['live'] ?></span><span class="mini-stat-label">Live courses</span></div>
+  <div class="mini-stat" style="--tint:#ef4444;"><span class="mini-stat-value"><?= (int) $sum['live'] ?></span><span class="mini-stat-label">Live courses</span></div>
   <div class="mini-stat" style="--tint:#60a5fa;"><span class="mini-stat-value"><?= number_format($sum['students']) ?></span><span class="mini-stat-label">Students enrolled</span></div>
   <div class="mini-stat" style="--tint:#fbbf24;"><span class="mini-stat-value"><?= e(format_money($sum['gross'])) ?></span><span class="mini-stat-label">Gross sales · all time</span></div>
   <div class="mini-stat" style="--tint:#f87171;"><span class="mini-stat-value"><?= e(format_money($sum['fee'])) ?></span><span class="mini-stat-label">Platform fees earned</span></div>

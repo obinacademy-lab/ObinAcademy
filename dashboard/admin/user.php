@@ -91,7 +91,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 </div>
 
 <div class="grid sm:grid-2 lg:grid-4" style="margin-top:18px; gap:14px;">
-  <div class="mini-stat" style="--tint:#34d399;"><span class="mini-stat-value"><?= e(format_money($spent)) ?></span><span class="mini-stat-label">Paid in total</span></div>
+  <div class="mini-stat" style="--tint:#ef4444;"><span class="mini-stat-value"><?= e(format_money($spent)) ?></span><span class="mini-stat-label">Paid in total</span></div>
   <div class="mini-stat" style="--tint:#60a5fa;"><span class="mini-stat-value"><?= count($enrollments) ?></span><span class="mini-stat-label">Courses they can open</span></div>
   <div class="mini-stat" style="--tint:#f87171;"><span class="mini-stat-value"><?= $failedCount ?></span><span class="mini-stat-label">Failed payment attempts</span></div>
   <div class="mini-stat" style="--tint:#fbbf24;"><span class="mini-stat-value"><?= count($plans) + count($subs) ?></span><span class="mini-stat-label">Payment plans and subscriptions</span></div>
