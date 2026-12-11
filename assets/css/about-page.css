@@ -1,7 +1,7 @@
 /* About page. Calm, editorial and well aligned: white and warm-grey surfaces, black type, grey secondary text.
    The brand yellow is used on buttons only, so it never competes with the words. Prefixed au-. */
 
-.br.au{--au-ink:#1f1415;--au-mute:#5b5254;--au-line:#eee6e4;--au-soft:#faf6f5;--au-gold:#b91c1c;--au-label:#b91c1c}
+.br.au{--au-ink:#171717;--au-mute:#5c5f66;--au-line:#ebebed;--au-soft:#f9f9fa;--au-gold:#c1121c;--au-label:#c1121c}
 .br.au img{height:auto}
 .br.au h1,.br.au h2,.br.au h3{color:var(--au-ink);margin:0}
 .br.au em{font-style:normal;color:var(--au-gold)}
@@ -39,7 +39,7 @@
 .au-values dd{margin:0;font:400 15px/1.6 var(--sans);color:var(--au-mute)}
 
 /* mission */
-.au-mission{background:#2a0b0e;color:#fff;padding:clamp(56px,7vw,96px) 0;text-align:center}
+.au-mission{background:#141416;color:#fff;padding:clamp(56px,7vw,96px) 0;text-align:center}
 .au-mission .au-eb{color:#e8c24a}
 .au-mission p{font:600 clamp(22px,3vw,38px)/1.28 var(--sans);letter-spacing:-.03em;max-width:900px;margin:18px auto 0;color:#fff}
 
@@ -81,7 +81,7 @@
 .au-steps p{margin:0;font:400 15px/1.65 var(--sans);color:var(--au-mute)}
 
 /* closing call to action */
-.au-cta{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;background:#2a0b0e;color:#fff;border-radius:28px;padding:clamp(36px,5vw,64px)}
+.au-cta{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;background:#141416;color:#fff;border-radius:28px;padding:clamp(36px,5vw,64px)}
 .au-cta h2{font:700 clamp(26px,3.2vw,40px)/1.1 var(--sans);letter-spacing:-.035em;color:#fff;margin-bottom:10px}
 .au-cta p{margin:0;font:400 17px/1.6 var(--sans);color:rgba(255,255,255,.72)}
 

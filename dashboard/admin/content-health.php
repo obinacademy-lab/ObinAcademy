@@ -52,15 +52,15 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 <p class="muted" style="margin-top:6px;">Checks every lesson's video/PDF file is actually readable — catches a broken upload before a learner does.</p>
 
 <div class="grid md:grid-3" style="margin-top:20px;">
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#dc2626;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#e11d27;">
     <div class="icon"><?php dash_icon('book-open'); ?></div>
     <div class="value"><?= count($results) ?></div><div class="label">Lessons Checked</div>
   </div>
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#ef4444;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#f2444d;">
     <div class="icon"><?php dash_icon('check-circle'); ?></div>
     <div class="value"><?= count($results) - $brokenCount ?></div><div class="label">Readable</div>
   </div>
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#f87171;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#f77a80;">
     <div class="icon"><?php dash_icon('x-circle'); ?></div>
     <div class="value"><?= $brokenCount ?></div><div class="label">Broken</div>
   </div>

@@ -49,7 +49,7 @@ function send_password_reset_email(string $to, string $resetUrl): void {
           <h2 style="color: #111111;">Reset your password</h2>
           <p>We received a request to reset the password for your Obin Academy account.</p>
           <p>
-            <a href="{$resetUrl}" style="display: inline-block; background: #2a0b0e; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+            <a href="{$resetUrl}" style="display: inline-block; background: #141416; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">
               Reset Password
             </a>
           </p>
@@ -97,7 +97,7 @@ function lead_email_html(string $heading, string $bodyHtml, string $cta, string 
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; color: #0e1124; line-height: 1.55;">
           <h2 style="color: #111111; font-family: Georgia, serif; font-weight: 500;">{$h}</h2>
           {$bodyHtml}
-          <p style="margin-top: 22px;"><a href="{$u}" style="display: inline-block; background: #2a0b0e; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600;">{$c}</a></p>
+          <p style="margin-top: 22px;"><a href="{$u}" style="display: inline-block; background: #141416; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600;">{$c}</a></p>
           <p style="color: #5b6670; font-size: 12px; text-align: center; margin-top: 32px; border-top: 1px solid #e5e7eb; padding-top: 16px;">
             You're receiving this because you asked to hear from us on obinacademy.site.
             <a href="{$unsub}" style="color: #5b6670;">Unsubscribe from marketing emails</a>.
@@ -176,7 +176,7 @@ function send_guest_access_email(string $to, string $name, string $courseTitle, 
             password needed.
           </p>
           <p>
-            <a href="{$accessUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$accessUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               Access Your Course
             </a>
           </p>
@@ -205,7 +205,7 @@ function send_school_subscription_renewal_email(string $to, string $name, string
             new payment below to keep your access to this course.
           </p>
           <p>
-            <a href="{$renewUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$renewUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               Renew Your Subscription
             </a>
           </p>
@@ -249,10 +249,10 @@ function send_payment_receipt_email(array $payment, bool $isGuestPayment, string
 
     resend_send($to, "Receipt for \"{$courseTitle}\" — Obin Academy", <<<HTML
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
-          <div style="text-align: center; padding-bottom: 20px; border-bottom: 3px solid #dc2626;">
+          <div style="text-align: center; padding-bottom: 20px; border-bottom: 3px solid #e11d27;">
             <table role="presentation" style="margin: 0 auto;"><tr>
               <td style="vertical-align: middle; padding-right: 8px;">
-                <div style="width: 34px; height: 34px; border-radius: 9px; background: #2a0b0e; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 34px; height: 34px; border-radius: 9px; background: #141416; display: flex; align-items: center; justify-content: center;">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"></path></svg>
                 </div>
               </td>
@@ -273,7 +273,7 @@ function send_payment_receipt_email(array $payment, bool $isGuestPayment, string
           </table>
 
           <p style="text-align: center; margin-top: 28px;">
-            <a href="{$courseUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$courseUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               {$ctaLabel}
             </a>
           </p>
@@ -364,7 +364,7 @@ function send_creator_sale_notification_email(string $creatorEmail, string $crea
           </p>
           <p style="color: #5b6670; font-size: 13px;">This is your net earning after the platform fee — it's already added to your Earnings balance.</p>
           <p style="margin-top: 24px;">
-            <a href="{$dashboardUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$dashboardUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               View Earnings
             </a>
           </p>
@@ -391,10 +391,10 @@ function send_bundle_receipt_email(array $payment, bool $isGuestPayment, string 
 
     resend_send($to, "Receipt for \"{$bundleTitle}\" — Obin Academy", <<<HTML
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
-          <div style="text-align: center; padding-bottom: 20px; border-bottom: 3px solid #dc2626;">
+          <div style="text-align: center; padding-bottom: 20px; border-bottom: 3px solid #e11d27;">
             <table role="presentation" style="margin: 0 auto;"><tr>
               <td style="vertical-align: middle; padding-right: 8px;">
-                <div style="width: 34px; height: 34px; border-radius: 9px; background: #2a0b0e; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 34px; height: 34px; border-radius: 9px; background: #141416; display: flex; align-items: center; justify-content: center;">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"></path></svg>
                 </div>
               </td>
@@ -414,7 +414,7 @@ function send_bundle_receipt_email(array $payment, bool $isGuestPayment, string 
           </table>
 
           <p style="text-align: center; margin-top: 28px;">
-            <a href="{$bundleUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$bundleUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               {$ctaLabel}
             </a>
           </p>
@@ -459,10 +459,10 @@ function send_installment_receipt_email(array $payment): void {
 
     resend_send($to, "Receipt for \"{$courseTitle}\" — Obin Academy", <<<HTML
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
-          <div style="text-align: center; padding-bottom: 20px; border-bottom: 3px solid #dc2626;">
+          <div style="text-align: center; padding-bottom: 20px; border-bottom: 3px solid #e11d27;">
             <table role="presentation" style="margin: 0 auto;"><tr>
               <td style="vertical-align: middle; padding-right: 8px;">
-                <div style="width: 34px; height: 34px; border-radius: 9px; background: #2a0b0e; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 34px; height: 34px; border-radius: 9px; background: #141416; display: flex; align-items: center; justify-content: center;">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"></path></svg>
                 </div>
               </td>
@@ -484,7 +484,7 @@ function send_installment_receipt_email(array $payment): void {
           <p style="text-align: center; color: #5b6670; margin-top: 20px; font-size: 14px;">{$progressNote}</p>
 
           <p style="text-align: center; margin-top: 20px;">
-            <a href="{$courseUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$courseUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               {$ctaLabel}
             </a>
           </p>
@@ -512,7 +512,7 @@ function send_installment_reminder_email(string $to, string $name, string $cours
             new payment below to keep your access.
           </p>
           <p>
-            <a href="{$payUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$payUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               Pay Next Installment
             </a>
           </p>
@@ -548,7 +548,7 @@ function send_gift_claim_email(string $to, string $recipientName, string $buyerN
           </p>
           {$messageBlock}
           <p style="margin-top: 24px;">
-            <a href="{$claimUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$claimUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               Claim Your Course
             </a>
           </p>
@@ -581,10 +581,10 @@ function send_gift_purchase_receipt_email(array $payment): void {
 
     resend_send($to, "Receipt for your gift of \"{$courseTitle}\" — Obin Academy", <<<HTML
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
-          <div style="text-align: center; padding-bottom: 20px; border-bottom: 3px solid #dc2626;">
+          <div style="text-align: center; padding-bottom: 20px; border-bottom: 3px solid #e11d27;">
             <table role="presentation" style="margin: 0 auto;"><tr>
               <td style="vertical-align: middle; padding-right: 8px;">
-                <div style="width: 34px; height: 34px; border-radius: 9px; background: #2a0b0e; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 34px; height: 34px; border-radius: 9px; background: #141416; display: flex; align-items: center; justify-content: center;">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"></path></svg>
                 </div>
               </td>
@@ -623,7 +623,7 @@ function send_certificate_email(string $to, string $name, string $courseTitle, s
             of Completion is ready — view it, download it, or add it straight to your LinkedIn profile.
           </p>
           <p style="margin-top: 20px;">
-            <a href="{$certificateUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$certificateUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               View Your Certificate
             </a>
           </p>
@@ -648,7 +648,7 @@ function send_retention_nudge_email(string $to, string $subject, string $emoji, 
           <h2 style="color: #111111; margin-top: 8px;">{$headline}</h2>
           <p style="color: #14181b; font-size: 15px; line-height: 1.6;">{$body}</p>
           <p style="margin-top: 22px;">
-            <a href="{$ctaUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$ctaUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               {$ctaLabel}
             </a>
           </p>
@@ -687,7 +687,7 @@ function send_course_interest_reminder_email(string $to, string $name, string $c
             {$priceHtml}
           </p>
           <p style="margin-top: 20px;">
-            <a href="{$courseUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$courseUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               View Course
             </a>
           </p>
@@ -718,7 +718,7 @@ function send_payment_recovery_email(string $to, string $name, string $itemTitle
             there wasn't enough balance at that moment. Nothing was charged.
           </p>
           <p style="margin-top: 20px;">
-            <a href="{$resumeUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$resumeUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               Try Again
             </a>
           </p>
@@ -747,7 +747,7 @@ function send_review_nudge_email(string $to, string $name, string $courseTitle, 
             you thought? It genuinely helps other learners decide, and helps the creator know what's working.
           </p>
           <p style="margin-top: 22px;">
-            <a href="{$reviewUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$reviewUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               Leave a Review
             </a>
           </p>
@@ -771,7 +771,7 @@ function send_affiliate_application_approved_email(string $to, string $name, str
             {$shareUrl}
           </p>
           <p>
-            <a href="{$dashboardUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$dashboardUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               Sign In &amp; View Your Affiliate Dashboard
             </a>
           </p>
@@ -792,7 +792,7 @@ function send_creator_application_approved_email(string $to, string $name): void
             start building courses and sharing your knowledge with learners.
           </p>
           <p>
-            <a href="{$loginUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$loginUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               Sign In &amp; Start Creating
             </a>
           </p>
@@ -817,7 +817,7 @@ function send_course_live_email_to_creator(string $to, string $name, string $cou
             learners can find it and enroll right now.
           </p>
           <p style="margin-top: 22px;">
-            <a href="{$courseUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$courseUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               View Your Course
             </a>
           </p>
@@ -841,7 +841,7 @@ function send_new_course_announcement_email(string $to, string $name, string $co
           </p>
           <p style="color: #5b6670; font-size: 14px; line-height: 1.6;">{$courseSummary}</p>
           <p style="text-align: center; margin-top: 22px;">
-            <a href="{$courseUrl}" style="display: inline-block; background: #dc2626; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
+            <a href="{$courseUrl}" style="display: inline-block; background: #e11d27; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: 600;">
               Check It Out
             </a>
           </p>

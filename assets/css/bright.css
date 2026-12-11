@@ -4,12 +4,12 @@
 
 .br {
   --sans: 'Plus Jakarta Sans', system-ui, sans-serif; --mono: 'DM Mono', ui-monospace, monospace; --serif: 'Newsreader', Georgia, serif; --ease: cubic-bezier(.16, 1, .3, 1);
-  --bg: #fff; --surf: #fff; --ink: #111111; --mute: #5b5254; --line: #eee6e4; --line2: #e0d4d1;
-  --link: #111111; --brand: #dc2626; --brand-ink: #ffffff; --acc: #dc2626; --acc-ink: #ffffff;
+  --bg: #fff; --surf: #fff; --ink: #111111; --mute: #5c5f66; --line: #ebebed; --line2: #d9d9dd;
+  --link: #111111; --brand: #e11d27; --brand-ink: #ffffff; --acc: #e11d27; --acc-ink: #ffffff;
   --head: var(--sans); --hw: 700; --hls: -.04em; --r: 10px; --rl: 20px;
   --sh: 0 1px 2px rgba(17,17,17, .04), 0 14px 28px -20px rgba(17,17,17, .22);
-  --cta-bg: linear-gradient(135deg, #dc2626, #ef4444); --cta-ink: #fff;
-  --band-bg: #2a0b0e; --band-ink: #fff; --band-mute: #c8c8c8; --sec-alt: #fff8f7;
+  --cta-bg: linear-gradient(135deg, #e11d27, #f2444d); --cta-ink: #fff;
+  --band-bg: #141416; --band-ink: #fff; --band-mute: #c8c8c8; --sec-alt: #fffafa;
 }
 .br{background:var(--bg);color:var(--ink);font-family:var(--sans);position:relative}
 .br .b-w{max-width:1200px;margin:0 auto;padding:0 32px}
@@ -89,7 +89,7 @@
 .br .b-steps p{font-size:14.5px;color:var(--mute);line-height:1.6}
 .br .b-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
 .br .b-plan{background:var(--surf);border:1px solid var(--line);border-radius:var(--rl);padding:32px;display:flex;flex-direction:column}
-.br .b-plan.best{background:var(--ink);color:var(--bg);border-color:var(--ink);position:relative;box-shadow:0 40px 70px -40px rgba(220,38,38,.5)}
+.br .b-plan.best{background:var(--ink);color:var(--bg);border-color:var(--ink);position:relative;box-shadow:0 40px 70px -40px rgba(225,29,39,.5)}
 .br .b-plan.best .b-tagb{position:absolute;top:-13px;left:32px;background:var(--acc);color:var(--acc-ink);font:700 11.5px var(--sans);padding:5px 12px;border-radius:99px}
 .br .b-plan h3{font:600 20px var(--sans);letter-spacing:0}
 .br .b-plan .b-amt{font:700 44px/1 var(--head);letter-spacing:-.04em;margin:18px 0 4px}
@@ -246,7 +246,7 @@
 .br .b-join li svg.i{color:#111111;font-size:17px}
 .br .b-vid{position:relative;border-radius:var(--rl);overflow:hidden;aspect-ratio:16/9;background:#000}
 .br .b-vid img{width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
-.br .b-vid .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 14px rgba(220,38,38,.2)}
+.br .b-vid .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 14px rgba(225,29,39,.2)}
 .br .b-vid .b-ctl{position:absolute;left:0;right:0;bottom:0;padding:14px 20px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);display:flex;align-items:center;gap:14px;font:500 12px var(--mono);color:#e2e2ee}
 .br .b-vid .b-ctl .b-bar3{flex:1;height:4px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}
 .br .b-vid .b-ctl .b-bar3 i{display:block;height:100%;width:34%;background:var(--acc)}
@@ -281,7 +281,7 @@
 .br *,.br *::before,.br *::after{animation-duration:.001s!important;transition-duration:.001s!important}
 }
 
-.br .b-hero.ui{background:radial-gradient(900px 420px at 80% -10%,rgba(220,38,38,.12),transparent 70%)}
+.br .b-hero.ui{background:radial-gradient(900px 420px at 80% -10%,rgba(225,29,39,.12),transparent 70%)}
 
 /* live-site additions */
 .br .b-card.soon{opacity:.72}
@@ -303,7 +303,7 @@
 .br .b-note a{text-decoration:none}
 .br .b-camplinks a{background:var(--surf);border:1px solid var(--line);border-radius:var(--rl);padding:26px;display:grid;gap:10px;align-content:start;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .br .b-camplinks a:hover{transform:translateY(-4px);box-shadow:var(--sh)}
-.br .b-camplinks i{width:44px;height:44px;border-radius:12px;background:#fee2e2;color:#111111;display:grid;place-items:center;font-style:normal}
+.br .b-camplinks i{width:44px;height:44px;border-radius:12px;background:#ffe3e4;color:#111111;display:grid;place-items:center;font-style:normal}
 .br .b-camplinks i svg{width:22px;height:22px}
 .br .b-camplinks b{font:700 17px var(--sans)}
 .br .b-camplinks span{font-size:14.5px;color:var(--mute);line-height:1.55}

@@ -115,7 +115,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
         <?php endif; ?>
         <?php if ($stuckPayments > 0): ?>
           <a href="<?= e(base_url('dashboard/admin/payments.php?status=STUCK')) ?>" class="quick-action">
-            <span class="qa-icon" style="--tint:#ef4444;"><?php dash_icon('wallet'); ?></span>
+            <span class="qa-icon" style="--tint:#f2444d;"><?php dash_icon('wallet'); ?></span>
             <span class="qa-text"><span class="qa-count"><?= $stuckPayments ?></span> payment<?= $stuckPayments === 1 ? '' : 's' ?> stuck, buyer may be waiting for access</span>
             <?php dash_icon('arrow-right', 'qa-arrow'); ?>
           </a>

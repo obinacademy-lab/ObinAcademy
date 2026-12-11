@@ -197,7 +197,7 @@ require __DIR__ . '/../includes/dashboard_header.php';
           <div style="width:100%">
             <b>School banner</b>
             <small>The wide picture visitors see for your school, on your school page and in the schools list. About 1600 × 500 works best. PNG, JPG or WebP, up to <?= e(format_max_size(UPLOAD_MAX_BYTES['thumbnails'])) ?>.</small>
-            <span data-banner-box style="display:block;width:100%;aspect-ratio:16/5;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#dc2626,#2a1fff 55%,#070b24);margin:8px 0">
+            <span data-banner-box style="display:block;width:100%;aspect-ratio:16/5;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#e11d27,#2a1fff 55%,#070b24);margin:8px 0">
               <?php if (!empty($user['school_cover_url'])): ?><img src="<?= e(asset_src($user['school_cover_url'])) ?>" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><?php endif; ?>
             </span>
             <label class="se-btn ghost sm" for="schoolCover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-banner-label><?= !empty($user['school_cover_url']) ? 'Change banner' : 'Upload banner' ?></span></label>

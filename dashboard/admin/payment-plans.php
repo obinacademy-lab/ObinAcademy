@@ -50,8 +50,8 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 
 <div class="grid sm:grid-2 lg:grid-4" style="margin-top:20px; gap:14px;">
   <div class="mini-stat" style="--tint:#60a5fa;"><span class="mini-stat-value"><?= number_format($health['open_plans']) ?></span><span class="mini-stat-label">Installment plans running</span></div>
-  <div class="mini-stat" style="--tint:#f87171;"><span class="mini-stat-value"><?= number_format($health['overdue']) ?></span><span class="mini-stat-label">Past their due date · <?= number_format($health['defaulted']) ?> defaulted</span></div>
-  <div class="mini-stat" style="--tint:#ef4444;"><span class="mini-stat-value"><?= e(format_money($outstanding)) ?></span><span class="mini-stat-label">Still to be collected on plans</span></div>
+  <div class="mini-stat" style="--tint:#f77a80;"><span class="mini-stat-value"><?= number_format($health['overdue']) ?></span><span class="mini-stat-label">Past their due date · <?= number_format($health['defaulted']) ?> defaulted</span></div>
+  <div class="mini-stat" style="--tint:#f2444d;"><span class="mini-stat-value"><?= e(format_money($outstanding)) ?></span><span class="mini-stat-label">Still to be collected on plans</span></div>
   <div class="mini-stat" style="--tint:#fbbf24;"><span class="mini-stat-value"><?= number_format($health['subs_live']) ?></span><span class="mini-stat-label">Live school subscriptions · <?= number_format($health['subs_in_grace']) ?> in grace</span></div>
 </div>
 
@@ -86,7 +86,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
               <td data-label="Course"><?= e($p['course_title']) ?><small class="cm-sub">by <?= e($p['creator_label']) ?></small></td>
               <td class="num" data-label="Paid"><?= (int) $p['installments_paid'] ?> of <?= (int) $p['installment_count'] ?></td>
               <td class="num" data-label="Each"><?= e(format_money((float) $p['installment_amount'])) ?></td>
-              <td data-label="Next payment"><?php if ($open): ?><span style="<?= $late ? 'color:var(--dash-bad,#dc2626); font-weight:700;' : '' ?>"><?= e($dueLabel) ?></span><small class="cm-sub"><?= e(format_date($p['next_due_at'])) ?></small><?php else: ?><span class="muted">—</span><?php endif; ?></td>
+              <td data-label="Next payment"><?php if ($open): ?><span style="<?= $late ? 'color:var(--dash-bad,#e11d27); font-weight:700;' : '' ?>"><?= e($dueLabel) ?></span><small class="cm-sub"><?= e(format_date($p['next_due_at'])) ?></small><?php else: ?><span class="muted">—</span><?php endif; ?></td>
               <td data-label="Status"><span class="badge <?= $badge[$p['status']] ?? 'badge-draft' ?>"><?= e(ucfirst(strtolower($p['status']))) ?></span></td>
               <td class="cm-go"><?php if ($wa): ?><a class="vw-wa" href="<?= e($wa) ?>" target="_blank" rel="noopener noreferrer">Remind</a><?php endif; ?></td>
             </tr>
@@ -114,7 +114,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
               <td data-label="Learner"><a href="<?= e(base_url('dashboard/admin/user.php?id=' . (int) $s['learner_id'])) ?>" style="color:inherit; font-weight:600;"><?= e($s['learner_name']) ?></a><small class="cm-sub"><?= e($s['learner_email']) ?></small></td>
               <td data-label="School"><?= e($s['creator_label']) ?><?= $s['course_title'] ? '<small class="cm-sub">' . e($s['course_title']) . '</small>' : '' ?></td>
               <td class="num" data-label="Price"><?= e(format_money((float) $s['price'])) ?>/mo</td>
-              <td data-label="Current period ends"><span style="<?= $live && $late ? 'color:var(--dash-bad,#dc2626); font-weight:700;' : '' ?>"><?= $live ? e($endLabel) : e(format_date($s['current_period_ends_at'])) ?></span><small class="cm-sub"><?= e(format_date($s['current_period_ends_at'])) ?></small></td>
+              <td data-label="Current period ends"><span style="<?= $live && $late ? 'color:var(--dash-bad,#e11d27); font-weight:700;' : '' ?>"><?= $live ? e($endLabel) : e(format_date($s['current_period_ends_at'])) ?></span><small class="cm-sub"><?= e(format_date($s['current_period_ends_at'])) ?></small></td>
               <td data-label="Status"><span class="badge <?= $badge[$s['status']] ?? 'badge-draft' ?>"><?= e(ucfirst(strtolower($s['status']))) ?></span></td>
               <td class="cm-go"><?php if ($wa): ?><a class="vw-wa" href="<?= e($wa) ?>" target="_blank" rel="noopener noreferrer">Remind</a><?php endif; ?></td>
             </tr>

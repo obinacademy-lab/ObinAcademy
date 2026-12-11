@@ -55,7 +55,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 
 <h3 class="dash-section-label" style="margin-top:24px;">Total Payouts</h3>
 <div class="grid md:grid-2" style="margin-top:14px;">
-  <div class="stat-card payout-stat-card" data-hoverable="true" style="--hover-color:#dc2626;">
+  <div class="stat-card payout-stat-card" data-hoverable="true" style="--hover-color:#e11d27;">
     <div class="icon"><?php dash_icon('banknote'); ?></div>
     <div class="value" data-count-up data-count-value="<?= (int) round($totalPaidCreators) ?>" data-count-prefix="UGX " data-count-grouped data-count-suffix="">UGX 0</div>
     <div class="label">Paid to Creators</div>
@@ -84,7 +84,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 
 <h3 class="dash-section-label" style="margin-top:28px;"><?= e(format_date($selectedDate . ' 00:00:00')) ?></h3>
 <div class="grid md:grid-3" style="margin-top:14px;">
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#dc2626;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#e11d27;">
     <div class="icon">💵</div>
     <div class="value"><?= e(format_money($daySummary['collected'])) ?></div><div class="label">Total Collected</div>
   </div>
@@ -92,7 +92,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
     <div class="icon">🏦</div>
     <div class="value"><?= e(format_money($daySummary['fee'])) ?></div><div class="label">Platform Fee (10%)</div>
   </div>
-  <div class="stat-card" data-hoverable="true" style="--hover-color:#dc2626;">
+  <div class="stat-card" data-hoverable="true" style="--hover-color:#e11d27;">
     <div class="icon">🧾</div>
     <div class="value"><?= (int) $daySummary['count'] ?></div><div class="label">Sales (<?= e(format_money($daySummary['creator_net'])) ?> to creators)</div>
   </div>

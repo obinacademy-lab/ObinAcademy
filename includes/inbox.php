@@ -81,8 +81,8 @@ function inbox_notify_by_email(int $from, int $to, string $body): void {
         $url = base_url('dashboard/inbox.php?with=' . $from);
         $html = '<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#111">'
             . '<h2 style="margin:0 0 12px">New message from ' . e($sender) . '</h2>'
-            . '<p style="background:#faf6f5;border:1px solid #eee6e4;border-radius:12px;padding:14px 16px;line-height:1.55;white-space:pre-line">' . e($snippet) . '</p>'
-            . '<p><a href="' . e($url) . '" style="display:inline-block;background:#dc2626;color:#ffffff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px">Open your inbox</a></p>'
+            . '<p style="background:#f9f9fa;border:1px solid #ebebed;border-radius:12px;padding:14px 16px;line-height:1.55;white-space:pre-line">' . e($snippet) . '</p>'
+            . '<p><a href="' . e($url) . '" style="display:inline-block;background:#e11d27;color:#ffffff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px">Open your inbox</a></p>'
             . '<p style="color:#777;font-size:12px">You can turn messages off any time in Settings on Obin Academy.</p></div>';
         resend_send($r['email'], 'New message from ' . $s['name'] . ' on Obin Academy', $html);
     } catch (Throwable $e) {

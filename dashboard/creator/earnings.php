@@ -82,7 +82,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 <div class="grid md:grid-2 lg:grid-4" style="margin-top:24px;">
   <div class="stat-card reveal" data-hoverable="true" style="--hover-color:#f5b301;"><div class="icon"><?php dash_icon('banknote'); ?></div><div class="value"><?= e(format_money($totalEarnings)) ?></div><div class="label">Course Sales (after 10% platform fee)</div></div>
   <div class="stat-card reveal reveal-delay-1" data-hoverable="true" style="--hover-color:#8b5cf6;"><div class="icon"><?php dash_icon('crown'); ?></div><div class="value"><?= e(format_money($totalSubscriptionPayouts)) ?></div><div class="label">Subscription Pool Payouts</div></div>
-  <div class="stat-card reveal reveal-delay-2" data-hoverable="true" style="--hover-color:#ef4444;"><div class="icon"><?php dash_icon('check-circle'); ?></div><div class="value"><?= e(format_money($available)) ?></div><div class="label">Available to Withdraw</div></div>
+  <div class="stat-card reveal reveal-delay-2" data-hoverable="true" style="--hover-color:#f2444d;"><div class="icon"><?php dash_icon('check-circle'); ?></div><div class="value"><?= e(format_money($available)) ?></div><div class="label">Available to Withdraw</div></div>
   <div class="stat-card reveal reveal-delay-3" data-hoverable="true" style="--hover-color:#fbbf24;"><div class="icon"><?php dash_icon('clock'); ?></div><div class="value"><?= e(format_money($pendingWithdrawals)) ?></div><div class="label">Pending Withdrawals</div></div>
 </div>
 

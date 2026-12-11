@@ -44,8 +44,8 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 <div class="grid sm:grid-2 lg:grid-4" style="margin-top:20px; gap:14px;">
   <div class="mini-stat" style="--tint:#f59e0b;"><span class="mini-stat-value"><?= count($pending) ?></span><span class="mini-stat-label">Pending</span></div>
   <div class="mini-stat" style="--tint:#16a34a;"><span class="mini-stat-value"><?= $approvedTotal ?></span><span class="mini-stat-label">Approved</span></div>
-  <div class="mini-stat" style="--tint:#dc2626;"><span class="mini-stat-value"><?= $rejectedTotal ?></span><span class="mini-stat-label">Rejected</span></div>
-  <div class="mini-stat" style="--tint:#dc2626;"><span class="mini-stat-value"><?= $approvalRate !== null ? $approvalRate . '%' : '—' ?></span><span class="mini-stat-label">Approval Rate</span></div>
+  <div class="mini-stat" style="--tint:#e11d27;"><span class="mini-stat-value"><?= $rejectedTotal ?></span><span class="mini-stat-label">Rejected</span></div>
+  <div class="mini-stat" style="--tint:#e11d27;"><span class="mini-stat-value"><?= $approvalRate !== null ? $approvalRate . '%' : '—' ?></span><span class="mini-stat-label">Approval Rate</span></div>
 </div>
 
 <h3 class="dash-section-label" style="margin-top:32px;">Pending Review</h3>
@@ -97,7 +97,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 
 <h3 class="dash-section-label" style="margin-top:36px;">Recent Decisions</h3>
 <div class="leaderboard" style="margin-top:14px;">
-  <?php foreach ($resolved as $a): $approved = $a['status'] === 'APPROVED'; $tint = $approved ? '#ef4444' : '#f87171'; ?>
+  <?php foreach ($resolved as $a): $approved = $a['status'] === 'APPROVED'; $tint = $approved ? '#f2444d' : '#f77a80'; ?>
     <div class="leaderboard-row">
       <div class="row-avatar" style="--tint:<?= $tint ?>; background:color-mix(in srgb, var(--tint) 20%, transparent); color:var(--tint);"><?php dash_icon($approved ? 'check-circle' : 'x-circle'); ?></div>
       <div class="leaderboard-info">

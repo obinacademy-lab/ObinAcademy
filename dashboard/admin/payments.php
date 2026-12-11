@@ -117,9 +117,9 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 </div>
 
 <div class="grid sm:grid-2 lg:grid-4" style="margin-top:20px; gap:14px;">
-  <div class="mini-stat" style="--tint:#ef4444;"><span class="mini-stat-value"><?= e(format_money($health['collected_30d'])) ?></span><span class="mini-stat-label">Collected, last 30 days · <?= number_format($health['success_30d']) ?> payments</span></div>
+  <div class="mini-stat" style="--tint:#f2444d;"><span class="mini-stat-value"><?= e(format_money($health['collected_30d'])) ?></span><span class="mini-stat-label">Collected, last 30 days · <?= number_format($health['success_30d']) ?> payments</span></div>
   <div class="mini-stat" style="--tint:#60a5fa;"><span class="mini-stat-value"><?= $health['success_rate'] !== null ? $health['success_rate'] . '%' : '—' ?></span><span class="mini-stat-label">Payments that go through (30 days)</span></div>
-  <div class="mini-stat" style="--tint:#f87171;"><span class="mini-stat-value"><?= number_format($health['failed_24h']) ?></span><span class="mini-stat-label">Failed in the last 24 hours</span></div>
+  <div class="mini-stat" style="--tint:#f77a80;"><span class="mini-stat-value"><?= number_format($health['failed_24h']) ?></span><span class="mini-stat-label">Failed in the last 24 hours</span></div>
   <div class="mini-stat" style="--tint:#fbbf24;"><span class="mini-stat-value"><?= number_format($health['stuck']) ?></span><span class="mini-stat-label">Stuck pending · <?= number_format($health['pending_now']) ?> pending in total</span></div>
 </div>
 
