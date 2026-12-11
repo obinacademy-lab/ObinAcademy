@@ -126,12 +126,6 @@ br_sprite();
           <?php if ($page < $pages): ?><a href="<?= e($homeUrl(['page' => (string) ($page + 1)])) ?>">Next &rsaquo;</a><?php else: ?><span class="dis">Next &rsaquo;</span><?php endif; ?>
         </nav>
       <?php else: ?><span></span><?php endif; ?>
-      <nav class="sk-legal" aria-label="Site">
-        <a href="<?= e(base_url('about.php')) ?>">About</a>
-        <a href="<?= e(base_url('contact.php')) ?>">Contact</a>
-        <a href="<?= e(base_url('privacy.php')) ?>">Privacy Policy</a>
-        <a href="<?= e(base_url('terms.php')) ?>">Terms of Service</a>
-      </nav>
     </div>
   </section>
 </div>
