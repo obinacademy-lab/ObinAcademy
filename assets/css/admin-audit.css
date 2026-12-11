@@ -2,33 +2,33 @@
    admin-campuses.css; this file adds the 30-day activity bars, the split by area and the day-by-day
    timeline of actions. */
 
-.au .lc-eyebrow.calm { color: #8b8fc0; }
-.au .lc-eyebrow.calm i { background: #8b8fc0; }
+.au .lc-eyebrow.calm { color: #9a9a9a; }
+.au .lc-eyebrow.calm i { background: #9a9a9a; }
 
 /* 30 days of actions */
 .au-bars { display: grid; grid-template-columns: repeat(30, 1fr); gap: 4px; align-items: end; height: 120px; margin-top: 16px; }
 .au-day { height: 100%; display: flex; align-items: flex-end; position: relative; cursor: default; }
-.au-day i { display: block; width: 100%; border-radius: 3px; background: linear-gradient(180deg, var(--lc-lime), rgba(205, 251, 94, .25)); transform-origin: bottom; }
+.au-day i { display: block; width: 100%; border-radius: 3px; background: linear-gradient(180deg, var(--lc-lime), rgba(255,204,0,.25)); transform-origin: bottom; }
 .au-day i.zero { background: rgba(255, 255, 255, .08); }
-.au-day.now i:not(.zero) { box-shadow: 0 0 14px rgba(205, 251, 94, .8); }
+.au-day.now i:not(.zero) { box-shadow: 0 0 14px rgba(255,204,0,.8); }
 .au-day:hover i { filter: brightness(1.3); }
 .au-day::after { content: attr(data-t); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%) scale(.8); opacity: 0; white-space: nowrap; font: 500 10.5px var(--ov-mono); background: #fff; color: var(--lc-void); padding: 4px 7px; border-radius: 6px; transition: opacity .2s ease, transform .25s var(--lc-spring); pointer-events: none; z-index: 2; }
 .au-day:hover::after { opacity: 1; transform: translateX(-50%) scale(1); }
 .au-day:nth-child(-n+4)::after { left: 0; transform: none; }
 .au-day:nth-last-child(-n+4)::after { left: auto; right: 0; transform: none; }
-.au-axis { display: flex; justify-content: space-between; margin-top: 7px; font: 400 10.5px var(--ov-mono); color: #6c70a0; }
+.au-axis { display: flex; justify-content: space-between; margin-top: 7px; font: 400 10.5px var(--ov-mono); color: #777777; }
 
 /* which areas the last 30 days went to: each row is a bar sized by its share */
 .au-split { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .08); }
-.au-split a { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; overflow: hidden; isolation: isolate; color: #d6d8f5 !important; font-size: 12px; transition: background-color .3s ease, transform .3s var(--lc-spring); }
+.au-split a { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; overflow: hidden; isolation: isolate; color: #e0e0e0 !important; font-size: 12px; transition: background-color .3s ease, transform .3s var(--lc-spring); }
 .au-split a { background: rgba(255, 255, 255, .025); }
 .au-split a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .07); z-index: -1; }
-.au-split a::before { content: ""; position: absolute; left: 10px; bottom: 4px; height: 2px; width: calc((100% - 20px) * var(--w) / 100); max-width: calc(100% - 20px); border-radius: 2px; background: var(--lc-lime); box-shadow: 0 0 8px rgba(205, 251, 94, .6); z-index: 0; }
+.au-split a::before { content: ""; position: absolute; left: 10px; bottom: 4px; height: 2px; width: calc((100% - 20px) * var(--w) / 100); max-width: calc(100% - 20px); border-radius: 2px; background: var(--lc-lime); box-shadow: 0 0 8px rgba(255,204,0,.6); z-index: 0; }
 .au-split a:hover { background: rgba(255, 255, 255, .05); transform: translateX(3px); }
 .au-split span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .au-split svg { width: 14px; height: 14px; flex: none; color: var(--lc-lime); }
 .au-split b { font: 500 12.5px var(--ov-mono); color: #fff; }
-.au-quiet { grid-column: 1 / -1; font: 500 11px var(--ov-mono); letter-spacing: .08em; text-transform: uppercase; color: #6c70a0; }
+.au-quiet { grid-column: 1 / -1; font: 500 11px var(--ov-mono); letter-spacing: .08em; text-transform: uppercase; color: #777777; }
 
 /* header, area switch and tools */
 .au-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 22px; border-bottom: 1px solid var(--ov-line-soft); }

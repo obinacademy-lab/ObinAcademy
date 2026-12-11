@@ -3,9 +3,9 @@
    Everything is scoped to .ho so the site's own .btn, heading and list rules can't restyle it. */
 
 .ho {
-  --ho-blue: var(--brand-800, #0b00ff);
-  --ho-navy: var(--brand-950, #06007a);
-  --ho-lime: var(--lime, #cdfb5e);
+  --ho-blue: var(--brand-800, #ffcc00);
+  --ho-navy: var(--brand-950, #111111);
+  --ho-lime: var(--lime, #ffcc00);
   --ho-ink: #0a0a14;
   --ho-ivory: #f1f3fa;
   --ho-mute: #5d5b70;
@@ -39,8 +39,8 @@
 .ho-btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.38) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s var(--ho-ease); pointer-events: none; }
 .ho-btn:hover::after { transform: translateX(120%); }
 .ho-btn:focus-visible { outline: 3px solid var(--ho-lime); outline-offset: 3px; }
-.ho-btn.blue { background: var(--ho-blue); color: #fff; box-shadow: 0 16px 36px -14px rgba(11,0,255,.6); }
-.ho-btn.lime { background: var(--ho-lime); color: var(--ho-ink); box-shadow: 0 16px 36px -14px rgba(205,251,94,.55); }
+.ho-btn.blue { background: var(--ho-blue); color: #fff; box-shadow: 0 16px 36px -14px rgba(255,204,0,.6); }
+.ho-btn.lime { background: var(--ho-lime); color: var(--ho-ink); box-shadow: 0 16px 36px -14px rgba(255,204,0,.55); }
 .ho-btn.ink { background: var(--ho-ink); color: #fff; }
 .ho-btn.line { background: transparent; color: var(--ho-ink); border: 1.5px solid var(--ho-ink); }
 .ho-btn.sm { padding: 11px 18px; font-size: 13.5px; border-radius: 11px; }
@@ -101,7 +101,7 @@
 .ho-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 1000px; margin: 44px auto 0; padding: 0 28px; }
 .ho-vs > div { border-radius: 22px; padding: 30px; }
 .ho-vs .old { background: #e4e8f5; color: #55545f; }
-.ho-vs .new { background: var(--ho-ink); color: #fff; box-shadow: 0 40px 70px -40px rgba(11,0,255,.6); }
+.ho-vs .new { background: var(--ho-ink); color: #fff; box-shadow: 0 40px 70px -40px rgba(255,204,0,.6); }
 .ho-vs h3 { font: 500 26px var(--ho-serif); margin-bottom: 18px; }
 .ho-vs .new h3 i { color: var(--ho-lime); }
 .ho-vs ul { list-style: none; padding: 0; display: grid; gap: 13px; font-size: 15px; line-height: 1.45; }

@@ -9,7 +9,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const DAY = 86400000;
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const C = { brand: '#2b22ff', kept: '#6aa81e', muted: '#8b8fa9', warn: '#b45f06', panel: '#ffffff' };
+  const C = { brand: '#ffcc00', kept: '#6aa81e', muted: '#8b8fa9', warn: '#b45f06', panel: '#ffffff' };
   let uid = 0;
 
   const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };

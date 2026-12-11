@@ -44,7 +44,7 @@ const SALE_DURATION_OPTIONS = [
  */
 const DASHBOARD_THEMES = [
     'light'  => ['label' => 'Light',  'swatch' => '#e8e8f0'],
-    'blue'   => ['label' => 'Blue',   'swatch' => '#0b00ff'],
+    'blue'   => ['label' => 'Blue',   'swatch' => '#ffcc00'],
     'purple' => ['label' => 'Purple', 'swatch' => '#8b5cf6'],
     'gold'   => ['label' => 'Gold',   'swatch' => '#f5b301'],
     'red'    => ['label' => 'Red',    'swatch' => '#dc2626'],
@@ -752,9 +752,9 @@ function campus_email_html(string $heading, string $bodyHtml, string $cta, strin
     $h = e($heading); $c = e($cta); $u = e($url);
     return <<<HTML
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; color: #0e1124; line-height: 1.55;">
-          <h2 style="color: #0a0f2c; font-family: Georgia, serif; font-weight: 500;">{$h}</h2>
+          <h2 style="color: #111111; font-family: Georgia, serif; font-weight: 500;">{$h}</h2>
           <p>{$bodyHtml}</p>
-          <p style="margin-top: 22px;"><a href="{$u}" style="display: inline-block; background: #0a0f2c; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600;">{$c}</a></p>
+          <p style="margin-top: 22px;"><a href="{$u}" style="display: inline-block; background: #111111; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600;">{$c}</a></p>
           <p style="color: #6c7086; font-size: 12px; margin-top: 26px;">Obin Academy</p>
         </div>
         HTML;

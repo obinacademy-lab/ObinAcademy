@@ -1,30 +1,30 @@
 /* Admin Payments (dashboard/admin/payments.php), the payments desk. Builds on the console styles in
    admin-campuses.css; this file adds the 14-day bars and the aligned payment rows. */
 
-.px .lc-stats b.lime { color: var(--lc-lime); text-shadow: 0 0 16px rgba(205, 251, 94, .4); }
+.px .lc-stats b.lime { color: var(--lc-lime); text-shadow: 0 0 16px rgba(255,204,0,.4); }
 .px-big { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
-.px-big small { font: 500 16px var(--ov-mono); color: #6c70a0; }
-.px-big b { font: 600 clamp(44px, 4.6vw, 68px)/.95 var(--ov-mono); letter-spacing: -.06em; color: var(--lc-lime); text-shadow: 0 0 30px rgba(205, 251, 94, .35); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.px-big small { font: 500 16px var(--ov-mono); color: #777777; }
+.px-big b { font: 600 clamp(44px, 4.6vw, 68px)/.95 var(--ov-mono); letter-spacing: -.06em; color: var(--lc-lime); text-shadow: 0 0 30px rgba(255,204,0,.35); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* last 14 days: went through (lime) stacked on failed (red) */
-.px-legend { display: inline-flex; align-items: center; gap: 8px; font: 400 11px var(--ov-mono); color: #8b8fc0; }
+.px-legend { display: inline-flex; align-items: center; gap: 8px; font: 400 11px var(--ov-mono); color: #9a9a9a; }
 .px-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 .px-legend i.ok { background: var(--lc-lime); }
 .px-legend i.no { background: #ff5a5a; margin-left: 6px; }
 .px-bars { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; align-items: end; height: 180px; margin-top: 16px; }
 .px-day { height: 100%; display: flex; flex-direction: column-reverse; justify-content: flex-start; gap: 2px; position: relative; cursor: default; }
 .px-day i { display: block; width: 100%; border-radius: 3px; transform-origin: bottom; }
-.px-day i.ok { background: linear-gradient(180deg, var(--lc-lime), rgba(205, 251, 94, .3)); }
+.px-day i.ok { background: linear-gradient(180deg, var(--lc-lime), rgba(255,204,0,.3)); }
 .px-day i.ok.zero { background: rgba(255, 255, 255, .08); }
 .px-day i.no { background: linear-gradient(180deg, #ff6b6b, rgba(255, 90, 90, .35)); }
-.px-day.now i.ok:not(.zero) { box-shadow: 0 0 16px rgba(205, 251, 94, .8); }
+.px-day.now i.ok:not(.zero) { box-shadow: 0 0 16px rgba(255,204,0,.8); }
 .px-day:hover i { filter: brightness(1.3); }
 .px-day::after { content: attr(data-t); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%) scale(.8); opacity: 0; white-space: nowrap; font: 500 10.5px var(--ov-mono); background: #fff; color: var(--lc-void); padding: 4px 7px; border-radius: 6px; transition: opacity .2s ease, transform .25s var(--lc-spring); pointer-events: none; z-index: 2; }
 .px-day:hover::after { opacity: 1; transform: translateX(-50%) scale(1); }
 .px-day:first-child::after { left: 0; transform: none; }
 .px-day:last-child::after { left: auto; right: 0; transform: none; }
-.px-quiet { margin: -110px 0 92px; text-align: center; font: 500 11px var(--ov-mono); letter-spacing: .1em; text-transform: uppercase; color: #6c70a0; }
-.px-days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; margin-top: 6px; font: 400 10px var(--ov-mono); color: #6c70a0; text-align: center; }
+.px-quiet { margin: -110px 0 92px; text-align: center; font: 500 11px var(--ov-mono); letter-spacing: .1em; text-transform: uppercase; color: #777777; }
+.px-days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; margin-top: 6px; font: 400 10px var(--ov-mono); color: #777777; text-align: center; }
 
 /* header, status switch and tools */
 .px-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 22px; border-bottom: 1px solid var(--ov-line-soft); }

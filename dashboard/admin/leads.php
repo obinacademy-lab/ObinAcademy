@@ -60,10 +60,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $statusLabels = ['NEW' => 'New', 'CONTACTED' => 'Contacted', 'INTERESTED' => 'Interested', 'ENROLLED' => 'Joined', 'CREATOR' => 'Wants to teach', 'LOST' => 'Lost'];
-$statusTint = ['NEW' => '#2b22ff', 'CONTACTED' => '#8b5cf6', 'INTERESTED' => '#e39a0b', 'ENROLLED' => '#12855a', 'CREATOR' => '#be185d', 'LOST' => '#94a3b8'];
+$statusTint = ['NEW' => '#ffcc00', 'CONTACTED' => '#8b5cf6', 'INTERESTED' => '#e39a0b', 'ENROLLED' => '#12855a', 'CREATOR' => '#be185d', 'LOST' => '#94a3b8'];
 $sourceLabels = ['direct' => 'Direct or shared link', 'social' => 'Social media', 'google' => 'Google and search', 'other' => 'Other websites'];
 $sourceShort = ['direct' => 'Direct', 'social' => 'Social', 'google' => 'Google', 'other' => 'Other'];
-$sourceTint = ['direct' => '#2b22ff', 'social' => '#6aa81e', 'google' => '#e39a0b', 'other' => '#b9bbd0'];
+$sourceTint = ['direct' => '#ffcc00', 'social' => '#6aa81e', 'google' => '#e39a0b', 'other' => '#b9bbd0'];
 
 // -------------------- the list (always shown; a lead's panel opens over it) --------------------
 $filters = [
