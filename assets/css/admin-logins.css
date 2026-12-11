@@ -100,7 +100,7 @@
 .gx-fr.admin { background: linear-gradient(90deg, var(--gx-red-tint), transparent 45%); }
 .gx-fr.admin::before { background: var(--gx-red); transform: scaleY(1); }
 .gx-tm { font: 500 13px var(--ov-mono); color: var(--ov-ink); }
-.gx-tm small { display: block; font-family: "Geist", ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 400; color: var(--ov-ink-3); white-space: nowrap; }
+.gx-tm small { display: block; font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 400; color: var(--ov-ink-3); white-space: nowrap; }
 .gx-fresh { display: inline-flex; align-items: center; gap: 5px; font: 600 10px var(--ov-mono); color: var(--ov-good); letter-spacing: .06em; text-transform: uppercase; }
 .gx-fresh i { width: 6px; height: 6px; border-radius: 50%; background: var(--ov-good); }
 .gx-who { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; min-width: 0; }

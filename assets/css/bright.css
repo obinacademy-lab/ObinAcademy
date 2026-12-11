@@ -3,7 +3,7 @@
    and every Bright page follows. The header, footer and dashboard tabs live in platform.css. */
 
 .br {
-  --sans: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; --serif: 'Newsreader', Georgia, serif; --ease: cubic-bezier(.16, 1, .3, 1);
+  --sans: 'Plus Jakarta Sans', system-ui, sans-serif; --mono: 'DM Mono', ui-monospace, monospace; --serif: 'Newsreader', Georgia, serif; --ease: cubic-bezier(.16, 1, .3, 1);
   --bg: #fff; --surf: #fff; --ink: #111111; --mute: #4b5f56; --line: #dcebe4; --line2: #c9ddd3;
   --link: #111111; --brand: #10b981; --brand-ink: #111111; --acc: #10b981; --acc-ink: #111111;
   --head: var(--sans); --hw: 700; --hls: -.04em; --r: 10px; --rl: 20px;

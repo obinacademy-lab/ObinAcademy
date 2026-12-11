@@ -1,6 +1,6 @@
 /* Bright for the dashboards: the learner and admin "desk" pages keep their layout and behaviour; the look moves to
    Obin blue and white with Geist headings. Loaded after each page's own CSS (includes/dashboard_header.php). */
-.pl-dash .ovd { --dk-ground: #f6fdf9; --dk-serif: "Geist", system-ui, sans-serif; --dk-deep: #06241b; --dk-deep-2: #0b3a2c; --dk-ink: #111111; --dk-muted: #4b5f56; --dk-line: #dcebe4; --dk-brand: #10b981; }
+.pl-dash .ovd { --dk-ground: #f6fdf9; --dk-serif: "Plus Jakarta Sans", system-ui, sans-serif; --dk-deep: #06241b; --dk-deep-2: #0b3a2c; --dk-ink: #111111; --dk-muted: #4b5f56; --dk-line: #dcebe4; --dk-brand: #10b981; }
 .pl-dash .ovd h1, .pl-dash .ovd h2, .pl-dash .ovd h3 { font-weight: 700; letter-spacing: -.035em; }
 .pl-dash .ovd h1 em, .pl-dash .ovd h2 em, .pl-dash .ovd h3 em { font-style: italic; }
 .pl-dash .dk-hero { background: linear-gradient(135deg, #111111 0%, #1c1c1c 60%, #3d3200 100%); border-radius: 20px; }

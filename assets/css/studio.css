@@ -1,5 +1,5 @@
 /* Creator Studio (dashboard/creator/index.php): dark welcome band, KPI row, course cards left, setup + shortcuts right. */
-.sd{--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ink:#0f1f19;--mute:#4b5f56;--line:#dcebe4;--soft:#f4faf7;--y:#10b981;display:grid;gap:22px;color:var(--ink)}
+.sd{--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,monospace;--ink:#0f1f19;--mute:#4b5f56;--line:#dcebe4;--soft:#f4faf7;--y:#10b981;display:grid;gap:22px;color:var(--ink)}
 .sd a,.sd a:hover{text-decoration:none}
 .sd svg{width:1em;height:1em}
 

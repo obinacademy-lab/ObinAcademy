@@ -22,7 +22,7 @@
   --ov-good: #12855a; --ov-good-tint: #e5f6ee;
   --ov-warn: #b45f06; --ov-warn-tint: #fdf1e2;
   --ov-bad: #c42828; --ov-bad-tint: #fdeaea;
-  --ov-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ov-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ov-ease: cubic-bezier(.2, .8, .2, 1);
   --ov-ease-out: cubic-bezier(.16, 1, .3, 1);
   max-width: 1440px; margin: 0 auto;

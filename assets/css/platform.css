@@ -5,7 +5,7 @@
 .pl {
   --pl-bg: #fff; --pl-surf: #fff; --pl-ink: #111111; --pl-mute: #4b5f56; --pl-line: #dcebe4; --pl-line2: #c9ddd3; --pl-alt: #f6fdf9;
   --pl-blue: #10b981; --pl-navy: #06241b; --pl-lime: #10b981; --pl-night: #06241b;
-  --pl-mono: 'Geist Mono', ui-monospace, monospace;
+  --pl-mono: 'DM Mono', ui-monospace, monospace;
   --pl-ease: cubic-bezier(.16, 1, .3, 1);
   background: var(--pl-bg);
 }

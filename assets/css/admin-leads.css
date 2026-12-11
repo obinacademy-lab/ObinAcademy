@@ -152,7 +152,7 @@
 .lx-locked { overflow: hidden; }
 .lx-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(7, 8, 31, .45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .lx-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 91; width: min(580px, 100%); background: var(--ov-panel, #fff); display: flex; flex-direction: column; box-shadow: -30px 0 80px -30px rgba(7, 8, 31, .6); color: #0c0e24;
-  --ov-panel: #ffffff; --ov-panel-2: #f8f9fc; --ov-line: #e7e8f0; --ov-line-soft: #eff0f5; --ov-ink: #0c0e24; --ov-ink-2: #555555; --ov-ink-3: #8b8fa9; --ov-brand: #10b981; --ov-brand-tint: #eeedff; --ov-mono: "Geist Mono", ui-monospace, monospace; --lx-void: #07081f; --lx-lime: #10b981; --lx-spring: cubic-bezier(.2, 1.5, .35, 1); }
+  --ov-panel: #ffffff; --ov-panel-2: #f8f9fc; --ov-line: #e7e8f0; --ov-line-soft: #eff0f5; --ov-ink: #0c0e24; --ov-ink-2: #555555; --ov-ink-3: #8b8fa9; --ov-brand: #10b981; --ov-brand-tint: #eeedff; --ov-mono: "DM Mono", ui-monospace, monospace; --lx-void: #07081f; --lx-lime: #10b981; --lx-spring: cubic-bezier(.2, 1.5, .35, 1); }
 .lx-drawer.closing { transform: translateX(105%); transition: transform .45s cubic-bezier(.7, 0, .84, 0); }
 .lx-d-top { background: var(--lx-void); color: #fff; padding: 22px 26px 18px; position: relative; overflow: hidden; flex: none; }
 .lx-d-top::after { content: ""; position: absolute; right: -80px; top: -120px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(16,185,129,.22), transparent 70%); pointer-events: none; }

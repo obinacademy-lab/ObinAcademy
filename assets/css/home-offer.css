@@ -11,8 +11,8 @@
   --ho-mute: #5d5b70;
   --ho-line: #e1e5f3;
   --ho-serif: 'Newsreader', Georgia, serif;
-  --ho-sans: var(--font-sans, 'Geist', system-ui, sans-serif);
-  --ho-mono: 'Geist Mono', ui-monospace, monospace;
+  --ho-sans: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  --ho-mono: 'DM Mono', ui-monospace, monospace;
   --ho-ease: cubic-bezier(.16, 1, .3, 1);
   --ho-spring: cubic-bezier(.34, 1.56, .64, 1);
   background: var(--ho-ivory);

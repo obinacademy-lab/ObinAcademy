@@ -1,6 +1,6 @@
 /* Log in, sign up and password pages ("Bright"): a split screen. A photo and one line of encouragement on the left, the form on
    white on the right. Loaded after style.css so these rules replace the old night-photo glass card. Markup: includes/auth_header.php. */
-body.auth-body.ab { background: #fff; color: #111111; font-family: 'Geist', var(--font-sans); overflow-x: hidden; }
+body.auth-body.ab { background: #fff; color: #111111; font-family: 'Plus Jakarta Sans', var(--font-sans); overflow-x: hidden; }
 .ab-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); place-items: stretch; padding: 0; min-height: 100vh; min-height: 100dvh; }
 
 /* the photo side */
@@ -8,17 +8,17 @@ body.auth-body.ab { background: #fff; color: #111111; font-family: 'Geist', var(
 .ab-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .ab-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,0,60,.94) 0%, rgba(6,0,60,.7) 32%, rgba(6,0,60,.12) 62%, rgba(6,0,60,.42) 100%); }
 .ab-photo > * { position: relative; z-index: 2; }
-.ab-logo { display: inline-flex; align-items: center; gap: 11px; font: 800 18px/1 'Geist', sans-serif; letter-spacing: -.02em; color: #fff; text-decoration: none; }
+.ab-logo { display: inline-flex; align-items: center; gap: 11px; font: 800 18px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.02em; color: #fff; text-decoration: none; }
 .ab-logo span { width: 32px; height: 32px; border-radius: 9px; background: #06241b; color: #10b981; display: grid; place-items: center; }
 .ab-logo svg { width: 18px; height: 18px; }
-.ab-quote p { font: 700 clamp(26px, 2.8vw, 38px)/1.12 'Geist', sans-serif; letter-spacing: -.035em; max-width: 14em; margin: 0; text-wrap: balance; }
-.ab-quote small { display: block; margin-top: 16px; font: 500 12px 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.ab-quote p { font: 700 clamp(26px, 2.8vw, 38px)/1.12 'Plus Jakarta Sans', sans-serif; letter-spacing: -.035em; max-width: 14em; margin: 0; text-wrap: balance; }
+.ab-quote small { display: block; margin-top: 16px; font: 500 12px 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
 
 /* the form side */
 .ab-shell .auth-card { max-width: 440px; width: 100%; margin: auto; padding: 56px 28px 40px; background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; align-self: center; }
 .ab-shell .auth-card::before { display: none; }
 .ab-shell .auth-brand { display: none; }
-.ab-shell .auth-card h1.auth-headline { margin: 0; text-align: left; font: 700 clamp(30px, 3.2vw, 40px)/1.06 'Geist', sans-serif; letter-spacing: -.04em; color: #111111; }
+.ab-shell .auth-card h1.auth-headline { margin: 0; text-align: left; font: 700 clamp(30px, 3.2vw, 40px)/1.06 'Plus Jakarta Sans', sans-serif; letter-spacing: -.04em; color: #111111; }
 .ab-shell .auth-card h1.auth-headline em { font-family: inherit; font-style: italic; font-weight: 700; color: #111111; }
 .ab-shell .auth-card .auth-sub { margin: 12px 0 0; max-width: none; text-align: left; font-size: 15.5px; line-height: 1.55; color: #4b5f56; }
 .ab-shell .auth-card form { margin-top: 28px; gap: 16px; }

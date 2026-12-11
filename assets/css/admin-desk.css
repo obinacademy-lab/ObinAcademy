@@ -8,7 +8,7 @@
   --dk-blue: #10b981; --dk-brand: #34d399; --dk-ground: #f3f4f8; --dk-card: #ffffff; --dk-ink: #0b0e24; --dk-ink-2: #4a4a4a; --dk-muted: #80849b; --dk-line: #e6e7ef;
   --dk-deep: #06241b; --dk-deep-2: #151515; --dk-on: #f5f6fb; --dk-on-2: rgba(245,246,251,.72); --dk-on-3: rgba(245,246,251,.48);
   --dk-lime: #10b981; --dk-lime-ink: #0a0d1c; --dk-red: #ff5a5f; --dk-amber: #ffb547;
-  --dk-serif: "Newsreader", Georgia, serif; --dk-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --dk-serif: "Newsreader", Georgia, serif; --dk-mono: "DM Mono", ui-monospace, Menlo, monospace;
   --dk-ease: cubic-bezier(.22, 1, .36, 1);
   max-width: 1400px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr; gap: 26px; align-items: start;
 }
