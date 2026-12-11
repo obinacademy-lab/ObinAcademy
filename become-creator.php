@@ -62,33 +62,9 @@ $stats = get_platform_stats();
 
 $fee = (int) round(PLATFORM_FEE_RATE * 100);
 $keep = 100 - $fee;
-$minWithdraw = number_format((int) MIN_WITHDRAWAL_UGX);
-
-$facts = [
-    [$keep . '%', 'of every sale is yours'],
-    [$fee . '%', 'is our only fee. Nothing else.'],
-    ['MTN + Airtel', 'Mobile Money, no card needed'],
-    ['UGX ' . $minWithdraw, 'minimum to withdraw your earnings'],
-];
-
-$benefits = [
-    ['home', 'Your own school page', 'A page with your name, banner and logo, a link you can share anywhere, and learners who can follow you.'],
-    ['wallet', 'Keep ' . $keep . '% of every sale', 'Obin Academy takes ' . $fee . '%. The rest is yours, on every course, every time.'],
-    ['video', 'Video, PDFs and certificates', 'Upload video lessons and PDFs, bundle courses together, and certificates are issued to learners automatically.'],
-    ['chart', 'Set your price, track your sales', 'You decide what your knowledge is worth, and follow enrolments and earnings from your Studio.'],
-    ['phone', 'Paid on Mobile Money', 'Learners pay with MTN or Airtel Money. You withdraw to your own Mobile Money number from UGX ' . $minWithdraw . '.'],
-    ['globe', 'Reach learners anywhere', 'Your school is listed in the marketplace, so people looking for new skills can find you.'],
-];
-
-$steps = [
-    ['Apply to open your school', 'Tell us what you teach and share a public profile so we can verify you.'],
-    ['Build your first course', 'Add modules, upload video or PDF lessons and choose your price from the Creator Studio.'],
-    ['Publish to your school', 'Our team reviews your course, then it goes live on your school page for every learner to find.'],
-    ['Earn from every sale', 'Keep ' . $keep . '% of every sale and withdraw it to your Mobile Money.'],
-];
 
 $next = [
-    ['Apply', 'Fill in the short form with what you want to teach and a link to a public profile.'],
+    ['Apply', 'Tell us what you want to teach and share a link to a public profile.'],
     ['We review', 'Our team checks your application and emails you once it is decided.'],
     ['Open your school', 'Once approved, your Studio unlocks and you can add your first course.'],
 ];
@@ -100,99 +76,32 @@ $exampleGross = $exampleCoursePrice * $exampleSalesCount;
 $examplePlatformFee = $exampleGross * PLATFORM_FEE_RATE;
 $exampleCreatorKeep = $exampleGross - $examplePlatformFee;
 
-$img = fn (string $f) => e(versioned_asset('assets/img/about/' . $f));
-
 $pageTitle = 'Create Your School — Obin Academy';
-$pageDescription = 'Turn your knowledge into income. Create your own school on Obin Academy, publish courses, set your prices and keep ' . $keep . '% of every sale.';
+$pageDescription = 'Apply to open your own school on Obin Academy. It takes a couple of minutes, and we review every application.';
 $pageCss = ['assets/css/about-page.css', 'assets/css/become-creator.css'];
 require __DIR__ . '/includes/header.php';
 br_sprite();
 ?>
 <div class="br au">
 
-  <!-- hero -->
-  <section class="au-hero">
-    <div class="b-w au-hero-in">
+  <!-- application first -->
+  <section class="au-hero bc-top" id="apply">
+    <div class="b-w au-hero-in bc-apply">
       <div class="au-hero-copy">
         <span class="au-eb">Create your own school</span>
-        <h1>Turn what you know into <em>income.</em></h1>
-        <p class="au-lead">Open your school on Obin Academy, publish video and PDF courses, set your own prices and keep <?= (int) $keep ?>% of every sale, paid to your Mobile Money.</p>
-        <div class="au-acts">
-          <a class="b-btn p lg" href="#apply">Apply now <?= br_ic('arrow') ?></a>
-          <a class="b-btn o lg" href="#how-it-works">See how it works</a>
-        </div>
+        <h1>Apply to open <em>your school.</em></h1>
+        <p class="au-lead">It takes a couple of minutes. We review every application so learners can trust the schools they find here.</p>
+        <ol class="au-list">
+          <?php foreach ($next as $i => [$t, $d]): ?>
+            <li><small>0<?= $i + 1 ?></small><div><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div></li>
+          <?php endforeach; ?>
+        </ol>
         <?php if ($paidToCreators > 0): ?>
           <p class="bc-paid"><?= br_ic('check') ?> <span data-count-up data-count-value="<?= (int) round($paidToCreators) ?>" data-count-prefix="UGX " data-count-compact data-count-suffix="">UGX 0</span> already paid out to creators</p>
         <?php endif; ?>
       </div>
-      <div class="au-hero-photo"><img src="<?= $img('teacher-hijab.jpg') ?>" alt="A teacher explaining a lesson at a board" width="1000" height="1500" fetchpriority="high"></div>
-    </div>
-  </section>
-
-  <!-- facts -->
-  <section class="au-facts"><div class="b-w">
-    <?php foreach ($facts as [$big, $small]): ?><div><b><?= e($big) ?></b><span><?= e($small) ?></span></div><?php endforeach; ?>
-  </div></section>
-
-  <!-- what you get -->
-  <section class="au-sec"><div class="b-w">
-    <div class="au-head">
-      <div><span class="au-eb">What you get</span><h2>Everything you need to run <em>your own school.</em></h2></div>
-      <p class="au-lead">From your first upload to your first withdrawal, Obin Academy gives you the tools to build a real teaching business.</p>
-    </div>
-    <div class="au-cards">
-      <?php foreach ($benefits as $i => [$ic, $t, $d]): ?>
-        <article><div class="au-card-top"><i><?= br_ic($ic) ?></i><small>0<?= $i + 1 ?></small></div><h3><?= e($t) ?></h3><p><?= e($d) ?></p></article>
-      <?php endforeach; ?>
-    </div>
-  </div></section>
-
-  <!-- how it works + earnings -->
-  <section class="au-sec au-soft" id="how-it-works"><div class="b-w au-split au-split-top">
-    <div class="au-text">
-      <span class="au-eb">Simple by design</span>
-      <h2>How it works, and <em>what you'll earn.</em></h2>
-      <ol class="au-list">
-        <?php foreach ($steps as $i => [$t, $d]): ?>
-          <li><small>0<?= $i + 1 ?></small><div><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div></li>
-        <?php endforeach; ?>
-      </ol>
-    </div>
-    <aside class="bc-earn">
-      <span class="au-eb">Your earnings</span>
-      <h3>See the <?= (int) $keep ?>/<?= (int) $fee ?> split in practice</h3>
-      <p>Say you price a course at <?= e(format_money($exampleCoursePrice)) ?> and <?= (int) $exampleSalesCount ?> learners buy it this month.</p>
-      <dl>
-        <div><dt>Gross sales (<?= (int) $exampleSalesCount ?> &times; <?= e(format_money($exampleCoursePrice)) ?>)</dt><dd><?= e(format_money($exampleGross)) ?></dd></div>
-        <div><dt>Obin Academy fee (<?= (int) $fee ?>%)</dt><dd>&minus; <?= e(format_money($examplePlatformFee)) ?></dd></div>
-        <div class="total"><dt>You keep</dt><dd><?= e(format_money($exampleCreatorKeep)) ?></dd></div>
-      </dl>
-      <small>An illustration, not a promise of sales. You withdraw your earnings to MTN or Airtel Mobile Money.</small>
-    </aside>
-  </div></section>
-
-  <!-- photo band -->
-  <section class="au-band" style="--au-bg:url('<?= $img('finance-creator.jpg') ?>')">
-    <div class="b-w">
-      <p>Your knowledge has value. Start earning from it.</p>
-      <a class="b-btn p lg" href="#apply">Apply now <?= br_ic('arrow') ?></a>
-    </div>
-  </section>
-
-  <!-- apply -->
-  <section class="au-sec" id="apply"><div class="b-w au-split au-split-top bc-apply">
-    <div class="au-text">
-      <span class="au-eb">Start your application</span>
-      <h2>Apply to create <em>your school.</em></h2>
-      <p class="au-lead">It takes a couple of minutes. We review every application so learners can trust the schools they find here.</p>
-      <ol class="au-list">
-        <?php foreach ($next as $i => [$t, $d]): ?>
-          <li><small>0<?= $i + 1 ?></small><div><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div></li>
-        <?php endforeach; ?>
-      </ol>
-    </div>
-    <div class="bc-form">
-      <?= '' ?>
+      <div class="bc-form">
+        <?= '' ?>
 <?php if ($user && in_array($user['role'], ['CREATOR', 'ADMIN'], true)): ?>
       <div class="card card-pad au-card" style="text-align:center;">
         <p>You already have creator access.</p>
@@ -224,7 +133,26 @@ br_sprite();
         </form>
       <?php endif; ?>
     <?php endif; ?>
+      </div>
     </div>
+  </section>
+
+  <!-- the one thing About does not show: a worked example -->
+  <section class="au-sec au-soft" id="earnings"><div class="b-w bc-earn-wide">
+    <div class="au-text">
+      <span class="au-eb">Your earnings</span>
+      <h2>See what you'd <em>take home.</em></h2>
+      <p class="au-lead">Say you price a course at <?= e(format_money($exampleCoursePrice)) ?> and <?= (int) $exampleSalesCount ?> learners buy it this month.</p>
+    </div>
+    <aside class="bc-earn">
+      <dl>
+        <div><dt>Gross sales (<?= (int) $exampleSalesCount ?> &times; <?= e(format_money($exampleCoursePrice)) ?>)</dt><dd><?= e(format_money($exampleGross)) ?></dd></div>
+        <div><dt>Obin Academy fee (<?= (int) $fee ?>%)</dt><dd>&minus; <?= e(format_money($examplePlatformFee)) ?></dd></div>
+        <div class="total"><dt>You keep (<?= (int) $keep ?>%)</dt><dd><?= e(format_money($exampleCreatorKeep)) ?></dd></div>
+      </dl>
+      <small>An illustration, not a promise of sales.</small>
+    </aside>
   </div></section>
+
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
