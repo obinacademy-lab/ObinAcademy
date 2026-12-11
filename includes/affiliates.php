@@ -14,6 +14,9 @@
  * build up, the affiliate requests everything owed from their dashboard, the admin sends it to their
  * mobile money and records it on Admin, Affiliate Payouts, which settles the request.
  */
+
+// The cookie that remembers which referral link a visitor arrived through (read at checkout by resolve_affiliate_id_from_cookie()).
+const AFFILIATE_COOKIE = 'oa_aff';
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/user_notifications.php';
 
