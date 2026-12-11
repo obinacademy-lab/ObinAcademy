@@ -1,13 +1,13 @@
 /* Creator Studio (dashboard/creator/index.php): dark welcome band, KPI row, course cards left, setup + shortcuts right. */
-.sd{--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ink:#1c1810;--mute:#6a634f;--line:#ebe5d3;--soft:#faf7ee;--y:#ffcc00;display:grid;gap:22px;color:var(--ink)}
+.sd{--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ink:#0f1f19;--mute:#4b5f56;--line:#dcebe4;--soft:#f4faf7;--y:#10b981;display:grid;gap:22px;color:var(--ink)}
 .sd a,.sd a:hover{text-decoration:none}
 .sd svg{width:1em;height:1em}
 
-.sd-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;background:#14110b;border-radius:26px;overflow:hidden;color:#fff}
+.sd-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;background:#06241b;border-radius:26px;overflow:hidden;color:#fff}
 .sd-hero-main{padding:38px 40px;display:flex;flex-direction:column;gap:10px}
 .sd-eyebrow{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
 .sd-hero h1{margin:0;font:800 clamp(28px,3.4vw,40px)/1.08 var(--sans);letter-spacing:-.035em;color:#fff}
-.sd-hero-main p{margin:0;color:#c9c2ab;font:400 15.5px var(--sans)}
+.sd-hero-main p{margin:0;color:#b7cdc2;font:400 15.5px var(--sans)}
 .sd-hero-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .sd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font:700 14.5px var(--sans);border:1px solid transparent;cursor:pointer;transition:filter .2s,background .2s}
 .sd-btn svg{width:17px;height:17px}
@@ -19,8 +19,8 @@
 .sd-btn-d:hover{filter:brightness(1.3)}
 .sd-full{width:100%;margin-top:16px}
 
-.sd-hero-earn{padding:34px 36px;background:linear-gradient(160deg,rgba(255,204,0,.10),rgba(255,204,0,0) 60%);border-left:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:center;gap:6px}
-.sd-hero-earn small{font:500 13px var(--sans);color:#c9c2ab}
+.sd-hero-earn{padding:34px 36px;background:linear-gradient(160deg,rgba(16,185,129,.10),rgba(16,185,129,0) 60%);border-left:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.sd-hero-earn small{font:500 13px var(--sans);color:#b7cdc2}
 .sd-hero-earn b{font:800 clamp(28px,3vw,38px)/1.1 var(--sans);letter-spacing:-.03em;color:#fff}
 .sd-hero-earn svg{width:100%;height:68px;margin:10px 0 6px;display:block}
 .sd-hero-earn a{display:inline-flex;align-items:center;gap:6px;color:var(--y);font:600 13.5px var(--sans)}
@@ -28,7 +28,7 @@
 
 .sd-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .sd-kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
-.sd-kpi span{grid-row:span 2;width:46px;height:46px;border-radius:14px;background:#fff6d1;color:#7a5600;display:grid;place-items:center}
+.sd-kpi span{grid-row:span 2;width:46px;height:46px;border-radius:14px;background:#e3f7ee;color:#065f46;display:grid;place-items:center}
 .sd-kpi span svg{width:22px;height:22px}
 .sd-kpi b{font:800 28px/1 var(--sans);letter-spacing:-.03em}
 .sd-kpi small{font:500 13px var(--sans);color:var(--mute)}
@@ -39,52 +39,52 @@
 .sd-card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .sd-card-h h2{margin:0;font:800 19px var(--sans);letter-spacing:-.02em;color:var(--ink)}
 .sd-card-h small{font:500 12.5px var(--sans);color:var(--mute)}
-.sd-link{font:700 14px var(--sans);color:#8a5a00}
+.sd-link{font:700 14px var(--sans);color:#047857}
 .sd-link:hover{color:var(--ink)}
 
 .sd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .sd-course{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .sd-course:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(28,24,16,.09)}
-.sd-th{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#ffcc00,#14110b);overflow:hidden}
+.sd-th{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#10b981,#06241b);overflow:hidden}
 .sd-th img{width:100%;height:100%;object-fit:cover;display:block}
 .sd-th>span{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;color:#fff;font:700 16px/1.3 var(--sans)}
 .sd-pill{position:absolute;top:12px;left:12px;font:700 12px var(--sans);font-style:normal;padding:5px 12px;border-radius:999px;background:#fff;color:var(--ink)}
 .sd-pill.tone-good{background:#d9f5df;color:#14602a}
-.sd-pill.tone-warn{background:#fff0c2;color:#7a5600}
+.sd-pill.tone-warn{background:#fff0c2;color:#065f46}
 .sd-pill.tone-bad{background:#fde1de;color:#8a1f12}
-.sd-pill.tone-draft{background:#efece2;color:#5f5846}
+.sd-pill.tone-draft{background:#e6f1ec;color:#4b5f56}
 .sd-cbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .sd-cbody h3{margin:0;font:700 16.5px/1.3 var(--sans);letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .sd-cbody p{margin:0;font:400 13px var(--sans);color:var(--mute)}
 .sd-cfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .sd-cfoot b{font:800 16px var(--sans)}
 
-.sd-empty{text-align:center;padding:44px 20px;display:grid;justify-items:center;gap:8px;color:var(--mute);border:1.5px dashed #ddd6bf;border-radius:18px;background:var(--soft)}
-.sd-empty svg{width:34px;height:34px;color:#a66f00}
+.sd-empty{text-align:center;padding:44px 20px;display:grid;justify-items:center;gap:8px;color:var(--mute);border:1.5px dashed #c9ddd3;border-radius:18px;background:var(--soft)}
+.sd-empty svg{width:34px;height:34px;color:#047857}
 .sd-empty b{font:800 19px var(--sans);color:var(--ink)}
 .sd-empty p{margin:0 0 10px;max-width:380px;font:400 14.5px/1.55 var(--sans)}
 
 .sd-pct{font:800 22px var(--sans);color:var(--ink)}
-.sd-bar{height:8px;border-radius:999px;background:#f1ecdb;overflow:hidden}
+.sd-bar{height:8px;border-radius:999px;background:#e6f1ec;overflow:hidden}
 .sd-bar i{display:block;height:100%;background:var(--y);border-radius:999px}
 .sd-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px}
 .sd-steps a{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px;color:var(--ink);font:600 14.5px var(--sans)}
 .sd-steps a:hover{background:var(--soft)}
-.sd-tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #d9d2b8;display:grid;place-items:center;color:#14602a}
+.sd-tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #c9ddd3;display:grid;place-items:center;color:#14602a}
 .sd-tick svg{width:22px;height:22px}
 .sd-steps .is-done .sd-tick{border-color:transparent}
-.sd-steps .is-done a{color:var(--mute);text-decoration:line-through;text-decoration-color:#cfc8ad}
+.sd-steps .is-done a{color:var(--mute);text-decoration:line-through;text-decoration-color:#bcd3c8}
 
 .sd-short{display:grid;gap:2px;margin:-6px -8px -8px}
 .sd-short a{display:flex;align-items:center;gap:14px;padding:12px 8px;border-radius:14px;color:var(--ink)}
 .sd-short a:hover{background:var(--soft)}
-.sd-short a>span{flex:none;width:40px;height:40px;border-radius:12px;background:#fff6d1;color:#7a5600;display:grid;place-items:center}
+.sd-short a>span{flex:none;width:40px;height:40px;border-radius:12px;background:#e3f7ee;color:#065f46;display:grid;place-items:center}
 .sd-short a>span svg{width:19px;height:19px}
 .sd-short a>div{flex:1;min-width:0;display:grid;gap:1px}
 .sd-short b{font:700 14.5px var(--sans)}
 .sd-short small{font:400 12.5px var(--sans);color:var(--mute)}
 .sd-short em{font:700 11px var(--sans);font-style:normal;background:var(--y);color:#111;border-radius:999px;padding:2px 8px;margin-left:4px}
-.sd-short a>svg{flex:none;width:16px;height:16px;color:#b3aa8d}
+.sd-short a>svg{flex:none;width:16px;height:16px;color:#9fb5ab}
 
 @media(max-width:1100px){
   .sd-cols{grid-template-columns:1fr}

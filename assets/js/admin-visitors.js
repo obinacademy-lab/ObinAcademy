@@ -6,7 +6,7 @@
   const raw = document.getElementById('vx-data');
   const D = raw ? JSON.parse(raw.textContent) : { series: [], ring: [] };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const C = { brand: '#ffcc00', visits: '#6aa81e', panel: '#ffffff' };
+  const C = { brand: '#10b981', visits: '#6aa81e', panel: '#ffffff' };
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const fmt = n => Math.round(n).toLocaleString('en-US');
   const easeOut = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);

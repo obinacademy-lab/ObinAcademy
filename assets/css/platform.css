@@ -3,8 +3,8 @@
    page content that sits inside it. Tokens live on .pl (the <body> class). The page designs themselves are in bright.css. */
 
 .pl {
-  --pl-bg: #fff; --pl-surf: #fff; --pl-ink: #111111; --pl-mute: #5f5a4a; --pl-line: #ece8da; --pl-line2: #ddd6bd; --pl-alt: #fffbe8;
-  --pl-blue: #ffcc00; --pl-navy: #111111; --pl-lime: #ffcc00; --pl-night: #111111;
+  --pl-bg: #fff; --pl-surf: #fff; --pl-ink: #111111; --pl-mute: #4b5f56; --pl-line: #dcebe4; --pl-line2: #c9ddd3; --pl-alt: #f6fdf9;
+  --pl-blue: #10b981; --pl-navy: #06241b; --pl-lime: #10b981; --pl-night: #06241b;
   --pl-mono: 'Geist Mono', ui-monospace, monospace;
   --pl-ease: cubic-bezier(.16, 1, .3, 1);
   background: var(--pl-bg);
@@ -16,7 +16,7 @@
 .pl-hd.scrolled { box-shadow: 0 14px 30px -24px rgba(17,17,17,.35); }
 .pl-hd-in { display: flex; align-items: center; gap: 32px; height: 72px; }
 .pl-logo { display: inline-flex; align-items: center; gap: 11px; font: 800 18px/1 var(--font-sans); letter-spacing: -.02em; color: var(--pl-ink); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
-.pl-logo-mark { width: 32px; height: 32px; border-radius: 9px; background: #111111; color: #ffcc00; display: grid; place-items: center; flex: none; transition: transform .3s var(--pl-ease); }
+.pl-logo-mark { width: 32px; height: 32px; border-radius: 9px; background: #06241b; color: #10b981; display: grid; place-items: center; flex: none; transition: transform .3s var(--pl-ease); }
 .pl-logo:hover .pl-logo-mark { transform: rotate(-6deg) scale(1.06); }
 .pl-logo-mark svg { width: 18px; height: 18px; }
 .pl-nav { display: flex; gap: 2px; align-self: stretch; }
@@ -56,7 +56,7 @@
 .pl-mi-ic svg { width: 26px; height: 26px; }
 .pl-mi b { display: block; font: 600 15px/1.25 var(--font-sans); }
 .pl-mi small { font: 500 12.5px/1.4 var(--pl-mono); color: var(--pl-mute); }
-.pl-mp { border-radius: 20px; padding: 26px; background: linear-gradient(135deg, #ffcc00, #ffd633); color: #111111; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; min-height: 190px; }
+.pl-mp { border-radius: 20px; padding: 26px; background: linear-gradient(135deg, #10b981, #34d399); color: #111111; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; min-height: 190px; }
 .pl-mp small { font: 600 11px/1 var(--pl-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
 .pl-mp b { font: 700 22px/1.2 var(--font-sans); letter-spacing: -.02em; }
 
@@ -93,7 +93,7 @@
 .pl-grp:hover .pl-gm, .pl-grp:focus-within .pl-gm { opacity: 1; visibility: visible; transform: none; }
 .pl-gm a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; font: 600 14px/1.2 var(--font-sans); color: var(--pl-ink); text-decoration: none; transition: background .15s; }
 .pl-gm a:hover { background: var(--pl-alt); }
-.pl-gm a.on { background: #fff3bf; color: #111111; }
+.pl-gm a.on { background: #e3f7ee; color: #111111; }
 .pl-gm em, .pl-tabs-flat em { font: 700 11px/1 var(--pl-mono); font-style: normal; background: var(--pl-lime); color: #0a0a14; border-radius: 99px; padding: 3px 7px; }
 .pl-tabs-flat { display: flex; gap: 4px; align-items: center; }
 .pl-tabs-flat.multi { display: none; }
@@ -111,7 +111,7 @@
 /* A dark card that floats well below the page content, with a call to action on top, links in the middle, legal at the foot. */
 .pl-ft { background: #fff; color: #fff; margin-top: 0; padding: 112px 0 22px; }
 .pl-ft-card { background: var(--pl-night); border-radius: 36px; padding: 0 56px; overflow: hidden; position: relative; box-shadow: 0 50px 90px -60px rgba(17,17,17,.7); }
-.pl-ft-card:before { content: ""; position: absolute; right: -140px; top: -180px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,204,0,.55), rgba(255,204,0,0)); pointer-events: none; }
+.pl-ft-card:before { content: ""; position: absolute; right: -140px; top: -180px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(16,185,129,.55), rgba(16,185,129,0)); pointer-events: none; }
 .pl-ft-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding: 54px 0 46px; border-bottom: 1px solid rgba(255,255,255,.14); }
 .pl-ft-top h3 { font: 700 clamp(28px, 3.4vw, 44px)/1.05 var(--font-sans); letter-spacing: -.04em; margin: 0 0 10px; }
 .pl-ft-top p { margin: 0; font-size: 17px; opacity: .75; }
@@ -177,15 +177,15 @@
 
 @media(max-width:900px){.pl-tf-in{justify-content:center}}
 /* ---------- site footer (every public page) ---------- */
-.pl-fx{background:#111111;color:#fff;margin-top:clamp(72px,9vw,120px);border-top:4px solid #ffcc00}
+.pl-fx{background:#06241b;color:#fff;margin-top:clamp(72px,9vw,120px);border-top:4px solid #10b981}
 .pl-fx-in{max-width:1200px;margin:0 auto;padding:0 32px}
 .pl-fx-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;padding:64px 0 52px}
 .pl-fx .pl-logo{color:#fff}
 .pl-fx-brand p{margin:18px 0 22px;max-width:300px;font:400 15px/1.65 var(--font-sans,inherit);color:rgba(255,255,255,.66)}
-.pl-fx h4{margin:0 0 20px;font:600 12px/1 var(--pl-mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:#ffcc00}
+.pl-fx h4{margin:0 0 20px;font:600 12px/1 var(--pl-mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:#10b981}
 .pl-fx ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font:500 15px/1.3 var(--font-sans,inherit)}
 .pl-fx ul a{color:rgba(255,255,255,.82);text-decoration:none;transition:color .2s}
-.pl-fx ul a:hover{color:#ffcc00}
+.pl-fx ul a:hover{color:#10b981}
 .pl-fx-bar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:22px 0 30px;border-top:1px solid rgba(255,255,255,.12);font:500 13px/1.4 var(--font-sans,inherit);color:rgba(255,255,255,.55)}
 @media(max-width:900px){.pl-fx-grid{grid-template-columns:1fr 1fr;gap:40px 28px;padding:52px 0 40px}.pl-fx-brand{grid-column:1/-1}.pl-fx-in{padding:0 24px}}
 @media(max-width:520px){.pl-fx-bar{flex-direction:column;align-items:flex-start;gap:6px}}
@@ -197,7 +197,7 @@
 .pl-nav { align-self: center; margin: 0 auto; gap: 4px; }
 .pl-nav a { height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 600; transition: background .2s, color .2s; }
 .pl-nav a:hover { background: #f6f2e1; }
-.pl-nav a.on { background: #111111; color: #fff; opacity: 1; }
+.pl-nav a.on { background: #06241b; color: #fff; opacity: 1; }
 .pl-nav a.on::after { display: none; }
 .pl-act { margin-left: 0; }
 .pl-login { padding: 0 14px; height: 40px; display: inline-flex; align-items: center; border-radius: 999px; }
@@ -214,6 +214,6 @@
 }
 
 /* followers page: Message button */
-.followers-msg{margin-left:auto;flex:none;padding:8px 16px;border-radius:999px;background:#1c1810;color:#fff;font:600 13px var(--sans,system-ui);transition:filter .2s}
+.followers-msg{margin-left:auto;flex:none;padding:8px 16px;border-radius:999px;background:#0f1f19;color:#fff;font:600 13px var(--sans,system-ui);transition:filter .2s}
 .followers-msg:hover{filter:brightness(1.25)}
 @media(max-width:560px){.followers-msg{margin-left:64px;margin-top:6px}}

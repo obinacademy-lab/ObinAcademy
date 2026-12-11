@@ -112,7 +112,7 @@ function send_payment_reminder_email(array $target, float $amount, array $opts =
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; line-height: 1.55; color: #16181a;">
           <h2 style="color: #111111;">Hi {$first}, your payment didn't go through</h2>
           <p>You started joining the <strong>{$title}</strong> ({$amountLabel}), but the mobile money payment wasn't completed. This usually means the prompt timed out, the PIN was wrong, or there wasn't enough balance at that moment. Nothing was charged.</p>
-          <p style="margin-top: 20px;"><a href="{$url}" style="display: inline-block; background: #111111; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600;">Try again</a></p>
+          <p style="margin-top: 20px;"><a href="{$url}" style="display: inline-block; background: #06241b; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600;">Try again</a></p>
           <p style="color: #5b6670; font-size: 13px; margin-top: 20px;">If it keeps failing, reply to this email and we will help you finish.</p>
         </div>
         HTML, $opts);

@@ -242,7 +242,7 @@ require __DIR__ . '/../../includes/dashboard_header.php';
 
         <div class="vw-acts">
           <?php if ($p['member'] && !$p['private']): ?>
-            <a class="vw-wa" style="background:#1c1810;color:#fff" href="<?= e(base_url('dashboard/inbox.php?to=' . (int) $p['uid'])) ?>">Message</a>
+            <a class="vw-wa" style="background:#0f1f19;color:#fff" href="<?= e(base_url('dashboard/inbox.php?to=' . (int) $p['uid'])) ?>">Message</a>
             <?php if ($wa): ?>
               <a class="vw-wa" data-wa="<?= e($wa) ?>" data-name="<?= e($first) ?>" data-course="<?= e($topLine['title']) ?>" href="https://wa.me/<?= e($wa) ?>?text=<?= e(rawurlencode(str_replace(['{name}', '{course}'], [$first ?: 'there', $topLine['title']], $defaultTemplate))) ?>" target="_blank" rel="noopener noreferrer"><?= $waIcon ?>WhatsApp</a>
               <a class="vw-ic" href="tel:<?= e(preg_replace('/[^\d+]/', '', $p['phone'])) ?>" aria-label="Call <?= e($first) ?>" title="Call"><?= $phoneIcon ?></a>

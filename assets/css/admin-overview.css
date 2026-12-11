@@ -6,7 +6,7 @@
 .dash.dash-ov .dash-main {
   --dash-bg: #f4f5f9; --dash-panel: #ffffff; --dash-panel-2: #f8f9fc;
   --dash-border: #e7e8f0; --dash-border-soft: #eff0f5; --dash-tint: #eeedff;
-  --ink: #0c0e24; --muted: #8b8fa9; --accent: #ffcc00; --accent-dark: #e6b800; --dash-accent-text: #ffcc00;
+  --ink: #0c0e24; --muted: #8b8fa9; --accent: #10b981; --accent-dark: #059669; --dash-accent-text: #10b981;
   color: var(--ink);
 }
 .dash.dash-ov .dash-content { padding-top: 28px; }
@@ -17,8 +17,8 @@
   --ov-bg: #f4f5f9; --ov-panel: #ffffff; --ov-panel-2: #f8f9fc;
   --ov-line: #e7e8f0; --ov-line-soft: #eff0f5;
   --ov-ink: #0c0e24; --ov-ink-2: #555555; --ov-ink-3: #8b8fa9;
-  --ov-brand: #ffcc00; --ov-brand-tint: #eeedff;
-  --ov-kept: #6aa81e; --ov-kept-fill: #ffcc00;
+  --ov-brand: #10b981; --ov-brand-tint: #eeedff;
+  --ov-kept: #6aa81e; --ov-kept-fill: #10b981;
   --ov-good: #12855a; --ov-good-tint: #e5f6ee;
   --ov-warn: #b45f06; --ov-warn-tint: #fdf1e2;
   --ov-bad: #c42828; --ov-bad-tint: #fdeaea;
@@ -74,7 +74,7 @@
 .ov-btn svg { width: 15px; height: 15px; }
 .ov-btn:hover { border-color: #d3d5e3; box-shadow: 0 6px 16px -10px rgba(12, 14, 36, .35); transform: translateY(-1px); }
 .ov-btn.primary { background: var(--ov-brand); border-color: var(--ov-brand); color: #fff; }
-.ov-btn.primary:hover { background: #e6b800; box-shadow: 0 10px 22px -10px rgba(43, 34, 255, .7); }
+.ov-btn.primary:hover { background: #059669; box-shadow: 0 10px 22px -10px rgba(43, 34, 255, .7); }
 .ov-seg button:focus-visible, .ov-btn:focus-visible, .ov a:focus-visible { outline: 2px solid var(--ov-brand); outline-offset: 2px; }
 
 /* ---------- grid + cards ---------- */
