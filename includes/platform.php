@@ -53,7 +53,7 @@ function pl_render_head(?array $user, array $o = []): void {
         <input type="search" name="q" placeholder="Search for anything" aria-label="Search schools and courses" autocomplete="off">
       </form>
       <?php endif; ?>
-      <nav class="pl-nav" aria-label="Main"<?= $home ? ' style="display:none"' : '' ?>>
+      <nav class="pl-nav" aria-label="Main">
         <?php foreach ($nav as $i => [$label, $href, $on]):
             $isOn = in_array($path, $on, true);
             $hasMega = false; ?>
@@ -81,12 +81,8 @@ function pl_render_head(?array $user, array $o = []): void {
             </div>
           </div>
         <?php else: ?>
-          <?php if ($home): ?>
-            <a href="<?= e(base_url('login.php')) ?>" class="pl-hlogin">Log in</a>
-          <?php else: ?>
           <a href="<?= e(base_url('login.php')) ?>" class="pl-login">Log in</a>
           <a href="<?= e(base_url('become-creator.php')) ?>" class="pl-btn p sm">Open your school</a>
-          <?php endif; ?>
         <?php endif; ?>
         <button class="pl-burger" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">
           <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>

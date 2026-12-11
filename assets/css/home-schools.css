@@ -4,11 +4,9 @@ body.pl-home{background:#f7f6f3}
 .br .sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* thin header: logo, a search that appears on scroll, log in */
-.pl-hd-home{background:#fff;border-bottom:1px solid #e6e4df}
-.pl-hd-home .pl-hd-in{max-width:1240px;gap:18px}
-.pl-hd-home .pl-nav,.pl-hd-home .pl-burger{display:none!important}
-.pl-hd-home .pl-hsearch{flex:1;max-width:560px;margin:0 auto;position:relative;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .25s,transform .25s}
-.pl-hd-home.show-search .pl-hsearch{opacity:1;pointer-events:auto;transform:none}
+.pl-hd-home.show-search .pl-nav{display:none}
+.pl-hd-home .pl-hsearch{flex:1;max-width:560px;margin:0 auto;position:absolute;left:50%;top:50%;width:min(520px,44vw);margin:0;translate:-50% -50%;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.pl-hd-home.show-search .pl-hsearch{opacity:1;pointer-events:auto}
 .pl-hd-home .pl-hsearch svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:#8c8c8c;pointer-events:none}
 .pl-hd-home .pl-hsearch input{width:100%;height:42px;border:1px solid #dcdad4;border-radius:10px;background:#f7f6f3;padding:0 14px 0 42px;font:500 15px var(--font-sans,inherit);color:#111111}
 .pl-hd-home .pl-hsearch input:focus{outline:0;border-color:#ffcc00;background:#fff}
