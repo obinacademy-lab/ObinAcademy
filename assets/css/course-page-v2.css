@@ -1,0 +1,65 @@
+/* Course page v2 (courses/view.php, .br.cv.cv2): a dark full-width hero with the title, and a floating white buy card
+   (thumbnail, price, button, what's included) that overlaps the hero and stays in view. Loads after course-page.css. */
+.br.cv2{overflow-x:clip}
+.br.cv2 .cv-grid{position:relative;z-index:0;grid-template-columns:minmax(0,1fr) 400px;gap:0 56px}
+
+/* dark hero band behind the first grid row only */
+.br.cv2 .cv-hero{position:relative;padding:8px 0 56px;color:#fff}
+.br.cv2 .cv-hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-50vw;right:-50vw;
+  background:radial-gradient(60% 120% at 85% 0%,rgba(255,204,0,.16),transparent 60%),linear-gradient(180deg,#121110,#1a1813)}
+.br.cv2 .cv-crumb{padding:30px 0 26px;color:rgba(255,255,255,.55)}
+.br.cv2 .cv-crumb a{color:rgba(255,255,255,.85);text-decoration:none}
+.br.cv2 .cv-crumb a:hover{color:#ffcc00}
+.br.cv2 .cv-crumb b{color:rgba(255,255,255,.55);font-weight:500}
+.br.cv2 .cv-pill{margin:0 0 16px;background:rgba(255,204,0,.12);color:#ffd84d;border:1px solid rgba(255,204,0,.35)}
+.br.cv2 .cv-hero h1{color:#fff;font-size:clamp(32px,4vw,52px);line-height:1.06;max-width:20ch}
+.br.cv2 .cv-sub{color:rgba(255,255,255,.74);font-size:18.5px;max-width:58ch;margin-top:18px}
+.br.cv2 .cv-meta{margin-top:24px;color:rgba(255,255,255,.72);gap:10px 26px}
+.br.cv2 .cv-meta svg{color:#ffcc00}
+.br.cv2 .cv-rate{color:rgba(255,255,255,.72)}
+.br.cv2 .cv-rate b{color:#ffcc00}
+.br.cv2 .cv2-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:30px}
+.br.cv2 .cv-by{margin:0;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.br.cv2 .cv-by:hover{border-color:rgba(255,204,0,.6)}
+.br.cv2 .cv-by small{color:rgba(255,255,255,.55)}
+.br.cv2 .cv-by b{color:#fff}
+.br.cv2 .cv-by em{color:#ffd84d}
+.br.cv2 .cv2-row .btn-share{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);font:600 14.5px var(--sans);cursor:pointer}
+.br.cv2 .cv2-row .btn-share svg,.br.cv2 .cv2-row .btn-share svg *{stroke:currentColor;color:currentColor}
+.br.cv2 .cv2-row .btn-share:hover{border-color:#ffcc00;color:#ffcc00}
+
+/* floating buy card */
+.br.cv2 .cv-side{top:96px;margin-top:40px;z-index:2}
+.br.cv2 .cv2-card{background:#fff;border-radius:26px;overflow:hidden;border:1px solid #ebe8e0;box-shadow:0 2px 6px rgba(17,17,17,.06),0 50px 90px -50px rgba(17,17,17,.75)}
+.br.cv2 .cv2-card .cv-thumb{border-radius:0;box-shadow:none}
+.br.cv2 .cv-side .enroll-panel{border:0;border-radius:0;box-shadow:none;background:transparent}
+.br.cv2 .cv-side .enroll-panel .pad{padding:24px 26px 6px}
+.br.cv2 .cv2-incl{margin:6px 26px 0;padding:20px 0 24px;border-top:1px solid #eeebe3}
+.br.cv2 .cv2-incl b{display:block;font:700 15px var(--sans);color:#111111;margin-bottom:12px}
+.br.cv2 .cv2-incl ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.br.cv2 .cv2-incl li{display:flex;align-items:center;gap:11px;font:500 14.5px var(--sans);color:#3d3a33}
+.br.cv2 .cv2-incl svg{flex:none;width:18px;height:18px;color:#a66f00}
+
+/* content */
+.br.cv2 .cv-tabs{margin-top:8px;background:#f7f6f3}
+.br.cv2 .cv-tabs a:hover{border-bottom-color:#ffcc00}
+.br.cv2 .cv-sec{margin-top:48px}
+.br.cv2 .cv2-panel{background:#fff;border:1px solid var(--cv-line);border-radius:22px;padding:clamp(22px,3vw,36px)}
+.br.cv2 .cv-n{background:#ffcc00;color:#111111}
+.br.cv2 .cv-mod[open]{border-color:#e3d8b4;box-shadow:0 18px 36px -30px rgba(17,17,17,.4)}
+
+@media(max-width:1000px){
+  .br.cv2 .cv-grid{grid-template-columns:minmax(0,1fr)}
+  .br.cv2 .cv-hero{padding-bottom:40px}
+  .br.cv2 .cv-side{margin-top:-20px;position:static}
+  .br.cv2 .cv-hero h1{max-width:none}
+}
+@media(max-width:640px){
+  .br.cv2 .cv-crumb{padding:22px 0 18px}
+  .br.cv2 .cv-sub{font-size:16.5px}
+  .br.cv2 .cv2-row{align-items:stretch;flex-direction:column}
+  .br.cv2 .cv2-row>*,.br.cv2 .cv2-row .btn-share{width:100%;justify-content:center}
+  .br.cv2 .cv2-card{border-radius:22px}
+  .br.cv2 .cv-side .enroll-panel .pad{padding:20px 20px 4px}
+  .br.cv2 .cv2-incl{margin:6px 20px 0}
+}
